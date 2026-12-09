@@ -1,0 +1,18 @@
+{
+  "name": "thrunterdaily",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thrunter Daily — static newspaper site for hunting and intel briefings",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "clean": "rm -rf _site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "markdown-it": "^14.1.0"
+  }
+}
