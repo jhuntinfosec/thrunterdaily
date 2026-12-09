@@ -1,0 +1,16 @@
+// Hunt: Enterotoxin RAT via typosquatted npm packages
+// Date: 2026-11-25
+// ATT&CK: T1195.002, T1059.007, T1552.001, T1567, T1056.001, T1547.009, T1036.004
+// Source: https://opensourcemalware.com/blog/enterotoxin-malware
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(destination.ip, "195.123.6.29/32")
+     OR dns.question.name == "calcal.ru"
+     OR user_agent.original LIKE "enterotoxin*"
+     OR file.hash.sha256 IN ("48cf14560a8c2c5eaa984078cb345a81bc6d49d6695a06851499a3a31260aa91", "ca2b7eced5937817b2aca2d50542d2e171bc95593be72a94c158616ed17a5334")
+     OR process.name LIKE "MicrosoftStoreUpdaterV*"
+     OR (process.parent.name IN ("node.exe", "npm.cmd", "node") AND process.command_line LIKE "*clampony*")
+| STATS events = COUNT(*), last = MAX(@timestamp) BY host.name, process.name, destination.ip, dns.question.name

@@ -1,0 +1,16 @@
+// Hunt: Idunno.AntiCsrf ASP.NET deserialization RCE
+// Query: IIS POSTs to .aspx that end in 302/500, grouped by source
+// Date: 2026-11-25
+// ATT&CK: T1190, T1059.001, T1059.003, T1505.003, T1552.001
+// Source: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md
+// Source: https://www.securityweek.com/hackers-exploit-unpatched-flaw-in-defunct-idunno-anticsrf-library/
+// Source: https://www.helpnetsecurity.com/2026/11/25/idunno-anticsrf-rce-cve-2026-131914-exploited/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-iis.access-*
+| WHERE @timestamp >= NOW() - 14 days AND http.request.method == "POST" AND url.path LIKE "*.aspx"
+| WHERE http.response.status_code IN (302, 500)
+| STATS hits = COUNT(*), pages = COUNT_DISTINCT(url.path), sample = VALUES(url.path) BY source.ip, host.name
+| WHERE pages >= 3 OR hits >= 20
+| SORT hits DESC

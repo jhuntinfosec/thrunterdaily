@@ -1,0 +1,13 @@
+// Hunt: Volant Manticore
+// Query: infrastructure hits
+// Date: 2026-11-25
+// ATT&CK: T1566.002, T1204.002, T1036, T1059.001, T1102, T1219, T1548.002, T1133
+// Source: https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| WHERE CIDR_MATCH(destination.ip, "185.205.187.107/32", "185.205.187.108/32", "185.205.187.109/32", "185.106.102.70/32", "185.221.222.185/32", "95.182.88.89/32", "185.253.118.221/32", "88.119.170.218/32", "88.119.171.245/32", "213.252.232.131/32", "213.252.245.44/32", "213.252.245.60/32", "217.60.5.55/32", "217.60.5.75/32", "217.60.5.87/32", "45.38.170.31/32", "192.142.46.141/32", "94.126.227.67/32")
+     OR dns.question.registered_domain IN ("gatewaynet.site", "cnpcyprus.net", "cabelenet.com", "primtel-tel.com", "primetel-tel.com", "webmail-eac.com", "gapgroups.com", "medochomie.com", "aegeneair.com", "dpwords.com", "websitegate.net", "portal-gateway.net", "corenewsnetwork.com", "liveupdatenews.net")
+| STATS events = COUNT(*), last = MAX(@timestamp) BY host.name, destination.ip, dns.question.name

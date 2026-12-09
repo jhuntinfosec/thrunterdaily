@@ -1,0 +1,16 @@
+// Hunt: Com-affiliated vishing clusters
+// Query: Graph or SharePoint pulls with the reported client UAs, plus lookups of the AitM domains
+// Date: 2026-11-25
+// ATT&CK: T1566.004, T1557, T1098.005, T1528, T1114.002, T1530, T1564.008, T1176, T1657
+// Source: https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+// Source: https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE user_agent.original IN ("kiota-dotnet/1.17.1", "Microsoft.Graph.Client/6.2.0", "python-requests/2.34.2")
+     OR CIDR_MATCH(source.ip, "193.149.176.62/32", "31.42.184.213/32")
+     OR dns.question.registered_domain IN ("add-mfa.com", "apply-passkey.com", "auth-sso.com", "enrollmfa.com", "installpasskey.com", "itkeyportal.com", "mfa-passkey.com", "my-passkey.com", "myssoauth.com", "register-mfa.com", "ssosettings.com", "oskeysetup.com")
+| STATS events = COUNT(*), ips = VALUES(source.ip), first = MIN(@timestamp) BY user.name, user_agent.original, dns.question.name
+| SORT events DESC

@@ -1,0 +1,18 @@
+// Hunt: Drupal core installer RCE / site takeover
+// Query: post-exploitation on the web host (settings.php rewrites, PHP dropped in public files, shells spawned by PHP)
+// Date: 2026-11-25
+// ATT&CK: T1190, T1505.003, T1059.004
+// Source: https://www.drupal.org/sa-core-2026-017
+// Source: https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog
+// Source: https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 10 days AND host.os.type == "linux"
+| WHERE (event.category == "file" AND (file.path LIKE "*/sites/default/settings.php" OR (file.path LIKE "*/sites/default/files/*" AND file.extension == "php")))
+     OR (event.category == "process" AND event.type == "start"
+         AND (process.parent.name LIKE "php-fpm*" OR process.parent.name IN ("apache2", "httpd", "php"))
+         AND process.name IN ("sh", "bash", "dash", "curl", "wget", "python3", "perl", "nc", "busybox"))
+| KEEP @timestamp, host.name, event.category, event.action, file.path, process.parent.name, process.name, process.command_line, user.name
+| SORT @timestamp DESC

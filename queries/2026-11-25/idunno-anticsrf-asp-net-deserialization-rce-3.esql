@@ -1,0 +1,15 @@
+// Hunt: Idunno.AntiCsrf ASP.NET deserialization RCE
+// Query: IIS worker spawning shells or LOLBins (exploitation outcome)
+// Date: 2026-11-25
+// ATT&CK: T1190, T1059.001, T1059.003, T1505.003, T1552.001
+// Source: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md
+// Source: https://www.securityweek.com/hackers-exploit-unpatched-flaw-in-defunct-idunno-anticsrf-library/
+// Source: https://www.helpnetsecurity.com/2026/11/25/idunno-anticsrf-rce-cve-2026-131914-exploited/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND event.type == "start" AND process.parent.name == "w3wp.exe"
+| WHERE process.name IN ("cmd.exe", "powershell.exe", "pwsh.exe", "whoami.exe", "certutil.exe", "rundll32.exe", "csc.exe", "nltest.exe", "net.exe", "curl.exe", "bitsadmin.exe")
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, process.parent.args
+| SORT @timestamp DESC

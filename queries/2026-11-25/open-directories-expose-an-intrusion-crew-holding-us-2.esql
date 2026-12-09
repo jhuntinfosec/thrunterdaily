@@ -1,0 +1,16 @@
+// Hunt: Open directories expose an intrusion crew holding US hospital and manufacturer access
+// Query: file hashes, the svc_audit account, and rogue JDBC drivers
+// Date: 2026-11-25
+// ATT&CK: T1190, T1110.004, T1136.001, T1003.003, T1557.001, T1530, T1219, T1572, T1090, T1041
+// Source: https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-system.security-*
+| WHERE @timestamp >= NOW() - 90 days
+| WHERE file.hash.sha256 IN ("c1d26614cb1469e0651435a8e6301f6e38d4fa0add4fea138fe708e6669a2c33", "36c89cddd8e9edb4f7f2a88e86d828a33428247a75e55e4c2252f06a033e44ca", "5ec1fe899277b0f489fcc20783abb3385e7f15b23bcaf44832ad57379ee13371", "e1d539437644e653a5b2dbf43bd1be03505b5997979c1f7229724e4ea9236228", "41f34eed79c86341006666612500ae60e95da761ee04332d3601e3a181083cdf")
+     OR process.hash.sha256 IN ("c1d26614cb1469e0651435a8e6301f6e38d4fa0add4fea138fe708e6669a2c33", "36c89cddd8e9edb4f7f2a88e86d828a33428247a75e55e4c2252f06a033e44ca")
+     OR (event.code == "4720" AND user.target.name == "svc_audit")
+     OR process.command_line LIKE "*svc_audit*"
+     OR (file.name LIKE "sqljdbc42*.jar" AND event.category == "file")
+| KEEP @timestamp, host.name, event.code, user.name, user.target.name, process.name, process.command_line, file.path, file.hash.sha256

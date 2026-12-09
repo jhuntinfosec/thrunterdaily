@@ -1,0 +1,15 @@
+// Hunt: ARTEX-God agent hunts LLM API keys via a default LiteLLM admin key
+// Date: 2026-11-25
+// ATT&CK: T1190, T1078.001, T1552.001, T1552.005, T1046
+// Source: https://ai-honeypot.reworr.com/detections/2026-11-24-canada-gateway
+// Source: https://x.com/Reworr_R/status/2125595807831208156
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE CIDR_MATCH(source.ip, "66.42.81.86/32")
+     OR (url.path == "/prompts/test" AND http.request.method == "POST")
+     OR user_agent.original IN ("m", "M")
+| STATS reqs = COUNT(*), paths = VALUES(url.path), uas = VALUES(user_agent.original) BY source.ip, destination.ip, destination.port
+| SORT reqs DESC

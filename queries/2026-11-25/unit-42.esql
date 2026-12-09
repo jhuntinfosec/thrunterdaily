@@ -1,0 +1,15 @@
+// Hunt: Unit 42
+// Query: machine-speed shells under a web server. Many distinct commands per minute, or agent-style delimiters.
+// Date: 2026-11-25
+// ATT&CK: T1505.003, T1059.004, T1027, T1552.005, T1068, T1518.001, T1021.002
+// Source: https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 7 days AND event.type == "start" AND host.os.type == "linux"
+| WHERE process.parent.name LIKE "php-fpm*" OR process.parent.name IN ("apache2", "httpd", "nginx", "java", "node", "sh", "bash")
+| EVAL agent_marker = CASE(process.command_line LIKE "*===*===*" OR process.command_line LIKE "*echo \"=== *", 1, 0)
+| STATS cmds = COUNT_DISTINCT(process.command_line), markers = SUM(agent_marker) BY host.name, user.name, minute = BUCKET(@timestamp, 1 minute)
+| WHERE cmds >= 30 OR markers >= 3
+| SORT cmds DESC

@@ -1,0 +1,14 @@
+// Hunt: ARTEX-God agent hunts LLM API keys via a default LiteLLM admin key
+// Date: 2026-11-25
+// ATT&CK: T1190, T1078.001, T1552.001, T1552.005, T1046
+// Source: https://ai-honeypot.reworr.com/detections/2026-11-24-canada-gateway
+// Source: https://x.com/Reworr_R/status/2125595807831208156
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "linux" AND event.type == "start"
+| WHERE (process.command_line LIKE "*base64 -d > /tmp/*" AND process.command_line LIKE "*python3 /tmp/*")
+     OR process.command_line LIKE "*ARTEX*"
+     OR (process.name IN ("curl", "python3", "wget") AND process.command_line LIKE "*169.254.169.254*")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.command_line

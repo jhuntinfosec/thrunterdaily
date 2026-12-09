@@ -1,0 +1,14 @@
+// Hunt: ARTEX full-chain playbook against fintech, crypto-payment and iGaming targets
+// Date: 2026-11-25
+// ATT&CK: T1190, T1552.001, T1083, T1006, T1213
+// Source: https://x.com/TheDFIRReport/status/2125579155857121643
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days AND url.original IS NOT NULL
+| EVAL u = TO_LOWER(url.original)
+| WHERE u LIKE "*gopher%3a*" OR u LIKE "*gopher://*" OR u LIKE "*/actuator/env*" OR u LIKE "*/actuator/heapdump*" OR u LIKE "*../../*" OR u LIKE "*%2e%2e%2f*" OR u LIKE "*/swagger*" OR u LIKE "*/metrics"
+| STATS hits = COUNT(*), distinct_paths = COUNT_DISTINCT(u), sample = VALUES(u) BY source.ip, user_agent.original
+| WHERE distinct_paths >= 5
+| SORT distinct_paths DESC

@@ -1,0 +1,14 @@
+// Hunt: GodDamn / Hyadina ransomware
+// Query: a burst of kernel-driver service installs on one host (a killer cycling through drivers)
+// Date: 2026-11-25
+// ATT&CK: T1068, T1562.001, T1543.003, T1486
+// Source: https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-system.system-*
+| WHERE @timestamp >= NOW() - 14 days AND winlog.event_id == "7045"
+| WHERE TO_LOWER(winlog.event_data.ServiceType) LIKE "*kernel*"
+| STATS drivers = COUNT_DISTINCT(winlog.event_data.ImagePath), paths = VALUES(winlog.event_data.ImagePath) BY host.name, BUCKET(@timestamp, 1 hour)
+| WHERE drivers >= 3
+| SORT drivers DESC

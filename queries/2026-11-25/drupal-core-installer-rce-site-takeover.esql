@@ -1,0 +1,16 @@
+// Hunt: Drupal core installer RCE / site takeover
+// Query: requests reaching the installer since the patch dropped. On a live site, any 200 response or POST here is suspicious.
+// Date: 2026-11-25
+// ATT&CK: T1190, T1505.003, T1059.004
+// Source: https://www.drupal.org/sa-core-2026-017
+// Source: https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog
+// Source: https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-nginx.access-*, logs-apache.access-*
+| WHERE @timestamp >= NOW() - 10 days
+| WHERE url.original LIKE "*install.php*"
+| EVAL is_post = CASE(http.request.method == "POST", 1, 0)
+| STATS reqs = COUNT(*), posts = SUM(is_post), codes = VALUES(http.response.status_code), first = MIN(@timestamp), last = MAX(@timestamp) BY source.ip, url.original
+| SORT posts DESC, reqs DESC

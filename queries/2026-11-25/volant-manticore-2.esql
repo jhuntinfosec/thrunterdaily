@@ -1,0 +1,16 @@
+// Hunt: Volant Manticore
+// Query: KuboShell artifacts and Homa stager behaviour
+// Date: 2026-11-25
+// ATT&CK: T1566.002, T1204.002, T1036, T1059.001, T1102, T1219, T1548.002, T1133
+// Source: https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "windows"
+| WHERE file.path IN ("C:\\Users\\Public\\.log", "C:\\Users\\Public\\re.txt")
+     OR file.hash.sha256 IN ("684f748deceabf0fbb789ce11cc748ec62ea7e218f44289557e733509ec9b250", "8657c350a2cf338721ade0bba8bd976cdd0c6e21fb7d5052eec24f8a034d7f7f")
+     OR (process.name IN ("powershell.exe", "pwsh.exe") AND process.command_line LIKE "*:8000/*" AND (process.command_line LIKE "*Invoke-WebRequest*" OR process.command_line LIKE "*WebRequest]::Create*"))
+     OR (process.name IN ("powershell.exe", "pwsh.exe") AND process.command_line LIKE "*PSSessionConfigurationName[*")
+     OR (dns.question.name LIKE "*pinata.cloud" AND NOT process.name IN ("chrome.exe", "msedge.exe", "firefox.exe"))
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, file.path, dns.question.name

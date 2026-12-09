@@ -1,0 +1,13 @@
+// Hunt: Unit 42
+// Query: machine-speed shells under a web server. Many distinct commands per minute, or agent-style delimiters.
+// Date: 2026-11-25
+// ATT&CK: T1505.003, T1059.004, T1027, T1552.005, T1068, T1518.001, T1021.002
+// Source: https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| WHERE CIDR_MATCH(destination.ip, "150.242.254.199/32", "204.194.54.240/32", "206.123.152.217/32", "38.253.224.12/32")
+     OR url.original LIKE "*72f421ea-5576-4a4a-8c55-a2a79c19c8b8*" OR url.original LIKE "*swqSMxYs*"
+| STATS events = COUNT(*) BY host.name, destination.ip, url.original

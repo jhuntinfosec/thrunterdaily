@@ -1,0 +1,14 @@
+// Hunt: Open directories expose an intrusion crew holding US hospital and manufacturer access
+// Query: any traffic or DNS to the crew's infrastructure (Hunt.io says to confirm current ownership before blocking)
+// Date: 2026-11-25
+// ATT&CK: T1190, T1110.004, T1136.001, T1003.003, T1557.001, T1530, T1219, T1572, T1090, T1041
+// Source: https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| WHERE CIDR_MATCH(destination.ip, "45.83.180.113/32", "91.236.230.9/32", "74.63.203.115/32", "45.83.182.68/32", "101.99.92.128/32", "194.213.18.54/32")
+     OR CIDR_MATCH(source.ip, "45.83.180.113/32", "91.236.230.9/32", "74.63.203.115/32", "45.83.182.68/32", "101.99.92.128/32", "194.213.18.54/32")
+     OR dns.question.name IN ("lababalbaba.com", "sb-it-support.com")
+| STATS events = COUNT(*), first = MIN(@timestamp), last = MAX(@timestamp) BY host.name, source.ip, destination.ip, destination.port, dns.question.name

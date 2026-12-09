@@ -1,0 +1,14 @@
+// Hunt: Remus Stealer "Gmail zero-day" is a silently installed Chrome extension
+// Date: 2026-11-25
+// ATT&CK: T1176, T1112, T1565.001, T1059.001, T1114, T1539
+// Source: https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis
+// Briefing: hunting/2026-11-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (event.category == "file" AND file.name IN ("Preferences", "Secure Preferences") AND file.path LIKE "*Google*Chrome*User Data*" AND NOT process.name IN ("chrome.exe", "GoogleUpdate.exe", "updater.exe"))
+     OR file.path LIKE "*cfmepkojgnkahbmgablgdahdomjdppgf*" OR file.path LIKE "*mgggekjcdcdaiagafcbdhcdapifehhmc*"
+     OR (process.name == "chrome.exe" AND process.command_line LIKE "*--restore-last-session*" AND NOT process.parent.name IN ("explorer.exe", "chrome.exe"))
+     OR (process.name == "powershell.exe" AND process.command_line LIKE "*Expand-Archive*Temp*" AND process.command_line RLIKE ".*[a-p]{32}.*")
+| KEEP @timestamp, host.name, user.name, process.name, process.parent.name, process.command_line, file.path
