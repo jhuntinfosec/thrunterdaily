@@ -1,0 +1,20 @@
+// Hunt: Apereo CAS SSO
+// Query: CrowdStrike's artifacts and C2 across process, file and network events.
+// Date: 2026-12-08
+// ATT&CK: T1190, T1059.004, T1087.002, T1098, T1552.001, T1552.004, T1558.003, T1606.002, T1098.004, T1572, T1090, T1611, T1068, T1620, T1070.004, T1041
+// Source: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+// Source: https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*, logs-endpoint.events.network-*
+| WHERE @timestamp >= "2026-09-01T00:00:00Z"
+| WHERE process.command_line LIKE "*blackfyre*" OR process.command_line LIKE "*KANAL-TEST*"
+   OR process.command_line LIKE "*S2EncPropertyDecrytingPostProcessor*" OR process.command_line LIKE "*ssl_client*"
+   OR process.command_line LIKE "*s_client -quiet -connect*" OR process.command_line LIKE "*KEYON_*"
+   OR file.path IN ("/tmp/poc", "/tmp/poc.log", "/tmp/.x2", "/home/tomcat/.ssh/tun")
+   OR process.hash.sha256 == "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b"
+   OR file.hash.sha256 == "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b"
+   OR CIDR_MATCH(destination.ip, "84.75.40.95/32")
+| KEEP @timestamp, host.name, user.name, event.category, process.name, process.command_line, file.path, destination.ip, destination.port
+| SORT @timestamp DESC

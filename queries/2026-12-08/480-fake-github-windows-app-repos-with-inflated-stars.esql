@@ -1,0 +1,19 @@
+// Hunt: 480+ fake GitHub "Windows app" repos with inflated stars → GitHub Pages ClickFix → user-agent-gated PowerShell → cmmd.exe infostealer with a "Nox" panel
+// Query: PowerShell started from the Run dialog that downloads code, the Defender drive exclusion, and the payload.
+// Date: 2026-12-08
+// ATT&CK: T1204.004, T1059.001, T1608.001, T1562.001, T1113, T1070.003, T1027, T1555.003
+// Source: https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/
+// Source: https://aviatrix.ai/threat-research-center/github-clickfix-infostealer-fake-windows-apps-nox-stealer-2026/
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start" AND host.os.type == "windows"
+| WHERE process.name == "cmmd.exe"
+   OR process.hash.sha256 == "9207b3fc61b5b838f7403c4b8248d9fc44a56781680d8546c23ecabd48a6b456"
+   OR process.command_line LIKE "*file-installer.cc*" OR process.command_line LIKE "*windows-installer.pro*"
+   OR (process.name IN ("powershell.exe", "pwsh.exe") AND process.command_line LIKE "*ExclusionPath*C:*")
+   OR (process.parent.name == "explorer.exe" AND process.name IN ("powershell.exe", "pwsh.exe")
+       AND (process.command_line LIKE "*irm *" OR process.command_line LIKE "*iwr *" OR process.command_line LIKE "*Invoke-RestMethod*" OR process.command_line LIKE "*DownloadString*"))
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line
+| SORT @timestamp DESC

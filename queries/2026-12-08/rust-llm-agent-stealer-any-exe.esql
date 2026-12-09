@@ -1,0 +1,15 @@
+// Hunt: Rust "LLM-agent" stealer any.exe
+// Query: non-browser processes that talk to both an LLM API and Telegram.
+// Date: 2026-12-08
+// ATT&CK: T1005, T1560, T1567, T1102
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-07-Rust-LLM-Agent-Stealer-with-Telegram-Exfiltration.txt
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows"
+  AND dns.question.name IN ("api.groq.com", "api.openai.com", "openrouter.ai", "api.telegram.org")
+| EVAL llm = CASE(dns.question.name == "api.telegram.org", 0, 1), tg = CASE(dns.question.name == "api.telegram.org", 1, 0)
+| STATS llm_hits = SUM(llm), tg_hits = SUM(tg), domains = VALUES(dns.question.name) BY host.name, process.name, process.executable
+| WHERE llm_hits > 0 AND tg_hits > 0
+| SORT tg_hits DESC

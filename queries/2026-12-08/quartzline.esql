@@ -1,0 +1,18 @@
+// Hunt: QuartzLine
+// Query: the task names, binaries, arguments and the integrity-level probe.
+// Date: 2026-12-08
+// ATT&CK: T1204.002, T1553.002, T1053.005, T1059.003, T1059.001, T1027, T1033, T1217, T1567.002, T1070.004
+// Source: https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/quartzline-campaign
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 90 days AND event.type == "start" AND host.os.type == "windows"
+| WHERE process.name IN ("quartzline.exe", "caira.exe", "hosthealth.exe", "ironbark.exe", "sharkel.exe", "chrome-history-summarizer-v0.0.1.exe")
+   OR process.command_line LIKE "*QuartzlineUpdateCheck*" OR process.command_line LIKE "*CairaServiceCheck*"
+   OR process.command_line LIKE "*HostHealthCacheCheck-*" OR process.command_line LIKE "*HostHealthCacheCleanup-*"
+   OR process.command_line LIKE "*--update-check*" OR process.command_line LIKE "*--check --uid=*"
+   OR (process.name == "cmd.exe" AND process.command_line LIKE "*whoami /groups*S-1-16-12288*")
+   OR process.executable LIKE "*AppData*Local*DevicePerfCache*"
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.executable, process.command_line
+| SORT @timestamp DESC

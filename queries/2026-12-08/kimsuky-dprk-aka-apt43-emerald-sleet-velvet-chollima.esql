@@ -1,0 +1,19 @@
+// Hunt: Kimsuky (DPRK; aka APT43, Emerald Sleet, Velvet Chollima)
+// Query: the staging chain plus a renamed AnyDesk.
+// Date: 2026-12-08
+// ATT&CK: T1566.002, T1204.002, T1059.003, T1059.005, T1059.001, T1547.001, T1053.005, T1219, T1102, T1036.005
+// Source: https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html
+// Source: https://x.com/DFIR_Radar/status/2130120819690913936
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "windows"
+| WHERE process.command_line LIKE "*bimage.vmd*" OR process.command_line LIKE "*default_an*"
+   OR (process.pe.original_file_name == "AnyDesk.exe" AND process.name NOT IN ("AnyDesk.exe", "anydesk.exe"))
+   OR (process.parent.name IN ("wscript.exe", "cscript.exe") AND process.parent.command_line LIKE "*Startup*"
+       AND process.name IN ("cmd.exe", "powershell.exe", "curl.exe"))
+   OR process.hash.sha256 IN ("39479e33254781c0716f4a205676986d8c6242fa6e7846d31a8f3b75ea4f365a", "b9ad79eaf7a4133f95f24c3b9d976c72f34264dc5c99030f0e57992cb5621f78")
+   OR CIDR_MATCH(destination.ip, "103.65.234.235/32", "103.77.242.187/32", "13.140.166.117/32", "160.187.147.119/32", "85.155.224.121/32", "124.46.130.180/32")
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, process.hash.sha256, destination.ip
+| SORT @timestamp DESC

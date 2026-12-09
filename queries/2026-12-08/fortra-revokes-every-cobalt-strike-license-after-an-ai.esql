@@ -1,0 +1,14 @@
+// Hunt: Fortra revokes every Cobalt Strike license after an "AI-driven cybersecurity event"
+// Query: weekly trend of Cobalt Strike-related Elastic Defend alerts by host, to spot new beacons outside approved red-team ranges.
+// Date: 2026-12-08
+// Source: https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance
+// Source: https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.alerts-*
+| WHERE @timestamp >= NOW() - 60 days
+  AND (rule.name LIKE "*Cobalt*" OR rule.name LIKE "*CobaltStrike*" OR message LIKE "*Cobalt*")
+| EVAL week = DATE_TRUNC(7 days, @timestamp)
+| STATS alerts = COUNT(*), hosts = COUNT_DISTINCT(host.name), rules = VALUES(rule.name) BY week
+| SORT week DESC

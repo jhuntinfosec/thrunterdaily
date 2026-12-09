@@ -1,0 +1,21 @@
+// Hunt: HashiCorp CI breach
+// Query: any contact with the incident infrastructure, plus tunnel and webhook egress from CI runners and build hosts.
+// Date: 2026-12-08
+// ATT&CK: T1195.002, T1078, T1677, T1552.001, T1528, T1567, T1572
+// Source: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+// Source: https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+// Source: https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline
+// Source: https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/
+// Source: https://x.com/breachidents/status/2130210339023118559
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| WHERE CIDR_MATCH(destination.ip, "154.192.25.245/32", "32.197.127.15/32", "84.75.40.249/32", "82.47.0.124/32")
+   OR dns.question.name == "euploading.com" OR url.domain == "euploading.com"
+   OR dns.question.name LIKE "*.lhr.life" OR url.domain LIKE "*.lhr.life"
+   OR dns.question.name == "webhook.site" OR url.domain == "webhook.site"
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), procs = VALUES(process.name)
+    BY host.name, destination.ip, dns.question.name, url.domain
+| SORT first_seen ASC

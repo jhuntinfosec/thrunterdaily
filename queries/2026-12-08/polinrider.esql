@@ -1,0 +1,15 @@
+// Hunt: PolinRider
+// Query: VS Code workspace tasks that start Node on a hidden payload.
+// Date: 2026-12-08
+// ATT&CK: T1195.002, T1204.002, T1059.007, T1102.001, T1027
+// Source: https://x.com/nextronresearch/status/2130225814339760274
+// Source: https://socket.dev/supply-chain-attacks/polinrider
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE file.path LIKE "*.vscode*inq" OR process.command_line LIKE "*.vscode*inq*"
+   OR (process.name IN ("node", "node.exe") AND process.parent.name LIKE "Code*" AND process.command_line LIKE "*.vscode*")
+| KEEP @timestamp, host.name, user.name, event.action, process.parent.name, process.name, process.command_line, file.path
+| SORT @timestamp DESC

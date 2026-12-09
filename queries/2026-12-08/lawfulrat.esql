@@ -1,0 +1,17 @@
+// Hunt: LawfulRAT
+// Query: the fake Apple-named persistence and the global Git hooks hijack.
+// Date: 2026-12-08
+// ATT&CK: T1204.002, T1036.005, T1543.001, T1546.004, T1056.001, T1185, T1071.001
+// Source: https://www.jamf.com/blog/lawfulrat-macos-rat/
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "macos"
+| WHERE file.path LIKE "*/Library/Application Support/com.apple.updateservice/*"
+   OR file.path LIKE "*/Library/LaunchAgents/com.apple.updateservice*"
+   OR file.path LIKE "*/.githooks/*"
+   OR (process.name == "git" AND process.command_line LIKE "*config --global core.hooksPath*")
+   OR process.executable LIKE "*/com.apple.updateservice/core"
+| KEEP @timestamp, host.name, user.name, event.action, process.name, process.command_line, file.path
+| SORT @timestamp DESC

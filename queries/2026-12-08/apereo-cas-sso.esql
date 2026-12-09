@@ -1,0 +1,18 @@
+// Hunt: Apereo CAS SSO
+// Query: shells and living-off-the-land tools started directly by Java/Tomcat on Linux. On a CAS host, jshell, jar, ssl_client, kvno or openssl under java should not happen.
+// Date: 2026-12-08
+// ATT&CK: T1190, T1059.004, T1087.002, T1098, T1552.001, T1552.004, T1558.003, T1606.002, T1098.004, T1572, T1090, T1611, T1068, T1620, T1070.004, T1041
+// Source: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+// Source: https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html
+// Briefing: hunting/2026-12-08.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 90 days AND event.type == "start" AND host.os.type == "linux"
+  AND process.parent.name == "java"
+  AND process.name IN ("sh", "bash", "dash", "busybox", "ssl_client", "openssl", "nc", "ncat", "python3", "python",
+                       "jshell", "jar", "unzip", "curl", "wget", "id", "kvno", "klist", "kinit", "ktutil", "ssh", "mkfifo")
+| EVAL cas_parent = CASE(process.parent.command_line LIKE "*cas*", true, false)
+| STATS execs = COUNT(*), tools = VALUES(process.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY host.name, user.name, cas_parent
+| SORT execs DESC
