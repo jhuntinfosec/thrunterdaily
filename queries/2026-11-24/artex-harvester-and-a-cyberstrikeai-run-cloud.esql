@@ -1,4 +1,4 @@
-// Hunt: Wiz
+// Hunt: ARTEX-Harvester and a CyberStrikeAI-run cloud intrusion
 // Query: self-labelling agent artifacts in CloudTrail and Kubernetes audit logs
 // Date: 2026-11-24
 // ATT&CK: T1078.004, T1552.005, T1610, T1611, T1098, T1574.006, T1071.004, T1528, T1090.002

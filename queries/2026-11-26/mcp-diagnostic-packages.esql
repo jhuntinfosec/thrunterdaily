@@ -1,4 +1,4 @@
-// Hunt: PyPI
+// Hunt: "mcp-*" diagnostic packages and an alogithms .pth backdoor
 // Query: installs of the packages, and new .pth files written into site-packages
 // Date: 2026-11-26
 // ATT&CK: T1195.002, T1546, T1082, T1552.001, T1041

@@ -1,4 +1,4 @@
-// Hunt: CISA
+// Hunt: defending against agentic offensive frameworks
 // Query: Machine-speed tool bursts (many distinct binaries in 5 minutes from one interpreter or shell)
 // Date: 2026-12-01
 // ATT&CK: T1595, T1190, T1059, T1110, T1562.001

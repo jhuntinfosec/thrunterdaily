@@ -1,4 +1,4 @@
-// Hunt: Germany's BSI
+// Hunt: agentic offensive frameworks
 // Query: machine-speed breadth from one source (many distinct paths and status codes within a minute)
 // Date: 2026-11-27
 // ATT&CK: T1595, T1190, T1110.003, T1078

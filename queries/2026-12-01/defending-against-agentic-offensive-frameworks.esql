@@ -1,4 +1,4 @@
-// Hunt: CISA
+// Hunt: defending against agentic offensive frameworks
 // Query: Raw-telemetry version of the intent-ID hunt (catches activity that didn't raise a Defend alert)
 // Date: 2026-12-01
 // ATT&CK: T1595, T1190, T1059, T1110, T1562.001

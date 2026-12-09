@@ -1,4 +1,4 @@
-// Hunt: Unit 42
+// Hunt: 10+ real-world agentic AI intrusion campaigns (Nov 24)
 // Query: machine-speed shells under a web server. Many distinct commands per minute, or agent-style delimiters.
 // Date: 2026-11-25
 // ATT&CK: T1505.003, T1059.004, T1027, T1552.005, T1068, T1518.001, T1021.002
