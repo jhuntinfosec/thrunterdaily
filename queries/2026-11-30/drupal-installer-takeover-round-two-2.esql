@@ -1,0 +1,15 @@
+// Hunt: Drupal installer takeover, round two
+// Query: requests to PHP in the Drupal files directory (planted backdoors)
+// Date: 2026-11-30
+// ATT&CK: T1190, T1098, T1136.001, T1505.003, T1053.003, T1098.004
+// Source: https://www.drupal.org/sa-core-2026-019
+// Source: https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-site-was-compromised-through-the-installer
+// Source: https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-nginx.access-*, logs-apache.access-*
+| WHERE @timestamp >= TO_DATETIME("2026-11-17T00:00:00.000Z")
+| WHERE url.path RLIKE """.*/sites/[^/]+/files/.*\.php"""
+| STATS hits = COUNT(*), paths = VALUES(url.path), codes = VALUES(http.response.status_code) BY source.ip, host.name
+| SORT hits DESC

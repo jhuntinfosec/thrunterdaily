@@ -1,0 +1,19 @@
+// Hunt: CNCMachineRMS RAT via fake "PharmaCare Coverage Guide" sent from hijacked Canadian benefits-provider mailboxes
+// Date: 2026-11-30
+// ATT&CK: T1566.002, T1204.004, T1218.007, T1218.004, T1574.014, T1547.001, T1053.005, T1071.004, T1572, T1125, T1123
+// Source: https://www.secwest.net/healthcare-malware
+// Source: https://www.privacyaffairs.com/fake-pharmacare-guide-malware/
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows"
+| WHERE (event.category == "process" AND process.name == "msiexec.exe" AND process.parent.name == "explorer.exe" AND process.command_line LIKE "*http*")
+   OR (event.category == "process" AND process.name == "IntelUpdate.exe")
+   OR (event.category == "file" AND file.name IN ("IntelUpdate.exe", "IntelUpdate.exe.config", "IntelMaintenance.dll", "MicrosoftEdgeUpdate.lnk"))
+   OR (event.category == "registry" AND registry.path LIKE "*RunMRU*" AND registry.data.strings LIKE "*msiexec*")
+   OR file.hash.sha256 IN ("e84cad474e202800db3af7d8a878a0ab175360e1774381847f65a4c5cac38522", "2d81e829918ee602b59c47ecc2d447c87f0786408c45ee971db1ddeb414fbd84")
+   OR dll.hash.sha256 == "2d81e829918ee602b59c47ecc2d447c87f0786408c45ee971db1ddeb414fbd84"
+   OR destination.ip == TO_IP("45.227.255.103")
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, file.path, registry.data.strings, destination.ip
+| SORT @timestamp DESC

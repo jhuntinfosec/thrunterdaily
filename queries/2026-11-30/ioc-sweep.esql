@@ -1,0 +1,20 @@
+// Hunt: IOC sweep
+// Date: 2026-11-30
+// Source: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+// Source: https://socradar.io/blog/babidighost-metabase-takeovers/
+// Source: https://x.com/Tuxxin/status/2126350028079862001
+// Source: https://x.com/malwrhunterteam/status/2127408163741630806
+// Source: https://x.com/malwrhunterteam/status/2127371064602718522
+// Source: https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days
+| EVAL dst = TO_STRING(destination.ip)
+| WHERE dst IN ("77.239.124.181", "173.249.44.222", "48.102.170.4")
+   OR dns.question.name IN ("swagbotnet.duckdns.org", "xyzandthehomebois.com")
+   OR file.hash.sha256 IN ("5b1e313565cf965c95b0a095ea08c6a2e6432d6448a085128108c3c547d9bbd8", "4119d11c4203ff8e2ab9a79b9f059af5e0600d366caf635d010e79b860dbf24d", "5920f885480bfd024f18dfe92419c38bc2af1b8acc6112194b79f144d793d4c4")
+   OR (process.name IN ("schtasks.exe", "powershell.exe") AND process.command_line LIKE "*WinUpd*" AND process.command_line LIKE "*swag*")
+| STATS hits = COUNT(*), first = MIN(@timestamp) BY host.name, dst, destination.port, dns.question.name, event.dataset
+| SORT hits DESC

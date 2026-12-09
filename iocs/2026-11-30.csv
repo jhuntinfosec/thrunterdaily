@@ -1,0 +1,76 @@
+type,value,context,briefing,source_url
+domain,nip[.]io,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+domain,trycloudflare[.]com,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,103[.]235[.]74[.]71,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,157[.]245[.]122[.]230,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,152[.]89[.]170[.]194,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,180[.]232[.]236[.]101,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,103[.]235[.]74[.]72,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,201[.]79[.]120[.]217,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,112[.]78[.]154[.]32,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,167[.]71[.]75[.]155,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,43[.]163[.]8[.]253,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,51[.]79[.]199[.]209,WP Rocket unauthenticated RCE via rocket_beacon,hunting/2026-11-30.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,194[.]213[.]18[.]54,Metabase CVE-2026-72898 session forging,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,45[.]83[.]182[.]68,Metabase CVE-2026-72898 session forging,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,62[.]106[.]66[.]187,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,5[.]255[.]101[.]162,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,84[.]200[.]205[.]145,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,64[.]95[.]13[.]164,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,194[.]61[.]120[.]233,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+domain,licensering[.]com,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+sha256,a77215147d4584c0fb3b12be5473c31be67bdb34b21d2d00d912a4de2996b282,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+sha256,847a0408ae3bc0362261ff294f4506994ca77d095afe9dcdd6d2e117f7d8def1,Rhysida affiliate,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,110[.]42[.]146[.]198,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,121[.]4[.]132[.]191,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,45[.]92[.]111[.]116:8443,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,45[.]92[.]111[.]163,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,51[.]83[.]77[.]108:18146,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,173[.]212[.]212[.]139,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,45[.]92[.]108-111[.]x,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+domain,myminfin-spf-financesbe[.]xyz,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+email,support.ops+…[@]protonmail[.]com,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+email,infra.ops.…[@]protonmail[.]com,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+email,*[@]bhsp-ops[.]local,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+email,*[@]admin[.]local,BabidiGhost,hunting/2026-11-30.md,https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+ip,95[.]135[.]181[.]84,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+ip,95[.]135[.]181[.]15:443,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+ip,2[.]56[.]123[.]203:80,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+other,0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+sha256,8ce329faca628e440b05115dc445229cf6917b311b8d5607d816020bbc5abe9e,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+sha256,e724dca885921a76bc7521117a19644f01fd8726260963d77e8cea69a288bbeb,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+sha256,22292eb1b41fd5348882d1d4daf5838edacc2b1659017aad3423a882993bd807,NullReceiver,hunting/2026-11-30.md,https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+domain,mail[.]c1a2[.]top,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+ip,8[.]210[.]69[.]51:9876,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+sha256,1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+sha256,393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+sha256,434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+sha256,551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+sha256,5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+url,hxxps://mail[.]c1a2[.]top/dl/7zr.exe,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+url,hxxps://mail[.]c1a2[.]top/dl/dsv2_py39_agent.7z,Q-Dir and DesktopOK official installers and updates trojanized with a Python RAT,hunting/2026-11-30.md,https://asec.ahnlab.com/en/96827/
+domain,filemanager-gdrive[.]us[.]com,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+domain,speed-rankeer-east[.]com,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+domain,secureapi-token[.]us[.]com,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+domain,rest-api-tokensanitaized[.]us[.]com,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+domain,indexgatecdn[.]us[.]com,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+ip,45[.]227[.]255[.]103:443,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+sha256,3f5df33f6b1733aecef9ad2a2f284c0b844300e6f320768d046b6de7237425c2,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+sha256,e84cad474e202800db3af7d8a878a0ab175360e1774381847f65a4c5cac38522,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+sha256,2d81e829918ee602b59c47ecc2d447c87f0786408c45ee971db1ddeb414fbd84,CNCMachineRMS RAT,hunting/2026-11-30.md,https://www.secwest.net/healthcare-malware
+sha256,90bbb476eadf0edb28f7042204cbf90065b1112f4152e4f335e85dd76788bf68,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+sha256,da22856f95ee24f8ace4ad1ab04acbd818fd6c3042bc3cf8f1d7cc3fa3edcb2b,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+sha256,6037244a718f2afc2e9eabf6ab253f53fe7b9552792b3533956d63e43e4ac058,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+sha256,c3d72696afe76e0dedf4adf10ef7ea09634d23416c9601b0462ce528fb4a89ab,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+sha256,9d88149b7777a1ca0210e8dc6b2e5a0d9bb7b5971d305025f5b2731cf8a39cf9,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+sha256,fafd6dd22e1375e6613a3038c1a4a8c1b554544c1d423cfc570a81192865c841,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+sha256,c7170a39c92b3dca10bcb23b81014cfc4a1c1429be83b427ba6b23a4ecdf09a1,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+url,hxxps://technoarteng[.]com/wp-content/uploads/2023/11/value.ps1,Mir2k and timdedid,hunting/2026-11-30.md,https://malspark.com/blog/malicious-gguf-models-hugging-face/
+ip,77[.]239[.]124[.]181,"""swag"" DDoS botnet build shop",hunting/2026-11-30.md,https://x.com/Tuxxin/status/2126350028079862001
+domain,swagbotnet[.]duckdns[.]org,"""swag"" DDoS botnet build shop",hunting/2026-11-30.md,https://x.com/Tuxxin/status/2126350028079862001
+sha256,5b1e313565cf965c95b0a095ea08c6a2e6432d6448a085128108c3c547d9bbd8,"""swag"" DDoS botnet build shop",hunting/2026-11-30.md,https://x.com/Tuxxin/status/2126350028079862001
+sha256,4119d11c4203ff8e2ab9a79b9f059af5e0600d366caf635d010e79b860dbf24d,"""swag"" DDoS botnet build shop",hunting/2026-11-30.md,https://x.com/Tuxxin/status/2126350028079862001
+sha256,5920f885480bfd024f18dfe92419c38bc2af1b8acc6112194b79f144d793d4c4,"""swag"" DDoS botnet build shop",hunting/2026-11-30.md,https://x.com/Tuxxin/status/2126350028079862001
+url,hxxp://173[.]249[.]44[.]222:7777/,Fresh open directory and panel,hunting/2026-11-30.md,https://x.com/malwrhunterteam/status/2127408163741630806
+domain,xyzandthehomebois[.]com,Fresh open directory and panel,hunting/2026-11-30.md,https://x.com/malwrhunterteam/status/2127408163741630806
+url,hxxps://48[.]102[.]170[.]4:8101/,Fresh open directory and panel,hunting/2026-11-30.md,https://x.com/malwrhunterteam/status/2127408163741630806

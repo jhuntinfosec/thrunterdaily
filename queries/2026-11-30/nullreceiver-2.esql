@@ -1,0 +1,15 @@
+// Hunt: NullReceiver
+// Date: 2026-11-30
+// ATT&CK: T1195.002, T1059.007, T1204.002, T1546, T1036.008, T1102, T1554, T1555.003, T1528
+// Source: https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE file.name IN (".npm-ws.json", ".npm-ws.pid", ".npm-ws.log", ".npm-ws-runner.js")
+   OR file.hash.sha256 IN ("8ce329faca628e440b05115dc445229cf6917b311b8d5607d816020bbc5abe9e", "e724dca885921a76bc7521117a19644f01fd8726260963d77e8cea69a288bbeb", "22292eb1b41fd5348882d1d4daf5838edacc2b1659017aad3423a882993bd807")
+   OR (file.name == "cli.js" AND file.path LIKE "*npm*" AND event.action IN ("modification", "overwrite") AND process.name IN ("node", "node.exe"))
+   OR TO_STRING(destination.ip) IN ("95.135.181.84", "95.135.181.15", "2.56.123.203")
+| KEEP @timestamp, host.name, event.category, event.action, file.path, process.name, destination.ip, destination.port
+| SORT @timestamp DESC

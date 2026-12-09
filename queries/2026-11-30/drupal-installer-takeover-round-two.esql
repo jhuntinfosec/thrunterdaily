@@ -1,0 +1,18 @@
+// Hunt: Drupal installer takeover, round two
+// Query: installer requests since Nov 17, scored with Drupal's "investigate" rules
+// Date: 2026-11-30
+// ATT&CK: T1190, T1098, T1136.001, T1505.003, T1053.003, T1098.004
+// Source: https://www.drupal.org/sa-core-2026-019
+// Source: https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-site-was-compromised-through-the-installer
+// Source: https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-nginx.access-*, logs-apache.access-*
+| WHERE @timestamp >= TO_DATETIME("2026-11-17T00:00:00.000Z")
+| WHERE url.path LIKE "*/core/install.php"
+| EVAL q = COALESCE(url.query, ""),
+       investigate = CASE((http.request.method == "POST" AND http.response.status_code IN (302, 303)) OR q LIKE "*op=*" OR q LIKE "*id=*", 1, 0)
+| STATS reqs = COUNT(*), investigate_hits = SUM(investigate), methods = VALUES(http.request.method), codes = VALUES(http.response.status_code), max_bytes = MAX(http.response.body.bytes), first = MIN(@timestamp) BY source.ip, host.name
+| WHERE investigate_hits > 0 OR reqs >= 10 OR max_bytes > 5000
+| SORT investigate_hits DESC, first ASC

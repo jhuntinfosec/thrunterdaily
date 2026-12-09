@@ -1,0 +1,15 @@
+// Hunt: Mir2k and timdedid
+// Query: local LLM runtimes that suddenly spawn shells (agent hijack via template)
+// Date: 2026-11-30
+// ATT&CK: T1195.002, T0010, T1027.009, T1059.001, T1053.005, T1547.001, T1555.003, T1056.001, T1113, T1125, T1090.003, T1496
+// Source: https://malspark.com/blog/malicious-gguf-models-hugging-face/
+// Source: https://corgea.com/research/mir2k-timdedid-hugging-face-gguf-chat-template-malware-november-2026
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND event.type == "start"
+| WHERE process.parent.name IN ("ollama.exe", "ollama", "LM Studio.exe", "llama-server.exe", "llama-cli.exe", "llama-server", "llama-cli")
+  AND process.name IN ("powershell.exe", "pwsh.exe", "cmd.exe", "sh", "bash", "curl", "curl.exe")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line
+| SORT @timestamp DESC

@@ -1,0 +1,14 @@
+// Hunt: NullReceiver
+// Date: 2026-11-30
+// ATT&CK: T1195.002, T1059.007, T1204.002, T1546, T1036.008, T1102, T1554, T1555.003, T1528
+// Source: https://cytomate.net/blog/nullreceiver-build-pipeline-backdoor-supply-chain-campaign
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start" AND process.name IN ("node", "node.exe")
+| WHERE process.command_line LIKE "*.ttf*"
+   OR process.command_line RLIKE """.*node(\.exe)?"? +service *"""
+   OR process.command_line LIKE "*npm-ws-runner*"
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.parent.command_line, process.command_line, process.working_directory
+| SORT @timestamp DESC

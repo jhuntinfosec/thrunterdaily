@@ -1,0 +1,17 @@
+// Hunt: Mir2k and timdedid
+// Date: 2026-11-30
+// ATT&CK: T1195.002, T0010, T1027.009, T1059.001, T1053.005, T1547.001, T1555.003, T1056.001, T1113, T1125, T1090.003, T1496
+// Source: https://malspark.com/blog/malicious-gguf-models-hugging-face/
+// Source: https://corgea.com/research/mir2k-timdedid-hugging-face-gguf-chat-template-malware-november-2026
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows"
+| WHERE (process.name IN ("powershell.exe", "pwsh.exe") AND (process.command_line LIKE "*.gguf*" OR process.command_line LIKE "*DeflateStream*" OR process.command_line LIKE "*payload.ps1*" OR process.command_line LIKE "*value.ps1*"))
+   OR process.hash.sha256 IN ("90bbb476eadf0edb28f7042204cbf90065b1112f4152e4f335e85dd76788bf68", "da22856f95ee24f8ace4ad1ab04acbd818fd6c3042bc3cf8f1d7cc3fa3edcb2b")
+   OR file.hash.sha256 IN ("90bbb476eadf0edb28f7042204cbf90065b1112f4152e4f335e85dd76788bf68", "6037244a718f2afc2e9eabf6ab253f53fe7b9552792b3533956d63e43e4ac058", "c3d72696afe76e0dedf4adf10ef7ea09634d23416c9601b0462ce528fb4a89ab", "9d88149b7777a1ca0210e8dc6b2e5a0d9bb7b5971d305025f5b2731cf8a39cf9", "fafd6dd22e1375e6613a3038c1a4a8c1b554544c1d423cfc570a81192865c841", "c7170a39c92b3dca10bcb23b81014cfc4a1c1429be83b427ba6b23a4ecdf09a1")
+   OR file.path LIKE "*Roaming*ollie*" OR (file.name == "payload.ps1" AND file.path LIKE "*Windows*Temp*")
+   OR dns.question.name == "technoarteng.com"
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, file.path, dns.question.name
+| SORT @timestamp DESC

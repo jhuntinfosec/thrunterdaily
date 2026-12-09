@@ -1,0 +1,15 @@
+// Hunt: CNCMachineRMS RAT via fake "PharmaCare Coverage Guide" sent from hijacked Canadian benefits-provider mailboxes
+// Query: DNS logs may show nothing because the RAT uses DoH. Use proxy logs for the domains
+// Date: 2026-11-30
+// ATT&CK: T1566.002, T1204.004, T1218.007, T1218.004, T1574.014, T1547.001, T1053.005, T1071.004, T1572, T1125, T1123
+// Source: https://www.secwest.net/healthcare-malware
+// Source: https://www.privacyaffairs.com/fake-pharmacare-guide-malware/
+// Briefing: hunting/2026-11-30.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE url.domain IN ("filemanager-gdrive.us.com", "speed-rankeer-east.com", "secureapi-token.us.com", "rest-api-tokensanitaized.us.com", "indexgatecdn.us.com")
+   OR dns.question.name IN ("filemanager-gdrive.us.com", "speed-rankeer-east.com", "secureapi-token.us.com", "rest-api-tokensanitaized.us.com", "indexgatecdn.us.com")
+| STATS hits = COUNT(*), first = MIN(@timestamp) BY source.ip, user.name, url.domain, dns.question.name
+| SORT first ASC
