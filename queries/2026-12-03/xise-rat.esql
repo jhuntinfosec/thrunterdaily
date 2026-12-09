@@ -1,0 +1,20 @@
+// Hunt: XiSe RAT
+// Query: ManageEngine agents pointed at a server that is not yours (replace the placeholder with your own server IP), plus XiSe artifacts
+// Date: 2026-12-03
+// ATT&CK: T1566, T1553.005, T1574.002, T1027.003, T1548.002, T1547.001, T1219
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+// Source: https://x.com/Unit42_Intel/status/2128228475471302726
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 45 days AND host.os.type == "windows"
+| WHERE (registry.path LIKE "*AdventNet\\DesktopCentral\\DCAgent\\ServerInfo*" AND registry.data.strings IS NOT NULL AND NOT registry.data.strings LIKE "*YOUR_DC_SERVER_IP*")
+   OR registry.value == "Microsoft OfficeI"
+   OR process.executable IN ("C:\\Users\\Public\\UserOOBEBrokeu.exe")
+   OR file.path LIKE "C:\\ProgramData\\Xise\\*" OR file.path IN ("C:\\111a.zip", "C:\\Users\\Public\\33bbf5a.cat", "C:\\Users\\Public\\libcef.dll")
+   OR destination.ip IN (TO_IP("202.61.160.251"), TO_IP("156.234.7.141"))
+   OR dns.question.name == "xy2-1469461062.cos.ap-jakarta.myqcloud.com"
+   OR file.hash.sha256 IN ("fc8b511833bbaa038a05c9e3e1029668919ffe689e7538b4202c51481288cbc9", "cc7440749985cce9f18a09af42fb16685e676dda677d06a77e51ee3b2676ed03", "124ba34cb2fd1ce70151bb385d9964862c7f7412692e114ac63259a4c3d0865a")
+| KEEP @timestamp, host.name, process.name, process.executable, registry.path, registry.data.strings, file.path, destination.ip, dns.question.name
+| SORT @timestamp DESC

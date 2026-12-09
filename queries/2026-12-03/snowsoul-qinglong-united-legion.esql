@@ -1,0 +1,15 @@
+// Hunt: SnowSoul / QingLong / United Legion
+// Query: Mass .meta sidecar creation or high-rate file rewrites by a single non-system process
+// Date: 2026-12-03
+// ATT&CK: T1486, T1485, T1657, T1190
+// Source: https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 7 days AND event.action IN ("creation", "rename", "overwrite")
+| EVAL is_meta = CASE(file.extension == "meta", 1, 0)
+| STATS files = COUNT(*), meta_files = SUM(is_meta), dirs = COUNT_DISTINCT(file.directory), exts = COUNT_DISTINCT(file.extension)
+    BY host.name, process.entity_id, process.executable
+| WHERE meta_files >= 50 OR (files >= 1000 AND dirs >= 50)
+| SORT files DESC

@@ -1,0 +1,18 @@
+// Hunt: DevGating
+// Date: 2026-12-03
+// ATT&CK: T1195.001, T1546.018, T1027, T1480.001, T1620, T1102
+// Source: https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+// Source: https://www.infosecurity-magazine.com/news/devgating-pypi-malware-devs/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days
+| WHERE file.name IN ("py_abi2-log.pth", "pylog.txt", "pip3-update.py")
+   OR file.path LIKE "*py_log2*" OR file.path LIKE "*_distutils_hack*__base__.py"
+   OR (file.extension == "pth" AND event.action == "creation" AND file.path LIKE "*-packages*" AND NOT process.name IN ("pip", "pip3", "python", "python3", "uv", "poetry", "conda"))
+   OR (process.name LIKE "pip*" AND (process.command_line LIKE "*mailreader*" OR process.command_line LIKE "*confext*" OR process.command_line LIKE "*colook*" OR process.command_line LIKE "*basic-crypt*" OR process.command_line LIKE "*webreader*"))
+   OR dns.question.name IN ("api.npoint.io", "tzqrmubxuluyccmiialf.supabase.co", "frjmzbjbhwvtdnsuodmu.supabase.co")
+   OR file.hash.sha256 IN ("824b3df224c9052ae9c01f4dc6807014eecb37855fc888b16c9098887f962fb0", "8b39970f7fc5c58646980092f0114753280ca5ed7df00f3e8d0774f430281631", "c7b794f17288e30aeb665530f7f358887a2861889c53f24fa29b7b8e8a69258b", "d3927b5df082941274e3774df444ed34e6326045ba18af9ec20127cb8d4932bf")
+| KEEP @timestamp, host.name, host.os.type, user.name, process.name, process.command_line, file.path, dns.question.name
+| SORT @timestamp DESC

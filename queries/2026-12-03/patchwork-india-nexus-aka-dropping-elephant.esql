@@ -1,0 +1,18 @@
+// Hunt: Patchwork (India-nexus; aka Dropping Elephant)
+// Date: 2026-12-03
+// ATT&CK: T1566.001, T1566.002, T1204.002, T1059.001, T1027.010, T1053.005, T1036.004, T1574.002, T1027.003, T1016, T1071.001, T1110.003, T1190
+// Source: https://www.group-ib.com/blog/patchwork-exposed/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "windows"
+| WHERE (process.name IN ("powershell.exe", "cmd.exe") AND (process.command_line LIKE "*iw''r*" OR process.command_line LIKE "*r''en*" OR process.command_line LIKE "*where p*s*ll.?x?*"))
+   OR (process.name == "schtasks.exe" AND process.command_line RLIKE ".*(GoogleReport|MicrosoftEdgeUpdateTask|GoogleTaskMachineQ|GoogleUpdateTaskMachineBA|GoogleErrorReport).*" AND (process.command_line LIKE "*\\Users\\Public\\*" OR process.command_line LIKE "*\\Windows\\Tasks\\*"))
+   OR (process.name IN ("cef_frame.exe", "cef_demo.exe", "NVIDIA_Share.exe", "Cortana.exe", "SystemSettings.exe", "dpapimig.exe", "java.exe", "vlc.exe", "Fondue.exe", "msdtc32.exe")
+       AND (process.executable LIKE "C:\\Users\\Public\\*" OR process.executable LIKE "C:\\Windows\\Tasks\\*"))
+   OR dns.question.name IN ("secscience.org", "graypark.org", "metaslate.org", "techmomentum.org", "techoption.org", "webmajic.org", "asiannetmark.org", "paksecure.org")
+   OR destination.ip IN (TO_IP("162.216.241.163"), TO_IP("103.215.74.70"), TO_IP("103.168.66.36"), TO_IP("162.252.173.88"), TO_IP("82.29.132.122"), TO_IP("5.252.177.229"), TO_IP("185.233.166.207"))
+   OR file.hash.sha256 IN ("2e96a97fe4567644496707b21e8f56dab4d73ce2c233ae468dc9e51bb6bd7225", "9e97ed6a733f9592bbd3d27af754967dd2c421b0ea4d0a17c0134e21e545f656", "5dc55f319326417ef66a69045feee207a062b4120a74877e3f4f30eaf61ae5cf", "be0a57397f20f03e642357dbb33ed0455d18cd999e94f8547bc3202e3d73d3ac")
+| KEEP @timestamp, host.name, process.parent.name, process.name, process.executable, process.command_line, dns.question.name, destination.ip
+| SORT @timestamp DESC

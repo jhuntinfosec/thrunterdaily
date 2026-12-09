@@ -1,0 +1,18 @@
+// Hunt: Neural Override
+// Date: 2026-12-03
+// ATT&CK: T1059.006, T1102.002, T1071.001, T1547.001, T1053.005, T1543.003, T1091, T1486, T1498, T1555
+// Source: https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (dns.question.name IN ("api.telegram.org", "openrouter.ai", "manybot.io") AND NOT process.name IN ("chrome.exe", "msedge.exe", "firefox.exe", "Telegram.exe", "brave.exe"))
+   OR registry.value == "SystemHelper"
+   OR (process.name == "schtasks.exe" AND process.command_line LIKE "*SystemHelper*")
+   OR process.executable == "C:\\Windows\\System32\\SystemHelper.exe"
+   OR file.name IN ("SystemHelper.py", "scada_commander.py")
+   OR process.command_line LIKE "*scada_commander.py*"
+   OR file.hash.sha256 IN ("7eb8b6b1b5934a5f1011320c27a25e30d69c76a8a338a42b74eeccb04080e06e", "e7c63a717539e2c78a1600dbb69ce0c48d9707832c8a747e9d211a6a711b1cd9", "cee0bc699073dbcf97b68e05110a29503b844748bcd2492cbae0f6882a3775e0", "fb9abe6285fc0152b35673b36a5fbf1893bf8592fac7e352357ab4bdeccd67f1", "5138f443dfd519c77adcfc1f86821cd1821a558e3e2c5a09b9cc6aab84639657")
+| STATS events = COUNT(*), domains = VALUES(dns.question.name), cmds = VALUES(process.command_line) BY host.name, process.name
+| SORT events DESC

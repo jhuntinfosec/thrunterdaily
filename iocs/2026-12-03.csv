@@ -1,0 +1,147 @@
+type,value,context,briefing,source_url
+ip,181[.]214[.]147[.]42,Device-code phishing → rogue Entra ID device registrations,hunting/2026-12-03.md,https://www.huntress.com/blog/device-code-phishing-m365-registrations
+ip,92[.]62[.]251[.]249,Device-code phishing → rogue Entra ID device registrations,hunting/2026-12-03.md,https://www.huntress.com/blog/device-code-phishing-m365-registrations
+ip,37[.]252[.]11[.]196,Device-code phishing → rogue Entra ID device registrations,hunting/2026-12-03.md,https://www.huntress.com/blog/device-code-phishing-m365-registrations
+ip,146[.]103[.]38[.]149,Device-code phishing → rogue Entra ID device registrations,hunting/2026-12-03.md,https://www.huntress.com/blog/device-code-phishing-m365-registrations
+ip,193[.]109[.]193[.]166,Device-code phishing → rogue Entra ID device registrations,hunting/2026-12-03.md,https://www.huntress.com/blog/device-code-phishing-m365-registrations
+ip,47[.]238[.]130[.]37:443,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+ip,8[.]210[.]203[.]136:443,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+ip,47[.]239[.]64[.]37:7006/7007,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+ip,8[.]210[.]20[.]147:443,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+ip,47[.]238[.]75[.]255,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+ip,47[.]238[.]204[.]139,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+domain,cloudfronts[.]top,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+sha256,288ec3ce9379e2f29f246d2fb1286bdf95c4dade99d6b037ead18db35b2a859c,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+sha256,be30ca3f9298487611dd1d689d963665d8a74e494ad22006b6257518acf8ca44,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+sha256,7b4d5c4ab6db6ccdd0a0ad40d4177c85e7c1daa7c58b691303ff9608e8397b6c,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+sha256,efff67d3ac9fc5f70710c3d915f58c1e9a35ad86a3bc9f716ba72533f13ee1a1,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+sha256,4b2097d8cbec7d29068111628a7689941c047fcf5478ab0796b9638979c2a535,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+sha256,2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c,SoftwareOK Q-Dir / DesktopOK supply chain,hunting/2026-12-03.md,https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/
+domain,secscience[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,162[.]216[.]241[.]163,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,graypark[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,103[.]215[.]74[.]70,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,metaslate[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,103[.]168[.]66[.]36,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,techmomentum[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,162[.]252[.]173[.]88,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,techoption[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,82[.]29[.]132[.]122,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,webmajic[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,5[.]252[.]177[.]229,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,asiannetmark[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,185[.]233[.]166[.]207,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,paksecure[.]org,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+sha256,2e96a97fe4567644496707b21e8f56dab4d73ce2c233ae468dc9e51bb6bd7225,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+sha256,9e97ed6a733f9592bbd3d27af754967dd2c421b0ea4d0a17c0134e21e545f656,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+sha256,5dc55f319326417ef66a69045feee207a062b4120a74877e3f4f30eaf61ae5cf,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+sha256,be0a57397f20f03e642357dbb33ed0455d18cd999e94f8547bc3202e3d73d3ac,Patchwork (India-nexus; aka Dropping Elephant),hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,162[.]35[.]188[.]56,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+domain,vps3532757[.]trouble-free[.]net,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+ip,162[.]35[.]188[.]166,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+ip,131[.]196[.]248[.]183,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+md5,c9f16fc94e8c8bb3a10f3e5d9ea60f0f,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+md5,8af376667eb1d40e4ae60c1b26497825,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+md5,0770fb09877f8a6a873d32d411ca1b8f,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+md5,e0d5d82911c6389bd2de768e93cde0d0,KmeX,hunting/2026-12-03.md,https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+domain,screenshots3[.]s[.]gy,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+domain,app[.]probref[.]com,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+ip,35[.]77[.]228[.]201:5188,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+domain,music[.]qwiktees[.]com,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+ip,110[.]173[.]53[.]98:80,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+url,hxxps://storage[.]googleapis[.]com/qm02bc/Image2026112567441.com,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+sha256,c95704e85c1b079f1b00bb3fd28f1911b627348abf56897cc1fcae1511df82bc,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+sha256,c015f929bc45afdd2dc075b034e6b74e5f33c6ac88645c8b7f723e2a0de3b0ca,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+sha256,a64cd8f5594be84c69a5e40d0d8f38504e962f0d797668c61900304794e5ed3e,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+sha256,35105475bace22505307429e5a5c7264cfb2f8141da64d3bdee0784ae23e6a23,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+sha256,7458d0bdbb272f69abd024bf3bff24d0e595dd86a66d58a5ab6b4975d6003481,Golden Gh0st RAT via fake support-ticket link,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+ip,202[.]61[.]160[.]251:5788,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+url,hxxps://156[.]234[.]7[.]141:8383,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+url,hxxps://xy2-1469461062[.]cos[.]ap-jakarta[.]myqcloud[.]com/111a.zip,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+sha256,fc8b511833bbaa038a05c9e3e1029668919ffe689e7538b4202c51481288cbc9,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+sha256,cc7440749985cce9f18a09af42fb16685e676dda677d06a77e51ee3b2676ed03,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+sha256,124ba34cb2fd1ce70151bb385d9964862c7f7412692e114ac63259a4c3d0865a,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+sha256,180195558475b32abedb88b3103c06ee464148809986b78de32d8fdba897c516,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+sha256,35cd7b4426ad21437488e165fc722a2787764442f54fd78ba9398a83ab835f39,XiSe RAT,hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt
+domain,snekblockdev[.]com,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,dordola[.]com,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,zmodrelay[.]com,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,velmontriq[.]net,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,cyberleakgta6[.]net,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+url,hxxps://horizonlauncher[.]net/install.ps1,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,nimbuskeep[.]com,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,192[.]30[.]240[.]26:7777,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,45[.]142[.]143[.]218,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+sha256,28f9725fc6a701fc5d3e06c5687c2a842e0cdf79b9b2780fb5a804fc006410e8,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+sha256,d2864011d5c680da511a417ea492caef3b27f4967de62e6257ec3b4e475492e8,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+sha256,18dd64270e540a52db41bf77e357df709cbecab88e160bd66c23b63f9240ab38,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+sha256,33f1649976ff7a6c1a785a1d9eb091e078a5d653bff5f696fa48d80d5ef904f3,MoggyDay Hub,hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+md5,6a3221b95503aa1ac28f3469f9073016,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+url,hxxps://api[.]npoint[.]io/df37d3253fff53e2034f/login,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+url,hxxps://tzqrmubxuluyccmiialf[.]supabase[.]co/functions/v1/register,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+url,hxxps://frjmzbjbhwvtdnsuodmu[.]supabase[.]co/functions/v1/save,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+sha256,824b3df224c9052ae9c01f4dc6807014eecb37855fc888b16c9098887f962fb0,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+sha256,8b39970f7fc5c58646980092f0114753280ca5ed7df00f3e8d0774f430281631,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+sha256,c7b794f17288e30aeb665530f7f358887a2861889c53f24fa29b7b8e8a69258b,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+sha256,d3927b5df082941274e3774df444ed34e6326045ba18af9ec20127cb8d4932bf,DevGating,hunting/2026-12-03.md,https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer
+domain,test[.]staticvpn[.]us,CookieMorpher,hunting/2026-12-03.md,https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher
+domain,ntp[.]nexusvpn[.]cloud,CookieMorpher,hunting/2026-12-03.md,https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher
+sha256,b9b717ee96019dc1614621852a01db1f4d6c12c754fab0ca20e86921f593d12f,CookieMorpher,hunting/2026-12-03.md,https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher
+sha256,588aa7c40c2d6c51e684182cfc1a4027be56d73ce3a3821d669893dcbd32b602,CookieMorpher,hunting/2026-12-03.md,https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher
+domain,outlook1[.]microsoft[.]l[.]lc,PureRAT via fake KRAFTON,hunting/2026-12-03.md,https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+ip,222[.]255[.]184[.]131,PureRAT via fake KRAFTON,hunting/2026-12-03.md,https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+sha256,3a82fcaef705d3058f1df4319d184eac5c85789a2ae6ddfe6f9b747a89c3fd35,PureRAT via fake KRAFTON,hunting/2026-12-03.md,https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+sha256,6fda4574c78db610e98db1a1eb0b8ab1cbd0ae678da55c8cae90ad414ed65ca9,PureRAT via fake KRAFTON,hunting/2026-12-03.md,https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+sha256,1c05fb0dcd0d725986f190a38ae7ebf48ce0cefbb924006b1477a987b15b9bdd,PureRAT via fake KRAFTON,hunting/2026-12-03.md,https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+sha256,12751fa5e4d6b93226ed0b6eeaffcdd6948f20349c990ea430eed860df480752,PureRAT via fake KRAFTON,hunting/2026-12-03.md,https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+url,manybot[.]io/webhook/7122631458/,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+url,openrouter[.]ai/api/v1/chat/completions,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+sha256,7eb8b6b1b5934a5f1011320c27a25e30d69c76a8a338a42b74eeccb04080e06e,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+sha256,e7c63a717539e2c78a1600dbb69ce0c48d9707832c8a747e9d211a6a711b1cd9,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+sha256,cee0bc699073dbcf97b68e05110a29503b844748bcd2492cbae0f6882a3775e0,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+sha256,fb9abe6285fc0152b35673b36a5fbf1893bf8592fac7e352357ab4bdeccd67f1,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+sha256,5138f443dfd519c77adcfc1f86821cd1821a558e3e2c5a09b9cc6aab84639657,Neural Override,hunting/2026-12-03.md,https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+domain,gov-pksupport[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,n3rcgovpk[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,205[.]234[.]170[.]30,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,javacare[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,72[.]51[.]57[.]5,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,arrayhouse[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,193[.]226[.]78[.]46,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,gclsi-powers[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,205[.]234[.]170[.]213,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,futuregreenpower[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,178[.]83[.]121[.]208,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,142[.]202[.]191[.]210,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,gcl-power[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,74[.]119[.]193[.]15,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,lkcert[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,213[.]145[.]86[.]206,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,wtechnote[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+ip,103[.]57[.]248[.]146,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,pakonline[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,baykartach[.]com,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,qavonix[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,psca-gop[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,pakpower[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,pkenergy[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,pakistanpower[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,navalinfo[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,slweserver[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,asfpk[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,pakfileserver[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,boxmoto[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,pakpower[.]live,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,conteck[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,coolight[.]org,"Patchwork open directories, more infrastructure (Group-IB)",hunting/2026-12-03.md,https://www.group-ib.com/blog/patchwork-exposed/
+domain,gta6cloud[.]nexus,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,gta6cloudplay[.]com,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,asgamehub[.]com,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,pctrainerhub[.]com,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,pctrainershub[.]com,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+domain,moggydaytrainer[.]com,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,103[.]139[.]48[.]154,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,213[.]193[.]244[.]42,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,213[.]193[.]244[.]0/24,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,213[.]193[.]244[.]49,MoggyDay Hub lure sites and hosting (ReversingLabs),hunting/2026-12-03.md,https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+ip,110[.]173[.]53[.]98,Golden Gh0st secondary server (Unit 42),hunting/2026-12-03.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt

@@ -1,0 +1,17 @@
+// Hunt: UAT-10147
+// Query: ArcGIS token brute force and upload traversal, plus generic "many distinct exploit paths per source" (web/proxy logs)
+// Date: 2026-12-03
+// ATT&CK: T1595.002, T1190, T1110.001, T1505.003, T1588.005, T1588.007
+// Source: https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days AND url.path IS NOT NULL
+| EVAL arcgis_token = CASE(url.path LIKE "*/arcgis/tokens*" OR url.path LIKE "*/sharing/rest/generateToken*", 1, 0),
+       traversal = CASE(url.original LIKE "*..%2f*" OR url.original LIKE "*../*" OR url.original LIKE "*..%5c*", 1, 0),
+       arcgis_upload = CASE(url.path LIKE "*/uploads/upload*" OR url.path LIKE "*/addItem*" OR url.path LIKE "*applyEdits*", 1, 0)
+| STATS reqs = COUNT(*), paths = COUNT_DISTINCT(url.path), token_hits = SUM(arcgis_token), trav = SUM(traversal), uploads = SUM(arcgis_upload), uas = VALUES(user_agent.original)
+    BY source.ip
+| WHERE token_hits >= 20 OR (trav >= 5 AND uploads >= 1) OR paths >= 300
+| SORT reqs DESC

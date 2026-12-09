@@ -1,0 +1,16 @@
+// Hunt: Device-code phishing → rogue Entra ID device registrations
+// Query: New device registrations whose names or details match the campaign (Entra ID audit logs; check the target-resource field names in your integration version)
+// Date: 2026-12-03
+// ATT&CK: T1566, T1528, T1550.001, T1098.005, T1078.004, T1090.002, T1588.002
+// Source: https://www.huntress.com/blog/device-code-phishing-m365-registrations
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-azure.auditlogs-*
+| WHERE @timestamp >= NOW() - 45 days
+| WHERE azure.auditlogs.operation_name IN ("Add device", "Register device", "Add registered owner to device", "Add registered users to device")
+| EVAL dev = MV_CONCAT(TO_STRING(azure.auditlogs.properties.target_resources.0.display_name), ",")
+| WHERE dev RLIKE "MH-[0-9A-F]{16}" OR dev RLIKE "DESKTOP-[A-Z0-9]{6}" OR dev RLIKE "Device-[0-9a-fA-F]{8}" OR dev == "GraphSpy-Device"
+   OR MV_CONCAT(TO_STRING(azure.auditlogs.properties.additional_details.value), ",") LIKE "*10.0.19041.928*"
+| KEEP @timestamp, azure.auditlogs.operation_name, dev, azure.auditlogs.properties.initiated_by.user.userPrincipalName, source.ip
+| SORT @timestamp DESC

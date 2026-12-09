@@ -1,0 +1,18 @@
+// Hunt: KmeX
+// Date: 2026-12-03
+// ATT&CK: T1190, T1078, T1505.003, T1059.001, T1059.006, T1056.001, T1555, T1046, T1572, T1090, T1005, T1041
+// Source: https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 120 days
+| WHERE destination.ip IN (TO_IP("162.35.188.56"), TO_IP("162.35.188.166"), TO_IP("131.196.248.183"))
+   OR source.ip IN (TO_IP("162.35.188.56"), TO_IP("162.35.188.166"), TO_IP("131.196.248.183"))
+   OR url.path LIKE "/wls-wsat/*" OR url.path LIKE "/_async/AsyncResponseService*"
+   OR url.query LIKE "*jato.pageSession=*"
+   OR file.name IN ("cgv.jsp", "kx.sh", "kxstage.ps1", "dump31d.ps1", "qvd_exfil1.ps1", "qvd_recon.ps1", "x.ps1")
+   OR (process.name LIKE "chisel*" OR process.command_line LIKE "*R:socks*")
+   OR file.hash.md5 IN ("c9f16fc94e8c8bb3a10f3e5d9ea60f0f", "8af376667eb1d40e4ae60c1b26497825", "0770fb09877f8a6a873d32d411ca1b8f", "e0d5d82911c6389bd2de768e93cde0d0")
+| KEEP @timestamp, host.name, event.dataset, source.ip, destination.ip, destination.port, url.path, process.name, process.command_line, file.name
+| SORT @timestamp DESC

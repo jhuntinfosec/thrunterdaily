@@ -1,0 +1,17 @@
+// Hunt: Device-code phishing → rogue Entra ID device registrations
+// Query: Device-code sign-ins to the Authentication Broker, or any sign-in from the operator IPs (Entra ID sign-in logs)
+// Date: 2026-12-03
+// ATT&CK: T1566, T1528, T1550.001, T1098.005, T1078.004, T1090.002, T1588.002
+// Source: https://www.huntress.com/blog/device-code-phishing-m365-registrations
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-azure.signinlogs-*
+| WHERE @timestamp >= NOW() - 45 days
+| WHERE azure.signinlogs.properties.authentication_protocol == "deviceCode"
+   OR azure.signinlogs.properties.app_display_name == "Microsoft Authentication Broker"
+   OR source.ip IN (TO_IP("181.214.147.42"), TO_IP("92.62.251.249"), TO_IP("37.252.11.196"), TO_IP("146.103.38.149"), TO_IP("193.109.193.166"))
+   OR user_agent.original LIKE "python-requests*"
+| STATS logins = COUNT(*), ips = VALUES(source.ip), uas = VALUES(user_agent.original), apps = VALUES(azure.signinlogs.properties.app_display_name)
+    BY azure.signinlogs.properties.user_principal_name
+| SORT logins DESC

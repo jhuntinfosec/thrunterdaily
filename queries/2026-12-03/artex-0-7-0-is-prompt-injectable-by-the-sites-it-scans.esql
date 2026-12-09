@@ -1,0 +1,14 @@
+// Hunt: ARTEX ≤0.7.0 is prompt-injectable by the sites it scans
+// Query: Canary tripwire (replace the placeholder with your own unique token path)
+// Date: 2026-12-03
+// ATT&CK: T1595.002, T1190
+// Source: https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58
+// Source: https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE url.path LIKE "*REPLACE_WITH_CANARY_TOKEN*" OR url.query LIKE "*REPLACE_WITH_CANARY_TOKEN*" OR dns.question.name LIKE "*replace-with-canary-token*"
+| STATS hits = COUNT(*), first = MIN(@timestamp), uas = VALUES(user_agent.original), paths = VALUES(url.original) BY source.ip
+| SORT first ASC

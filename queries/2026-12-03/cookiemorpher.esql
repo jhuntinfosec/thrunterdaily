@@ -1,0 +1,18 @@
+// Hunt: CookieMorpher
+// Date: 2026-12-03
+// ATT&CK: T1204.002, T1059.001, T1027, T1562.001, T1055, T1053.005, T1562.004, T1110, T1496
+// Source: https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (process.name IN ("cmd.exe", "findstr.exe") AND process.command_line LIKE "*lssza4b6*")
+   OR (process.name == "schtasks.exe" AND process.command_line RLIKE ".*/TN \"?PSAG[0-9A-Fa-f]{8}.*")
+   OR (process.name == "netsh.exe" AND process.command_line LIKE "*name=\"PSAG-P-*")
+   OR process.command_line LIKE "*psag-script-*.ps1*" OR process.command_line LIKE "*psag-exec-*.sql*"
+   OR file.name LIKE "psag-native-*.log"
+   OR dns.question.name IN ("staticvpn.us", "test.staticvpn.us", "ntp.nexusvpn.cloud")
+   OR file.hash.sha256 == "b9b717ee96019dc1614621852a01db1f4d6c12c754fab0ca20e86921f593d12f"
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line, file.path, dns.question.name
+| SORT @timestamp DESC

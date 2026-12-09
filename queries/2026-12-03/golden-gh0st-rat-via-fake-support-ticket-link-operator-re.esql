@@ -1,0 +1,21 @@
+// Hunt: Golden Gh0st RAT via fake support-ticket link; operator re-tools within minutes of EDR blocks
+// Date: 2026-12-03
+// ATT&CK: T1566.002, T1204.002, T1574.002, T1036.005, T1547.001, T1071.001, T1620
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Golden-Gh0st-RAT-and-DLL-Side-Loading-Activity.txt
+// Source: https://x.com/Unit42_Intel/status/2128266735216218615
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (process.name == "msedge.exe" AND NOT process.executable LIKE "C:\\Program Files*")
+   OR (process.name == "svchost.exe" AND process.command_line LIKE "* 201 0*" AND process.parent.name != "services.exe")
+   OR process.name IN ("QMWeiyun.exe", "QQMusicSvr.exe", "QtsUpdater.exe")
+   OR registry.value IN ("QMWeiyunUpdat", "QQMusicSvrUpdat")
+   OR file.path == "C:\\ProgramData\\tor.dat"
+   OR (event.category == "library" AND (dll.name LIKE "*.AK" OR dll.name LIKE "*.pea"))
+   OR dns.question.name IN ("app.probref.com", "music.qwiktees.com", "screenshots3.s.gy")
+   OR destination.ip IN (TO_IP("35.77.228.201"), TO_IP("110.173.53.98"))
+   OR file.hash.sha256 IN ("c95704e85c1b079f1b00bb3fd28f1911b627348abf56897cc1fcae1511df82bc", "c015f929bc45afdd2dc075b034e6b74e5f33c6ac88645c8b7f723e2a0de3b0ca", "a64cd8f5594be84c69a5e40d0d8f38504e962f0d797668c61900304794e5ed3e", "35105475bace22505307429e5a5c7264cfb2f8141da64d3bdee0784ae23e6a23", "7458d0bdbb272f69abd024bf3bff24d0e595dd86a66d58a5ab6b4975d6003481")
+| KEEP @timestamp, host.name, process.parent.name, process.name, process.executable, process.command_line, dll.name, registry.path, dns.question.name, destination.ip
+| SORT @timestamp DESC

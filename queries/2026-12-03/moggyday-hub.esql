@@ -1,0 +1,19 @@
+// Hunt: MoggyDay Hub
+// Date: 2026-12-03
+// ATT&CK: T1189, T1204.002, T1574.002, T1055, T1564.001, T1555.003, T1539, T1071.001
+// Source: https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 45 days AND host.os.type == "windows"
+| WHERE (process.name == "unlodctr.exe" AND NOT process.executable LIKE "C:\\Windows\\*")
+   OR (process.name == "waitfor.exe" AND event.category == "network")
+   OR (event.category == "network" AND destination.port == 7777 AND process.name IN ("waitfor.exe", "where.exe", "dllhost.exe", "RuntimeBroker.exe", "sihost.exe"))
+   OR file.path LIKE "*\\IconCacheToDelete\\0a3f2c91*" OR file.path LIKE "*\\Windows\\Caches\\c4f91a2b*"
+   OR (process.name == "powershell.exe" AND process.command_line LIKE "*horizonlauncher*")
+   OR dns.question.name IN ("velmontriq.net", "dordola.com", "zmodrelay.com", "cyberleakgta6.net", "horizonlauncher.net", "nimbuskeep.com", "snekblockdev.com")
+   OR destination.ip IN (TO_IP("192.30.240.26"), TO_IP("45.142.143.218"))
+   OR file.hash.sha256 IN ("28f9725fc6a701fc5d3e06c5687c2a842e0cdf79b9b2780fb5a804fc006410e8", "d2864011d5c680da511a417ea492caef3b27f4967de62e6257ec3b4e475492e8", "18dd64270e540a52db41bf77e357df709cbecab88e160bd66c23b63f9240ab38", "33f1649976ff7a6c1a785a1d9eb091e078a5d653bff5f696fa48d80d5ef904f3")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.executable, process.command_line, file.path, dns.question.name, destination.ip, destination.port
+| SORT @timestamp DESC

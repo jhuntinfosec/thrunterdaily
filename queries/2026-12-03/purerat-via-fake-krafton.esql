@@ -1,0 +1,16 @@
+// Hunt: PureRAT via fake KRAFTON
+// Date: 2026-12-03
+// ATT&CK: T1566.002, T1027.013, T1574.002, T1053.005, T1059.006, T1620, T1573
+// Source: https://sublime.security/blog/fake-krafton-copyright-notice-delivers-purerat/
+// Briefing: hunting/2026-12-03.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (event.category == "library" AND dll.name == "oledlg.dll" AND NOT dll.path LIKE "C:\\Windows\\*")
+   OR (event.category == "network" AND destination.port IN (56001, 56002, 56003))
+   OR dns.question.name == "outlook1.microsoft.l.lc"
+   OR destination.ip == TO_IP("222.255.184.131")
+   OR file.hash.sha256 IN ("6fda4574c78db610e98db1a1eb0b8ab1cbd0ae678da55c8cae90ad414ed65ca9", "1c05fb0dcd0d725986f190a38ae7ebf48ce0cefbb924006b1477a987b15b9bdd", "12751fa5e4d6b93226ed0b6eeaffcdd6948f20349c990ea430eed860df480752")
+| KEEP @timestamp, host.name, process.name, process.executable, dll.path, destination.ip, destination.port, dns.question.name
+| SORT @timestamp DESC
