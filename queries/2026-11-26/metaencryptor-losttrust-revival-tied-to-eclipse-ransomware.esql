@@ -1,0 +1,15 @@
+// Hunt: MetaEncryptor / LostTrust revival, tied to Eclipse ransomware
+// Query: DNS/network hits on the crew's C2 and relay domains and IPs
+// Date: 2026-11-26
+// ATT&CK: T1190, T1505.003, T1574.001, T1036.005, T1550.001, T1557.001, T1110.003, T1087.002, T1210, T1213, T1572, T1090, T1105, T1219, T1102.002, T1657
+// Source: https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL q = TO_LOWER(dns.question.name)
+| WHERE q IN ("clubown.com", "sunnygardendz.com", "mimarjewellery.com", "bssrzwkhugoi.net", "lojo2.com", "www.customerlop.top", "rasedy.com")
+   OR destination.ip IN (TO_IP("146.70.101.162"), TO_IP("151.236.22.111"), TO_IP("104.238.140.55"), TO_IP("149.28.253.84"), TO_IP("151.236.19.63"), TO_IP("95.179.140.183"), TO_IP("23.106.39.48"), TO_IP("185.42.61.67"))
+| STATS hits = COUNT(*), last_seen = MAX(@timestamp), procs = VALUES(process.name) BY host.name, q, destination.ip
+| SORT last_seen DESC

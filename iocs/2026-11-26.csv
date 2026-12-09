@@ -1,0 +1,53 @@
+type,value,context,briefing,source_url
+ip,91[.]211[.]251[.]112:8001,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,193[.]148[.]56[.]72,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,37[.]221[.]208[.]216,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,45[.]66[.]35[.]11,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,64[.]65[.]0[.]120,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,64[.]65[.]62[.]160,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,89[.]47[.]51[.]90,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+ip,92[.]60[.]37[.]247,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+domain,ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid[.]onion,Xen Orchestra VSA-2026-062 / CVE-2026-133469,hunting/2026-11-26.md,https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/
+sha256,14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8,Hyadina / GodDamn ransomware,hunting/2026-11-26.md,https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+sha256,470d681572ffde9b13e680d069be86bbba37120e4855e64efadc7aeb7cdf699d,Hyadina / GodDamn ransomware,hunting/2026-11-26.md,https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+sha256,72bd1876399767551f2164f707fadbaa41a9772a29307665ad3c119d23e78860,Hyadina / GodDamn ransomware,hunting/2026-11-26.md,https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+sha256,ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf,Hyadina / GodDamn ransomware,hunting/2026-11-26.md,https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+sha256,8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee,Hyadina / GodDamn ransomware,hunting/2026-11-26.md,https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+domain,clubown[.]com,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,146[.]70[.]101[.]162,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,151[.]236[.]22[.]111,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,104[.]238[.]140[.]55,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,149[.]28[.]253[.]84,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,151[.]236[.]19[.]63,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,95[.]179[.]140[.]183,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,23[.]106[.]39[.]48,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,185[.]42[.]61[.]67,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,sunnygardendz[.]com,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,mimarjewellery[.]com,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,bssrzwkhugoi[.]net,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,lojo2[.]com,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,www[.]customerlop[.]top,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,rasedy[.]com,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,020db89d41e277f9e3825d71fe61dda6473d62eca1bc8b019c2cfe5c49412fc3,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,8d7613ff3552619aa18e0e6ab5d35cbc12abb425b24e1f4a18d0bbc606e0c845,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,f2d86abbb8f49cf19be5d910e87bfce5e1f62525a46a2da833e7daf04809a13b,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,3fb0fa16dbacde33402242cb71d2eed04550eec14f7a6670ec92785f05612d96,MetaEncryptor / LostTrust revival,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,45[.]83[.]180[.]113,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,91[.]236[.]230[.]9,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,74[.]63[.]203[.]115,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,45[.]83[.]182[.]68,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,101[.]99[.]92[.]128:35045,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,194[.]213[.]18[.]54:16252,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+domain,lababalbaba[.]com,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+domain,sb-it-support[.]com,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+sha256,36c89cddd8e9edb4f7f2a88e86d828a33428247a75e55e4c2252f06a033e44ca,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+sha256,5ec1fe899277b0f489fcc20783abb3385e7f15b23bcaf44832ad57379ee13371,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+sha256,c1d26614cb1469e0651435a8e6301f6e38d4fa0add4fea138fe708e6669a2c33,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+sha256,e1d539437644e653a5b2dbf43bd1be03505b5997979c1f7229724e4ea9236228,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+sha256,41f34eed79c86341006666612500ae60e95da761ee04332d3601e3a181083cdf,Hunt.io,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+domain,metacrptmytukkj7ajwjovdpjqzd7esg5v3sg344uzhigagpezcqlpyd[.]onion,LostTrust/Eclipse build/C2 server with open directories,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,metacrpttdfpbm4qoxzcrqqgr6e6zafpazgxm72knmujw2mwvi34rwad[.]onion,LostTrust/Eclipse build/C2 server with open directories,hunting/2026-11-26.md,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,45[.]83[.]180[.]113:19001,Hunt.io open directories,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,74[.]63[.]203[.]115:18111,Hunt.io open directories,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+ip,45[.]83[.]182[.]68:7443,Hunt.io open directories,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+sha256,1ba2ec04908a4c4696f2f740f04588708c0c3afc7efbebc0aa69f39b78fc535b,Hunt.io open directories,hunting/2026-11-26.md,https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms

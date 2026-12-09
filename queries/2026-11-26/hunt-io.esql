@@ -1,0 +1,15 @@
+// Hunt: Hunt.io
+// Query: Java app servers dropping or launching EXEs from the Windows temp dir (the JDBC-provider launcher), and the svc_audit account
+// Date: 2026-11-26
+// ATT&CK: T1595.002, T1589.001, T1190, T1059.003, T1136.001, T1003.003, T1110.002, T1110.004, T1557.001, T1530, T1071.001, T1219, T1572, T1090, T1041
+// Source: https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 60 days AND host.os.type == "windows" AND event.type == "start"
+| WHERE (process.parent.name IN ("java.exe", "javaw.exe") AND TO_LOWER(process.executable) LIKE """c:\\windows\\temp\\*""")
+   OR (process.name IN ("net.exe", "net1.exe") AND process.command_line LIKE "*svc_audit*")
+   OR process.hash.sha256 == "36c89cddd8e9edb4f7f2a88e86d828a33428247a75e55e4c2252f06a033e44ca"
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.executable, process.command_line
+| SORT @timestamp DESC

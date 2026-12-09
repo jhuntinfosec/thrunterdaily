@@ -1,0 +1,15 @@
+// Hunt: Mitel MiCollab AWV (5 CVEs) and Danfoss AK-SM 800A (3 CVEs)
+// Query: shells or downloaders spawned by MiCollab web/app processes (Linux; tune parents to your build)
+// Date: 2026-11-26
+// ATT&CK: T1190, T1505.003, T1059.004
+// Source: https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog
+// Source: https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "linux" AND event.type == "start"
+| WHERE process.parent.name IN ("httpd", "apache2", "java", "tomcat", "php-fpm", "php")
+  AND process.name IN ("sh", "bash", "curl", "wget", "python", "python3", "perl", "nc", "base64")
+| STATS runs = COUNT(*), cmds = VALUES(process.command_line) BY host.name, process.parent.name, process.name
+| SORT runs DESC

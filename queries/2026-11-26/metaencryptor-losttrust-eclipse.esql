@@ -1,0 +1,15 @@
+// Hunt: MetaEncryptor/LostTrust–Eclipse
+// Query: AMSI/ETW tampering indicators in PowerShell script-block logs (event 4104)
+// Date: 2026-11-26
+// ATT&CK: T1562.001, T1083, T1087.002, T1059.001
+// Source: https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-windows.powershell*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE powershell.file.script_block_text LIKE "*AmsiUtils*" OR powershell.file.script_block_text LIKE "*amsiInitFailed*"
+   OR powershell.file.script_block_text LIKE "*AmsiScanBuffer*" OR powershell.file.script_block_text LIKE "*EtwEventWrite*"
+   OR powershell.file.script_block_text LIKE "*PSEtwLogProvider*"
+| STATS blocks = COUNT(*), first_seen = MIN(@timestamp) BY host.name, user.name
+| SORT first_seen DESC

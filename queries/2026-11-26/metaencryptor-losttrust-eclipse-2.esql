@@ -1,0 +1,15 @@
+// Hunt: MetaEncryptor/LostTrust–Eclipse
+// Query: agent-tempo discovery: one process running many distinct discovery binaries within a minute
+// Date: 2026-11-26
+// ATT&CK: T1562.001, T1083, T1087.002, T1059.001
+// Source: https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 7 days AND host.os.type == "windows" AND event.type == "start"
+| WHERE process.name IN ("whoami.exe", "net.exe", "net1.exe", "nltest.exe", "ipconfig.exe", "systeminfo.exe", "quser.exe", "tasklist.exe", "klist.exe", "setspn.exe", "dsquery.exe", "arp.exe", "route.exe", "netstat.exe")
+| EVAL minute = DATE_TRUNC(1 minute, @timestamp)
+| STATS tools = COUNT_DISTINCT(process.name), names = VALUES(process.name) BY host.name, process.parent.entity_id, process.parent.name, minute
+| WHERE tools >= 5
+| SORT tools DESC

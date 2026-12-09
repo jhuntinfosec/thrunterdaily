@@ -1,0 +1,17 @@
+// Hunt: Hyadina / GodDamn ransomware
+// Query: one process creating several kernel-driver services within minutes (the randomizer's retry loop)
+// Date: 2026-11-26
+// ATT&CK: T1068, T1543.003, T1562.001, T1489, T1003.001, T1003.003, T1572, T1505.003, T1021.004, T1486
+// Source: https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+// Source: https://atos.ai/sites/default/files/2026-11/atos-trc-hyadana-goddamn-research.pdf
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-system.system-*
+| WHERE @timestamp >= NOW() - 14 days AND event.code == "7045"
+| EVAL svc_file = TO_LOWER(winlog.event_data.ImagePath)
+| WHERE svc_file LIKE "*.sys*" AND (svc_file LIKE """*\\temp\\*""" OR svc_file LIKE """*\\appdata\\*""" OR svc_file LIKE """*\\users\\public\\*""")
+| EVAL bucket = DATE_TRUNC(10 minutes, @timestamp)
+| STATS services = COUNT_DISTINCT(winlog.event_data.ServiceName), paths = VALUES(svc_file) BY host.name, bucket
+| WHERE services >= 2
+| SORT services DESC

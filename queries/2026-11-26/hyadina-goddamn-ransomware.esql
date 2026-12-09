@@ -1,0 +1,16 @@
+// Hunt: Hyadina / GodDamn ransomware
+// Query: driver loads from temp/user-writable paths, or by the known hashes
+// Date: 2026-11-26
+// ATT&CK: T1068, T1543.003, T1562.001, T1489, T1003.001, T1003.003, T1572, T1505.003, T1021.004, T1486
+// Source: https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+// Source: https://atos.ai/sites/default/files/2026-11/atos-trc-hyadana-goddamn-research.pdf
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.library-*, logs-endpoint.events.file-*, logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows"
+| WHERE file.hash.sha256 IN ("14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8", "ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf", "8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee")
+   OR process.hash.sha256 == "14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8"
+   OR (event.action == "load" AND ENDS_WITH(TO_LOWER(dll.name), ".sys") AND (TO_LOWER(dll.path) LIKE """*\\temp\\*""" OR TO_LOWER(dll.path) LIKE """*\\users\\*"""))
+| KEEP @timestamp, host.name, event.action, process.executable, dll.path, file.path, file.hash.sha256, process.hash.sha256
+| SORT @timestamp DESC

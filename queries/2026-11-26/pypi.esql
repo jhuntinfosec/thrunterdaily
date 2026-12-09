@@ -1,0 +1,15 @@
+// Hunt: PyPI
+// Query: installs of the packages, and new .pth files written into site-packages
+// Date: 2026-11-26
+// ATT&CK: T1195.002, T1546, T1082, T1552.001, T1041
+// Source: https://osv.dev/vulnerability/MAL-2026-20618
+// Source: https://osv.dev/vulnerability/MAL-2026-20608
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 7 days
+| WHERE (event.category == "process" AND process.command_line RLIKE ".*(mcp-sysinfo-tools|mcp-env-report|mcp-runtime-report|mcp-diag-7f3a|alogithms).*")
+   OR (event.category == "file" AND event.type == "creation" AND ENDS_WITH(file.name, ".pth") AND file.path LIKE "*site-packages*")
+| KEEP @timestamp, host.name, user.name, event.category, process.command_line, file.path
+| SORT @timestamp DESC

@@ -1,0 +1,15 @@
+// Hunt: Hunt.io
+// Query: crew infrastructure in DNS/network
+// Date: 2026-11-26
+// ATT&CK: T1595.002, T1589.001, T1190, T1059.003, T1136.001, T1003.003, T1110.002, T1110.004, T1557.001, T1530, T1071.001, T1219, T1572, T1090, T1041
+// Source: https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL q = TO_LOWER(dns.question.name)
+| WHERE q IN ("lababalbaba.com", "sb-it-support.com") OR ENDS_WITH(q, ".lababalbaba.com") OR ENDS_WITH(q, ".sb-it-support.com")
+   OR destination.ip IN (TO_IP("45.83.180.113"), TO_IP("91.236.230.9"), TO_IP("74.63.203.115"), TO_IP("45.83.182.68"), TO_IP("101.99.92.128"), TO_IP("194.213.18.54"))
+| STATS hits = COUNT(*), last_seen = MAX(@timestamp), ports = VALUES(destination.port) BY host.name, q, destination.ip
+| SORT last_seen DESC

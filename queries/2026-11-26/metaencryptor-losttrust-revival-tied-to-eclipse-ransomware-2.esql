@@ -1,0 +1,20 @@
+// Hunt: MetaEncryptor / LostTrust revival, tied to Eclipse ransomware
+// Query: masquerading security binaries outside their install dirs (TmAsEngine.exe, MpCmdRun.exe side-loading MpClient.dll, msedge.dll/conhost.exe out of place)
+// Date: 2026-11-26
+// ATT&CK: T1190, T1505.003, T1574.001, T1036.005, T1550.001, T1557.001, T1110.003, T1087.002, T1210, T1213, T1572, T1090, T1105, T1219, T1102.002, T1657
+// Source: https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.library-*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| EVAL exe = TO_LOWER(process.executable), dllp = TO_LOWER(dll.path)
+| WHERE (process.name == "TmAsEngine.exe" AND exe LIKE """c:\\users\\*""")
+   OR (process.name == "MpCmdRun.exe" AND NOT exe LIKE """c:\\program*""" AND NOT exe LIKE """c:\\programdata\\microsoft\\windows defender\\*""")
+   OR (dll.name == "MpClient.dll" AND NOT dllp LIKE """c:\\program*""" AND NOT dllp LIKE """c:\\programdata\\microsoft\\windows defender\\*""")
+   OR (dll.name == "msedge.dll" AND NOT dllp LIKE """c:\\program files*""")
+   OR (process.name == "conhost.exe" AND NOT exe LIKE """c:\\windows\\*""")
+   OR process.hash.sha256 IN ("020db89d41e277f9e3825d71fe61dda6473d62eca1bc8b019c2cfe5c49412fc3", "8d7613ff3552619aa18e0e6ab5d35cbc12abb425b24e1f4a18d0bbc606e0c845", "3fb0fa16dbacde33402242cb71d2eed04550eec14f7a6670ec92785f05612d96")
+   OR dll.hash.sha256 == "f2d86abbb8f49cf19be5d910e87bfce5e1f62525a46a2da833e7daf04809a13b"
+| KEEP @timestamp, host.name, user.name, process.name, process.executable, dll.path, process.parent.name
+| SORT @timestamp DESC

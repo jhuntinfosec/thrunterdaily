@@ -1,0 +1,14 @@
+// Hunt: Hyadina / GodDamn ransomware
+// Query: Hunt (ESXi syslog): fan-out of locker launchers and SSH-pushed scripts
+// Date: 2026-11-26
+// ATT&CK: T1068, T1543.003, T1562.001, T1489, T1003.001, T1003.003, T1572, T1505.003, T1021.004, T1486
+// Source: https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+// Source: https://atos.ai/sites/default/files/2026-11/atos-trc-hyadana-goddamn-research.pdf
+// Briefing: hunting/2026-11-26.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE message LIKE "*blitz_push*" OR message LIKE "*blitz_local*" OR message LIKE "*launch_all.sh*" OR message LIKE "*launch_stale*" OR message LIKE "*locker_esxi*" OR message LIKE "*--ultrafast*"
+| STATS hits = COUNT(*), samples = VALUES(message) BY host.name
+| SORT hits DESC
