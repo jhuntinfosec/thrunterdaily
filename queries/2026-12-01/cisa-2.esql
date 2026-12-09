@@ -1,0 +1,17 @@
+// Hunt: CISA
+// Query: Machine-speed tool bursts (many distinct binaries in 5 minutes from one interpreter or shell)
+// Date: 2026-12-01
+// ATT&CK: T1595, T1190, T1059, T1110, T1562.001
+// Source: https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+// Source: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 1 day AND event.action IN ("exec", "start")
+  AND process.parent.name IN ("bash", "sh", "zsh", "python", "python3", "node", "powershell.exe", "pwsh.exe", "cmd.exe")
+| EVAL Esql.window = DATE_TRUNC(5 minutes, @timestamp)
+| STATS Esql.execs = COUNT(*), Esql.distinct_bins = COUNT_DISTINCT(process.name), Esql.bins = VALUES(process.name) BY host.name, user.name, process.parent.name, Esql.window
+| WHERE Esql.distinct_bins >= 15
+| SORT Esql.distinct_bins DESC
+| LIMIT 100

@@ -1,0 +1,13 @@
+// Hunt: CyberAv3ngers (TGR-STA-1128, Storm-0784)
+// Query: Inbound internet traffic to OT protocols (exposure check)
+// Date: 2026-12-01
+// ATT&CK: T0883, T0845, T0889, T0832, T0878
+// Source: https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 7 days AND destination.port IN (44818, 102, 9600)
+  AND NOT CIDR_MATCH(source.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+| STATS Esql.sessions = COUNT(*), Esql.sources = COUNT_DISTINCT(source.ip) BY destination.ip, destination.port
+| SORT Esql.sources DESC

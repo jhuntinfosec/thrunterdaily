@@ -1,0 +1,13 @@
+// Hunt: Fake game-cheat network on Hugging Face + GitHub → ClickFix → Go-wrapped infostealer
+// Date: 2026-12-01
+// ATT&CK: T1204.004, T1059.001, T1027, T1102.001, T1555.003, T1539, T1115, T1113
+// Source: https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days
+  AND (dns.question.name IN ("rateclue.com", "simpol.info", "buggergame.onl", "tefhvibe.com", "voltolse.com", "devpse.wiki")
+       OR file.hash.sha256 IN ("88101c260b855ddfe5b2502d477d8fdc7f6da4f2d2840b97152505d0c4ea005c", "14d3ae0736e28aed5e14316677f38fadbf35f69cdfa13dc44743d0cad59c481f", "a7da9863573f91c816a716417495fee418a9c3c701efd84a95191d98aa4072d5")
+       OR (dns.question.name == "rpc.mevblocker.io" AND NOT process.name IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe")))
+| STATS Esql.count = COUNT(*) BY host.name, process.name, process.executable, dns.question.name

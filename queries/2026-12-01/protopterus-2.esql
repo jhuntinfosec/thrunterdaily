@@ -1,0 +1,13 @@
+// Hunt: Protopterus
+// Date: 2026-12-01
+// ATT&CK: T1566.002, T1204.002, T1059.005, T1547.001, T1056.001, T1115, T1113, T1123, T1071.001, T1070.004
+// Source: https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 180 days AND host.os.type == "windows"
+  AND (file.path LIKE "*edge_diagnostics*"
+       OR (process.name == "cmd.exe" AND process.command_line LIKE "*ping 127.0.0.1 -n 5*rmdir /s /q*")
+       OR (process.name IN ("wscript.exe", "cscript.exe") AND process.parent.name IN ("WinRAR.exe", "7zFM.exe", "explorer.exe") AND process.command_line LIKE "*.vbs*"))
+| STATS Esql.count = COUNT(*), Esql.cmds = VALUES(process.command_line), Esql.paths = VALUES(file.path) BY host.name, user.name, process.name

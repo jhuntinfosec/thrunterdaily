@@ -1,0 +1,86 @@
+type,value,context,briefing,source_url
+domain,nip[.]io,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+domain,trycloudflare[.]com,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,103[.]235[.]74[.]71,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,157[.]245[.]122[.]230,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,152[.]89[.]170[.]194,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,180[.]232[.]236[.]101,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,103[.]235[.]74[.]72,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,201[.]79[.]120[.]217,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,112[.]78[.]154[.]32,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,167[.]71[.]75[.]155,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,43[.]163[.]8[.]253,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,51[.]79[.]199[.]209,WP Rocket CVE-2026-125812,hunting/2026-12-01.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+domain,newpayapp[.]com,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+domain,data-zt[.]newpayapp[.]com,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+domain,api-zt[.]newpayapp[.]com,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+domain,2ev5[.]newpayapp[.]com,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,45[.]130[.]83[.]51,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,45[.]8[.]19[.]209,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,45[.]8[.]19[.]244,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,216[.]73[.]161[.]174,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,216[.]73[.]161[.]233,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,216[.]73[.]161[.]107,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,216[.]73[.]160[.]129,Rejetto HFS CVE-2026-61500,hunting/2026-12-01.md,https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog
+ip,185[.]82[.]73[.]0/24,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,175[.]110[.]121[.]0/24,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,88[.]80[.]150[.]0/24,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,141[.]11[.]164[.]153,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,185[.]225[.]17[.]225,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,193[.]187[.]148[.]113,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,194[.]5[.]212[.]153,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,135[.]136[.]1[.]133,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+ip,5[.]252[.]179[.]25,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+sha256,6641e154aeabb9bd9a19ac385a90233c177541635f8c1d873365f434c580d4aa,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+sha256,8a4dda1f502269be2d2c21ad97fdbe732a8bb17936c04eb75ed680c553178529,"CyberAv3ngers (TGR-STA-1128, Storm-0784)",hunting/2026-12-01.md,https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+domain,m[.]needtowatchthelist[.]com,Protopterus,hunting/2026-12-01.md,https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+domain,pcstroretimmyfor4[.]com,Protopterus,hunting/2026-12-01.md,https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+domain,124739479852983750720935092[.]org,Protopterus,hunting/2026-12-01.md,https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+domain,needtowatchthelist[.]online,Protopterus,hunting/2026-12-01.md,https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+sha256,3e99878c5b0db1c031a5bafe97986c274e34f207701da934d1a6889d6de6c3ca,Protopterus,hunting/2026-12-01.md,https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+sha256,863281e75bea6b4651193a796f49d959cea1ab3ac9fe9316afc2045aa74572a6,Protopterus,hunting/2026-12-01.md,https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+domain,tefhvibe[.]com,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+domain,rateclue[.]com,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+domain,simpol[.]info,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+domain,buggergame[.]onl,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+domain,voltolse[.]com,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+domain,devpse[.]wiki,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+other,0x999941b74F6bbc921D5174A5b29911562cd2D7CF,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+sha256,88101c260b855ddfe5b2502d477d8fdc7f6da4f2d2840b97152505d0c4ea005c,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+sha256,14d3ae0736e28aed5e14316677f38fadbf35f69cdfa13dc44743d0cad59c481f,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+sha256,a7da9863573f91c816a716417495fee418a9c3c701efd84a95191d98aa4072d5,Fake game-cheat network on Hugging Face + GitHub,hunting/2026-12-01.md,https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+domain,v3[.]p9a[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+ip,188[.]114[.]97[.]9,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,v2[.]p9a[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,v5[.]p9a[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,3z4[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,a2d[.]pw,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,4ad[.]pw,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,13d[.]pw,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,2x1[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+ip,38[.]22[.]89[.]117,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,g5k[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,1f46k[.]sbs,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,3gi8r[.]sbs,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,l9t[.]xyz,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+ip,107[.]148[.]150[.]50,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+sha1,782DAA66B0B57CB4D475D0409C1CDB35735E3C03,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+sha1,043C2EDA6F91DCDAC7E1CD3CE38232E80B416194,TZRat,hunting/2026-12-01.md,https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+domain,manzzkontolaktolakan[.]my[.]id,DNS-TXT-steered Mirai-style IoT bot,hunting/2026-12-01.md,https://cybersecurity.acidripp.com/en/research/malware-analysis/dns-steered-botnet/
+ip,129[.]121[.]115[.]43:8001,DNS-TXT-steered Mirai-style IoT bot,hunting/2026-12-01.md,https://cybersecurity.acidripp.com/en/research/malware-analysis/dns-steered-botnet/
+ip,101[.]53[.]134[.]34:2345,DNS-TXT-steered Mirai-style IoT bot,hunting/2026-12-01.md,https://cybersecurity.acidripp.com/en/research/malware-analysis/dns-steered-botnet/
+ip,176[.]65[.]139[.]41:2345,DNS-TXT-steered Mirai-style IoT bot,hunting/2026-12-01.md,https://cybersecurity.acidripp.com/en/research/malware-analysis/dns-steered-botnet/
+sha256,85ee590d66a8bb4bf51f040c54d8bf7d88652423e856f43ea41d6d21762ebe34,DNS-TXT-steered Mirai-style IoT bot,hunting/2026-12-01.md,https://cybersecurity.acidripp.com/en/research/malware-analysis/dns-steered-botnet/
+sha256,849dd95bfa3a3c34311b222fdc7014f45b2bf0b233c1f6d1133199662825685e,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+sha256,1a8ea1b940ff4b9f4a7ac1b45e386caecbc8bcc48fd7296fee0b54cc2e62279a,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+ip,176[.]100[.]39[.]86,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+sha256,d02f1b968f20a2a19b76c46bb6b8bd7cfa42ebf7a285d356a71fb8769425993a,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+domain,v1[.]critworld[.]pw,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+ip,166[.]1[.]144[.]63,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+sha256,a6f93494e777a99f258fa5371d023b266b405f7a58d28407fecf86808de6b4a9,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+ip,91[.]227[.]18[.]174:5000,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+sha256,5acb73a6ba0eddaa69e3b0138ffde6917d830e063f7458d2eb4bb1e7ce0e584b,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+sha256,e3df475b46b4884a91aaa167aa14bc9f8abb77000f316cd6eb151d2a9fa4002d,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+sha256,62b9746160f7446d06398ae0735e32552719d751db959c8faefe1f87a554b631,"#ThreatrayTuesday, 7 new families",hunting/2026-12-01.md,https://x.com/ThreatrayLabs/status/2127757110243115281
+domain,weratters[.]xyz,Weed Stealer panel,hunting/2026-12-01.md,https://x.com/DFIR_hanan96/status/2127625881220940222
+sha256,d4f5b11e1dbf065f69c35c0bf47f3d9e7f0190b37c2c71c18ee198b30f80d9a1,Weed Stealer panel,hunting/2026-12-01.md,https://x.com/DFIR_hanan96/status/2127625881220940222

@@ -1,0 +1,13 @@
+// Hunt: CyberAv3ngers (TGR-STA-1128, Storm-0784)
+// Date: 2026-12-01
+// ATT&CK: T0883, T0845, T0889, T0832, T0878
+// Source: https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+  AND (CIDR_MATCH(source.ip, "185.82.73.0/24", "175.110.121.0/24", "88.80.150.0/24", "141.11.164.153/32", "185.225.17.225/32", "193.187.148.113/32", "194.5.212.153/32", "135.136.1.133/32", "5.252.179.25/32")
+       OR CIDR_MATCH(destination.ip, "185.82.73.0/24", "175.110.121.0/24", "88.80.150.0/24", "141.11.164.153/32", "185.225.17.225/32", "193.187.148.113/32", "194.5.212.153/32", "135.136.1.133/32", "5.252.179.25/32"))
+| STATS Esql.count = COUNT(*), Esql.ports = VALUES(destination.port), Esql.first = MIN(@timestamp), Esql.last = MAX(@timestamp) BY source.ip, destination.ip
+| SORT Esql.count DESC

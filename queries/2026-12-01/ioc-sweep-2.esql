@@ -1,0 +1,16 @@
+// Hunt: IOC sweep
+// Query: IoT devices doing DNS over TCP to public resolvers, or talking to port 2345 (Acid Ripp tell)
+// Date: 2026-12-01
+// Source: https://cybersecurity.acidripp.com/en/research/malware-analysis/dns-steered-botnet/
+// Source: https://x.com/ThreatrayLabs/status/2127757110243115281
+// Source: https://github.com/threatray/threat-research/blob/main/ThreatrayTuesday/iocs-2026-12-01.md
+// Source: https://x.com/DFIR_hanan96/status/2127625881220940222
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-network_traffic.*
+| WHERE @timestamp >= NOW() - 7 days
+  AND ((destination.port == 53 AND network.transport == "tcp" AND CIDR_MATCH(destination.ip, "8.8.8.8/32", "8.8.4.4/32"))
+       OR destination.port IN (2345, 8001))
+| STATS Esql.flows = COUNT(*), Esql.dsts = VALUES(destination.ip) BY source.ip, destination.port
+| SORT Esql.flows DESC

@@ -1,0 +1,13 @@
+// Hunt: Fake game-cheat network on Hugging Face + GitHub → ClickFix → Go-wrapped infostealer
+// Query: ClickFix-style Run-dialog PowerShell download-and-execute
+// Date: 2026-12-01
+// ATT&CK: T1204.004, T1059.001, T1027, T1102.001, T1555.003, T1539, T1115, T1113
+// Source: https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows" AND event.action == "start"
+  AND process.parent.name == "explorer.exe" AND process.name IN ("powershell.exe", "pwsh.exe")
+  AND TO_LOWER(process.command_line) RLIKE ".*(irm|invoke-restmethod|iwr|invoke-webrequest).*(iex|invoke-expression).*"
+| STATS Esql.count = COUNT(*), Esql.cmds = VALUES(process.command_line) BY host.name, user.name

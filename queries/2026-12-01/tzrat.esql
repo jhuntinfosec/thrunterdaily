@@ -1,0 +1,12 @@
+// Hunt: TZRat
+// Date: 2026-12-01
+// ATT&CK: T1623.001, T1453, T1417
+// Source: https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+  AND (dns.question.name IN ("v3.p9a.xyz", "v2.p9a.xyz", "v5.p9a.xyz", "3z4.xyz", "a2d.pw", "4ad.pw", "13d.pw", "2x1.xyz", "g5k.xyz", "1f46k.sbs", "3gi8r.sbs", "l9t.xyz")
+       OR CIDR_MATCH(destination.ip, "38.22.89.117/32", "107.148.150.50/32", "108.165.255.120/32"))
+| STATS Esql.count = COUNT(*) BY source.ip, dns.question.name, destination.ip

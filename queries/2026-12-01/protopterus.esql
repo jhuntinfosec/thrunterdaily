@@ -1,0 +1,14 @@
+// Hunt: Protopterus
+// Date: 2026-12-01
+// ATT&CK: T1566.002, T1204.002, T1059.005, T1547.001, T1056.001, T1115, T1113, T1123, T1071.001, T1070.004
+// Source: https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+// Briefing: hunting/2026-12-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 180 days
+  AND (dns.question.name IN ("m.needtowatchthelist.com", "pcstroretimmyfor4.com", "124739479852983750720935092.org", "needtowatchthelist.online")
+       OR url.domain IN ("m.needtowatchthelist.com", "pcstroretimmyfor4.com", "124739479852983750720935092.org")
+       OR file.hash.sha256 IN ("3e99878c5b0db1c031a5bafe97986c274e34f207701da934d1a6889d6de6c3ca", "863281e75bea6b4651193a796f49d959cea1ab3ac9fe9316afc2045aa74572a6",
+         "38c4307a37e312b49f5661d6270c7fd9008c44d442775740f49745c8528cbbe3", "62f95c6b5070a7d34054ec4a0e08591ff0d353d58d2f29d86f75a4fce6747fd7", "4f7de2c3c9a5c0198bf4fcb344a0cf7acd359487551a2af9da4d2d5e40f4fdf7"))
+| STATS Esql.count = COUNT(*) BY host.name, dns.question.name, file.hash.sha256, process.name
