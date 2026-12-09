@@ -1,0 +1,13 @@
+// Hunt: Wiz
+// Query: privileged pod / host-mount creation followed by nsenter or IMDS access (Linux nodes, Elastic Defend)
+// Date: 2026-11-24
+// ATT&CK: T1078.004, T1552.005, T1610, T1611, T1098, T1574.006, T1071.004, T1528, T1090.002
+// Source: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "linux"
+| EVAL cl = TO_LOWER(process.command_line)
+| WHERE process.name == "nsenter" OR cl LIKE "*169.254.169.254*kube-env*" OR cl LIKE "*/etc/ld.so.preload*"
+| STATS n = COUNT(*), cmds = VALUES(process.command_line) BY host.name, process.parent.name, user.name

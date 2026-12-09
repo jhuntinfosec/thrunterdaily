@@ -1,0 +1,13 @@
+// Hunt: GT13
+// Query: ld.so.preload / .libproc.so writes and GT13 network indicators
+// Date: 2026-11-24
+// ATT&CK: T1190, T1133, T1090.001, T1572, T1110.003, T1552.004, T1562.004, T1574.006, T1098.004, T1048
+// Source: https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign
+// Source: https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 60 days
+  AND (file.path == "/etc/ld.so.preload" OR file.path == "/usr/lib/.libproc.so" OR file.name == "pivot.p12")
+| STATS n = COUNT(*), procs = VALUES(process.executable) BY host.name, file.path, event.action

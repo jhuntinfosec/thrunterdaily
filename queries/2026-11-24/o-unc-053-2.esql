@@ -1,0 +1,13 @@
+// Hunt: O-UNC-053
+// Query: Okta activity from the ASNs O-UNC-053 uses for ATO
+// Date: 2026-11-24
+// ATT&CK: T1566.004, T1557, T1621, T1078, T1665, T1530, T1657
+// Source: https://www.okta.com/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/
+// Source: https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-okta.system-*
+| WHERE @timestamp >= NOW() - 30 days AND source.as.number IN (19318, 210558, 399486)
+| STATS events = COUNT(*), actions = VALUES(event.action), ips = VALUES(source.ip) BY user.name, source.as.organization.name
+| SORT events DESC

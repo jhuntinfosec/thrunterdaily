@@ -1,0 +1,14 @@
+// Hunt: Okta + Permiso P0 Labs
+// Query: identity events tied to the current and recent mail[.]tm domains (identity integrations map this to different fields, so check yours)
+// Date: 2026-11-24
+// ATT&CK: T1585.002, T1136, T1110.003, T1589
+// Source: https://www.okta.com/en-gb/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-okta.system-*, logs-auth0.*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL em = TO_LOWER(COALESCE(user.email, user.name))
+| WHERE ENDS_WITH(em, "@fldubai.com") OR ENDS_WITH(em, "@maxxspace.com") OR ENDS_WITH(em, "@uberip.com")
+| STATS n = COUNT(*), actions = VALUES(event.action), ips = VALUES(source.ip) BY em
+| SORT n DESC

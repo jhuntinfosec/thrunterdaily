@@ -1,0 +1,16 @@
+// Hunt: Wiz
+// Query: self-labelling agent artifacts in CloudTrail and Kubernetes audit logs
+// Date: 2026-11-24
+// ATT&CK: T1078.004, T1552.005, T1610, T1611, T1098, T1574.006, T1071.004, T1528, T1090.002
+// Source: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-aws.cloudtrail-*, logs-kubernetes.audit_logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL ua = TO_LOWER(user_agent.original), rp = TO_LOWER(aws.cloudtrail.request_parameters), obj = TO_LOWER(kubernetes.audit.objectRef.name)
+| WHERE ua LIKE "*pentest*" OR ua LIKE "*artex*" OR ua LIKE "*cyberstrike*"
+   OR rp LIKE "*csai-*" OR rp LIKE "*pentest-*"
+   OR obj LIKE "csai-*" OR obj LIKE "pentest-*"
+| STATS n = COUNT(*), actions = VALUES(event.action), ips = VALUES(source.ip) BY user.name, ua
+| SORT n DESC

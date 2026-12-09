@@ -1,0 +1,15 @@
+// Hunt: O-UNC-053
+// Query: lookups of legal-themed lookalike domains (starting point; add your own brand to cut noise)
+// Date: 2026-11-24
+// ATT&CK: T1566.004, T1557, T1621, T1078, T1665, T1530, T1657
+// Source: https://www.okta.com/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/
+// Source: https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days AND dns.question.name IS NOT NULL
+| EVAL q = TO_LOWER(dns.question.name)
+| WHERE q LIKE "legal-*.com" OR q LIKE "legaldept-*.com" OR q LIKE "*-legal.com" OR ENDS_WITH(q, ".legal")
+| STATS hits = COUNT(*), hosts = COUNT_DISTINCT(host.name) BY q
+| SORT hits DESC

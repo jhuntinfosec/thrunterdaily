@@ -1,0 +1,17 @@
+// Hunt: GT13
+// Query: ld.so.preload / .libproc.so writes and GT13 network indicators
+// Date: 2026-11-24
+// ATT&CK: T1190, T1133, T1090.001, T1572, T1110.003, T1552.004, T1562.004, T1574.006, T1098.004, T1048
+// Source: https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign
+// Source: https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| WHERE user_agent.original IN ("Mozilla/5.0 (X11; Linux x86_64) research", "Mozilla/5.0 research")
+   OR TO_LOWER(dns.question.name) LIKE "*newpayapp.com"
+   OR CIDR_MATCH(source.ip, "216.73.160.0/23", "45.8.19.0/24", "45.130.83.0/24", "45.92.229.0/24", "173.239.211.0/24")
+   OR CIDR_MATCH(destination.ip, "216.73.160.0/23", "45.8.19.0/24", "45.130.83.0/24", "45.92.229.0/24", "173.239.211.0/24")
+| STATS n = COUNT(*), first = MIN(@timestamp), last = MAX(@timestamp) BY source.ip, destination.ip, user_agent.original, dns.question.name
+| SORT last DESC

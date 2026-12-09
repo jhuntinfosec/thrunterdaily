@@ -1,0 +1,18 @@
+// Hunt: GT13
+// Query: GT13 tooling and persistence on Linux / Gaia hosts
+// Date: 2026-11-24
+// ATT&CK: T1190, T1133, T1090.001, T1572, T1110.003, T1552.004, T1562.004, T1574.006, T1098.004, T1048
+// Source: https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign
+// Source: https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 60 days AND host.os.type == "linux"
+| EVAL cl = TO_LOWER(process.command_line)
+| WHERE process.name IN ("chisel", "nmap")
+   OR cl LIKE "*chisel*client*" OR cl LIKE "*chisel*server*--reverse*"
+   OR cl LIKE "*impacket*" OR cl LIKE "*spray_portal.py*" OR cl LIKE "*ssh_spray.py*" OR cl LIKE "*exploit_socks.py*"
+   OR cl LIKE "*/root/exfil/*" OR cl LIKE "*pivot.p12*" OR cl LIKE "*ld.so.preload*"
+| STATS n = COUNT(*), cmds = VALUES(process.command_line) BY host.name, user.name, process.name
+| SORT n DESC

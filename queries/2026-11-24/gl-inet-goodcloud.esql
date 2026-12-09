@@ -1,0 +1,16 @@
+// Hunt: GL.iNet GoodCloud
+// Query: firewall, NetFlow or DNS egress to GoodCloud attack infrastructure (these devices rarely run an agent)
+// Date: 2026-11-24
+// ATT&CK: T1199, T1190, T1059.004, T1036.004, T1014, T1562, T1098.004, T1037, T1046
+// Source: https://www.gl-inet.com/blogs/blog/glinet-security-notice-2026-11-20
+// Source: https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html
+// Source: https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(destination.ip, "170.39.226.219/32", "66.245.219.252/32", "65.20.71.131/32")
+   OR TO_LOWER(dns.question.name) == "gl-inet.top"
+| STATS n = COUNT(*), first = MIN(@timestamp), last = MAX(@timestamp) BY source.ip, destination.ip, destination.port, dns.question.name
+| SORT last DESC

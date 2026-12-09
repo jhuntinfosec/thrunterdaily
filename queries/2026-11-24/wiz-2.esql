@@ -1,0 +1,14 @@
+// Hunt: Wiz
+// Query: cloud API calls from Wiz-listed agentic infrastructure
+// Date: 2026-11-24
+// ATT&CK: T1078.004, T1552.005, T1610, T1611, T1098, T1574.006, T1071.004, T1528, T1090.002
+// Source: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-aws.cloudtrail-*, logs-azure.*, logs-gcp.audit-*, logs-okta.system-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(source.ip, "118.107.19.99/32", "137.220.202.200/32", "134.122.173.40/32", "143.92.37.131/32",
+    "68.166.169.20/32", "134.222.209.136/32", "129.80.215.35/32", "168.143.104.44/32", "103.27.80.145/32",
+    "5.181.181.168/32", "37.77.150.119/32", "45.76.225.196/32", "172.86.82.128/26")
+| STATS n = COUNT(*), actions = VALUES(event.action) BY source.ip, user.name, data_stream.dataset

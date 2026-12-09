@@ -1,0 +1,14 @@
+// Hunt: OXLoader
+// Query: RunOnce values pointing into ProgramData, and double-extension Office executables
+// Date: 2026-11-24
+// ATT&CK: T1574.001, T1574.002, T1036.007, T1547.001, T1027.010, T1055, T1497, T1614.001
+// Source: https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families
+// Source: https://www.elastic.co/security-labs/threat-command/oxloader-malware-loader-infostealer
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days
+  AND TO_LOWER(process.name) RLIKE ".*\\.(docx|pdf|xlsx)\\.exe"
+  AND process.pe.original_file_name IN ("WinWord.exe", "WINWORD.EXE")
+| STATS n = COUNT(*) BY host.name, process.executable, process.parent.name

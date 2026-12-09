@@ -1,0 +1,17 @@
+// Hunt: Azalea Agent
+// Query: LNK → cmd → curl that pulls an exe straight from a bare IP into Temp, plus the known hashes
+// Date: 2026-11-24
+// ATT&CK: T1566.001, T1204.002, T1059.003, T1105, T1027.009, T1620, T1053.005, T1547.001, T1071.001, T1573
+// Source: https://www.seqrite.com/blog/from-phishing-email-to-azalea-agent-uncovering-a-multi-stage-attack-on-ukrainian-government-bodies/
+// Briefing: hunting/2026-11-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 45 days AND host.os.type == "windows"
+| EVAL cl = TO_LOWER(process.command_line)
+| WHERE (process.name == "curl.exe" AND process.parent.name == "cmd.exe"
+         AND cl RLIKE ".*https?://[0-9]{1,3}(\\.[0-9]{1,3}){3}.*" AND cl LIKE "*temp*" AND cl LIKE "*.exe*")
+   OR process.hash.sha256 IN ("240196bff6c00f5365df69ed50b7164f56e9b1831236b80edc0782ea1e167234",
+                              "564754458cf28616e072c9b5fcb01ebe1de452a652c9b74fd1548c95ae257f5b")
+   OR process.name == "rrfv01nekfc.exe"
+| STATS n = COUNT(*), cmds = VALUES(process.command_line) BY host.name, user.name, process.parent.name
