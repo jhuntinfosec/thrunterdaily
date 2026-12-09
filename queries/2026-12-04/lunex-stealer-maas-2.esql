@@ -1,0 +1,15 @@
+// Hunt: Lunex Stealer (MaaS)
+// Query: Hunt (starting point, tune): C2 plus Ethereum RPC lookups from non-browser processes
+// Date: 2026-12-04
+// ATT&CK: T1059.007, T1047, T1059.001, T1027, T1055, T1176.001, T1555.003, T1539, T1102.001, T1041
+// Source: https://www.threatdown.com/blog/lunex-stealer/
+// Source: https://thehackernews.com/2026/12/lunex-stealer-targets-european.html
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE dns.question.name == "rlxms.com" OR CIDR_MATCH(destination.ip, "194.165.16.55/32")
+   OR (dns.question.name IN ("eth.drpc.org", "ethereum-rpc.publicnode.com", "1rpc.io")
+       AND NOT process.name IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe"))
+| STATS hits = COUNT(*), domains = VALUES(dns.question.name) BY host.name, process.executable

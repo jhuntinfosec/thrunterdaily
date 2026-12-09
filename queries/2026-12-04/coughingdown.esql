@@ -1,0 +1,17 @@
+// Hunt: CoughingDown
+// Query: Hunt (starting point, tune): implant files, services and hashes
+// Date: 2026-12-04
+// ATT&CK: T1543.003, T1569.002, T1072, T1055.001, T1620, T1047, T1053.005, T1572, T1003, T1005, T1071.001
+// Source: https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+// Source: https://therecord.media/china-hackers-russia-belarus
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "windows"
+| WHERE file.hash.md5 IN ("ced9a1d9f49704d4fbc9a3b03d8610a1", "d7078d00009d85cc42aa367635d4ddc4", "43f77c670bd24663463f169a533d749c", "a73f0fa21e7f895d6182aaa0290d889e", "9466aa6a33ee07d0b3cb4189d439a3ca", "e2a4fa22e28b65aa5abcaf6ddcb10623", "3fc2e5595db5fd940064055400ba0b89", "24425b8093a62f0dd6146433c1512da8", "1bfe2b9493128574907a8279256a8bcc", "49d010bce681df8d560184e5aaa3cfe2", "8ebef026edb03188c032074521584f67", "a435b2a7b224fa96a614a12350200d59", "6a63d036581e091260e959f2821a7baf", "6001829a128fe264b4403138700c11a8")
+   OR process.hash.md5 IN ("9466aa6a33ee07d0b3cb4189d439a3ca", "e2a4fa22e28b65aa5abcaf6ddcb10623", "1bfe2b9493128574907a8279256a8bcc", "6001829a128fe264b4403138700c11a8")
+   OR TO_LOWER(file.path) IN ("c:\\windows\\system32\\zomnet.dll", "c:\\windows\\system32\\imsman.dll", "c:\\windows\\system32\\ntmsvers.dll", "c:\\windows\\system32\\tsvipsrv.dll", "c:\\programdata\\microsoft\\search\\eventmg.exe", "c:\\program files\\sobol\\sblupdate64.exe", "c:\\windows\\puh.exe")
+   OR TO_LOWER(process.name) == "cryptoaxw.exe"
+   OR (process.name == "sc.exe" AND process.command_line RLIKE ".*create +(Ntmssvc|Irmon|AppMgmt).*")
+| STATS events = COUNT(*), paths = VALUES(file.path), cmds = VALUES(process.command_line) BY host.name

@@ -1,0 +1,15 @@
+// Hunt: UAT-7810 (China-nexus ORB builder, LapDogs network)
+// Query: Hunt (starting point, tune): CJDoor/Rekoobe on Linux edge hosts that run Elastic Agent (most routers don't, so pair this with flow data for odd inbound UDP to edge devices)
+// Date: 2026-12-04
+// ATT&CK: T1584.008, T1090.003, T1572, T1205, T1070.004, T1059.004, T1095
+// Source: https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "linux"
+| WHERE file.hash.sha256 IN ("597ed061ac707ed539f7a30d5edca5149bfe50f4dcb736e34fec29e4f139f702", "324911d9f045eaca8fc5ee292e75416e9f9af91f2833245600926ef0bea8edc6", "42d8ff0f14d117edc01c307f4277f5661565678b068edfb75854b7fe265d6dbc")
+   OR process.hash.sha256 IN ("597ed061ac707ed539f7a30d5edca5149bfe50f4dcb736e34fec29e4f139f702", "324911d9f045eaca8fc5ee292e75416e9f9af91f2833245600926ef0bea8edc6")
+   OR process.command_line RLIKE ".*(--init http|--conf netd\\.dat|/tmp/ud -s -l|-R 1080:127\\.0\\.0\\.1:10800).*"
+   OR (event.category == "network" AND destination.port == 7896 AND network.direction == "ingress")
+| STATS events = COUNT(*), cmds = VALUES(process.command_line) BY host.name, process.executable

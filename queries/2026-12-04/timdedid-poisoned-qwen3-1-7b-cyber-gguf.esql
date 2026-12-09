@@ -1,0 +1,14 @@
+// Hunt: timdedid poisoned "qwen3-1.7b-cyber" GGUF
+// Query: Hunt (starting point, tune): stage 2 (rundll32 Py_Main, MyDownload staging, Remcos C2)
+// Date: 2026-12-04
+// Source: https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (process.name == "rundll32.exe" AND process.command_line RLIKE ".*check\\.dll, *Py_Main.*")
+   OR TO_LOWER(file.path) RLIKE ".*\\\\appdata\\\\roaming\\\\mydownload\\\\.*"
+   OR CIDR_MATCH(destination.ip, "176.65.149.218/32")
+   OR file.hash.sha256 IN ("d894b73f347b74977685887db9518b1e71754f088d551fc7192068ae613633cf", "ad174265a89ac8a1b7680bd11fc2c1f5100e7ecffe706591b80088eb44d34683", "6008e63639c9d09724ea8df3fe28d67d216cdeee07a1be1e833884b55cc1eaba", "46bbe186de36b45af119cb337cac0e881fa000c9ec9d3941703c3f2306ce7406")
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), parents = VALUES(process.parent.name) BY host.name, user.name

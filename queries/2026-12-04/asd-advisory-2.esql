@@ -1,0 +1,17 @@
+// Hunt: ASD advisory
+// Query: Hunt (starting point, tune): post-foothold recon at agent speed (many distinct discovery tools from one parent in 5 minutes)
+// Date: 2026-12-04
+// ATT&CK: T1595, T1190, T1078, T1552.001, T1110, T1021, T1199, T1538
+// Source: https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools
+// Source: https://www.cyjax.com/resources/blog/agentic-ai-offensive-tools-cyjax-finds-4-986-exposed-hosts-across-60-countries
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 7 days AND event.type == "start"
+| WHERE process.name IN ("whoami", "id", "uname", "hostname", "ip", "ss", "netstat", "nmap", "curl", "wget", "nc", "env", "ps",
+                         "whoami.exe", "net.exe", "nltest.exe", "ipconfig.exe", "systeminfo.exe", "tasklist.exe", "quser.exe", "arp.exe", "route.exe", "setspn.exe")
+| EVAL window = DATE_TRUNC(5 minutes, @timestamp)
+| STATS tools = COUNT_DISTINCT(process.name), execs = COUNT(*) BY host.name, user.name, process.parent.name, window
+| WHERE tools >= 8 AND execs >= 30
+| SORT execs DESC

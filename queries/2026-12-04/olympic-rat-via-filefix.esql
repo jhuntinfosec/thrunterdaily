@@ -1,0 +1,20 @@
+// Hunt: Olympic RAT via FileFix
+// Query: Hunt (starting point, tune): explorer.exe → PowerShell cache carving, masqueraded csc/fsc drops, BYOVD traces, Olympic artifacts
+// Date: 2026-12-04
+// ATT&CK: T1566.002, T1204.004, T1059.001, T1027, T1036.005, T1548.002, T1562.001, T1068, T1071.001, T1113, T1056.001, T1555.003
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+// Source: https://malspark.com/blog/polycopy-filefix-olympic-rat/
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (event.category == "process" AND event.type == "start" AND process.parent.name == "explorer.exe"
+         AND process.name IN ("powershell.exe", "pwsh.exe")
+         AND process.command_line RLIKE ".*(FromBase64String|WriteAllBytes|Cache_Data|cache2|bTgQcBpv).*")
+   OR (event.category == "file" AND TO_LOWER(file.path) RLIKE ".*\\\\appdata\\\\local\\\\microsoft\\\\windows\\\\(csc|fsc)\\.exe")
+   OR (event.category == "file" AND (TO_LOWER(file.name) == "pdfwkrnl.sys" OR TO_LOWER(file.name) LIKE "ntkrnlmp*.pdb"))
+   OR (event.category == "registry" AND registry.path RLIKE ".*(OlympicProject|Windows Defender\\\\Exclusions\\\\Paths).*" AND process.name != "MsMpEng.exe")
+   OR file.hash.sha256 IN ("05398780800e72e083c2f7c05004d075eef8539aea2c240481d3e95ee5f9912d", "4e32cebb40568d4c1475c9464bbea58ba90fac915f4eb8a4e2e5378d68117860")
+   OR process.hash.sha256 IN ("05398780800e72e083c2f7c05004d075eef8539aea2c240481d3e95ee5f9912d", "4e32cebb40568d4c1475c9464bbea58ba90fac915f4eb8a4e2e5378d68117860")
+| STATS events = COUNT(*), cats = VALUES(event.category), cmds = VALUES(process.command_line), files = VALUES(file.path), keys = VALUES(registry.path) BY host.name, user.name

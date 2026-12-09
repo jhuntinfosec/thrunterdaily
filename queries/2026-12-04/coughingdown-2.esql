@@ -1,0 +1,15 @@
+// Hunt: CoughingDown
+// Query: Hunt (starting point, tune): C2 and Plink tunnels
+// Date: 2026-12-04
+// ATT&CK: T1543.003, T1569.002, T1072, T1055.001, T1620, T1047, T1053.005, T1572, T1003, T1005, T1071.001
+// Source: https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+// Source: https://therecord.media/china-hackers-russia-belarus
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| WHERE CIDR_MATCH(destination.ip, "82.25.35.104/32", "45.89.229.19/32", "5.39.253.206/32", "38.180.38.218/32", "176.32.39.195/32", "107.148.37.48/32")
+   OR dns.question.name IN ("top.argshipgis.com", "top.glongtim.com", "seat.glongtim.com")
+   OR (process.name == "plink.exe" AND process.command_line RLIKE ".*-(R|L|D) .*")
+| STATS hits = COUNT(*), last_seen = MAX(@timestamp) BY host.name, process.name, destination.ip, dns.question.name

@@ -1,0 +1,16 @@
+// Hunt: Acronis Backup plugin for cPanel/WHM and Plesk
+// Query: Hunt (starting point, tune): shells or downloaders spawned by Acronis components on hosting servers (possible malicious pre/post commands)
+// Date: 2026-12-04
+// ATT&CK: T1190, T1552.001, T1059.004, T1053
+// Source: https://security-advisory.acronis.com/advisories/SEC-12645
+// Source: https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog
+// Source: https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "linux" AND event.type == "start"
+| WHERE TO_LOWER(process.parent.executable) LIKE "*acronis*"
+  AND process.name IN ("sh", "bash", "dash", "curl", "wget", "python", "python3", "perl", "nc", "ncat", "base64", "openssl")
+| STATS runs = COUNT(*), cmds = VALUES(process.command_line), first_seen = MIN(@timestamp) BY host.name, process.parent.executable, process.name, user.name
+| SORT first_seen DESC

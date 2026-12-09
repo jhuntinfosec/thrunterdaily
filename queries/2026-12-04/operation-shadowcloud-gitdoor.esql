@@ -1,0 +1,17 @@
+// Hunt: Operation ShadowCloud / GitDoor
+// Query: Hunt (starting point, tune): non-developer processes polling the GitHub API around the clock
+// Date: 2026-12-04
+// ATT&CK: T1102.002, T1574.002, T1053.005, T1484.001, T1112, T1003.001, T1068, T1070.001, T1005, T1560
+// Source: https://apiiro.com/blog/gitdoor
+// Source: https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html
+// Source: https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868848
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows" AND dns.question.name IN ("api.github.com", "gitlab.com")
+| WHERE NOT process.name IN ("git.exe", "git-remote-https.exe", "chrome.exe", "msedge.exe", "firefox.exe", "Code.exe", "GitHubDesktop.exe", "gh.exe", "node.exe", "python.exe", "devenv.exe")
+| EVAL hr = DATE_TRUNC(1 hour, @timestamp)
+| STATS lookups = COUNT(*), active_hours = COUNT_DISTINCT(hr) BY host.name, process.executable
+| WHERE active_hours >= 12
+| SORT active_hours DESC

@@ -1,0 +1,19 @@
+// Hunt: Operation ShadowCloud / GitDoor
+// Query: Hunt (starting point, tune): side-loading from staging folders, persistence names, WDigest downgrade
+// Date: 2026-12-04
+// ATT&CK: T1102.002, T1574.002, T1053.005, T1484.001, T1112, T1003.001, T1068, T1070.001, T1005, T1560
+// Source: https://apiiro.com/blog/gitdoor
+// Source: https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html
+// Source: https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868848
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "windows"
+| WHERE (event.category == "library" AND TO_LOWER(dll.name) IN ("jli.dll", "sbiedll.dll", "wsc.dll", "libcef.dll", "hpqhvsei.dll", "rtkngui64loc.dll", "adguardnetlib.dll")
+         AND TO_LOWER(dll.path) RLIKE "c:\\\\(programdata\\\\intel|programdata\\\\ssh|users\\\\public|perflogs\\\\sc2)\\\\.*")
+   OR (process.name == "schtasks.exe" AND process.command_line RLIKE ".*(SystemOptimizer|SamsungMagician|Lenovo-BACKUP-|Adobe-Agent-).*")
+   OR (event.category == "registry" AND registry.path RLIKE ".*WDigest\\\\UseLogonCredential")
+   OR dns.question.name IN ("openclawapi.webredirect.org", "n.deepso.org")
+   OR file.hash.md5 == "552f0a9cc5fc3755721fa49be05e8035"
+| STATS events = COUNT(*), dlls = VALUES(dll.path), cmds = VALUES(process.command_line) BY host.name, process.name

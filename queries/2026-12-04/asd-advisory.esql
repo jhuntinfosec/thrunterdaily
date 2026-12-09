@@ -1,0 +1,16 @@
+// Hunt: ASD advisory
+// Query: Hunt (starting point, tune): machine-speed web bursts (many distinct paths and errors per source per minute)
+// Date: 2026-12-04
+// ATT&CK: T1595, T1190, T1078, T1552.001, T1110, T1021, T1199, T1538
+// Source: https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools
+// Source: https://www.cyjax.com/resources/blog/agentic-ai-offensive-tools-cyjax-finds-4-986-exposed-hosts-across-60-countries
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 7 days AND http.response.status_code IS NOT NULL
+| EVAL minute = DATE_TRUNC(1 minute, @timestamp), is_err = CASE(http.response.status_code >= 400, 1, 0)
+| STATS reqs = COUNT(*), paths = COUNT_DISTINCT(url.path), errs = SUM(is_err) BY source.ip, minute
+| WHERE reqs >= 300 AND paths >= 100
+| STATS burst_minutes = COUNT(*), max_rpm = MAX(reqs), max_paths = MAX(paths), total_errs = SUM(errs) BY source.ip
+| SORT burst_minutes DESC

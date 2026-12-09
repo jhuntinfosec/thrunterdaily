@@ -1,0 +1,18 @@
+// Hunt: Mitel MiCollab and MiVB SVI
+// Query: Hunt (starting point, tune): Windows follow-on artifacts (potato tools, temp staging, LSASS/SECURITY dumps)
+// Date: 2026-12-04
+// ATT&CK: T1190, T1505.003, T1068, T1003.001, T1003.004, T1558.003, T1070.002, T1041, T1572
+// Source: https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+// Source: https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018
+// Source: https://digital.nhs.uk/cyber-alerts/2026/cc-4908
+// Source: https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 45 days AND host.os.type == "windows"
+| WHERE file.hash.sha256 IN ("8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d", "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28")
+   OR process.hash.sha256 IN ("8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d", "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28")
+   OR TO_LOWER(file.path) IN ("c:\\windows\\temp\\i.exe", "c:\\windows\\temp\\agent.bat", "c:\\windows\\temp\\m8.bat", "c:\\windows\\temp\\c.bat", "c:\\windows\\temp\\o.txt", "c:\\windows\\temp\\lsass.dmp", "c:\\windows\\temp\\sec.hiv")
+   OR TO_LOWER(process.executable) IN ("c:\\windows\\temp\\i.exe", "c:\\windows\\temp\\ps.exe", "c:\\windows\\temp\\gp.exe")
+| STATS events = COUNT(*), files = VALUES(file.path), procs = VALUES(process.command_line) BY host.name, user.name

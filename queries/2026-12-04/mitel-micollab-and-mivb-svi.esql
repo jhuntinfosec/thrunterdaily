@@ -1,0 +1,17 @@
+// Hunt: Mitel MiCollab and MiVB SVI
+// Query: Hunt (starting point, tune): network contact with actor infrastructure
+// Date: 2026-12-04
+// ATT&CK: T1190, T1505.003, T1068, T1003.001, T1003.004, T1558.003, T1070.002, T1041, T1572
+// Source: https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+// Source: https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018
+// Source: https://digital.nhs.uk/cyber-alerts/2026/cc-4908
+// Source: https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 45 days
+| WHERE CIDR_MATCH(destination.ip, "204.76.203.204/32", "204.76.203.216/32")
+   OR dns.question.name IN ("204-76-203-204.sslip.io", "freeware-peter-desktop-parker.trycloudflare.com")
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, source.ip, destination.ip, dns.question.name
+| SORT last_seen DESC

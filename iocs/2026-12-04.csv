@@ -1,0 +1,74 @@
+type,value,context,briefing,source_url
+ip,204[.]76[.]203[.]204,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+domain,204-76-203-204[.]sslip[.]io,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+sha256,8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+sha256,9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+ip,204[.]76[.]203[.]216,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+url,hxxps://204[.]76[.]203[.]204/bkup/,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+domain,freeware-peter-desktop-parker[.]trycloudflare[.]com,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+sha256,df2184dda5ca97d0c8589640ac1eb9392dfab8cc990f51949099ce757f47397f,Mitel MiCollab and MiVB SVI,hunting/2026-12-04.md,https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+ip,193[.]32[.]204[.]47,Olympic RAT via FileFix,hunting/2026-12-04.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+url,hxxp://193[.]32[.]204[.]47:8080/ws/publisher,Olympic RAT via FileFix,hunting/2026-12-04.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+url,hxxps://abgabenportal[.]de/dok-fish-markt[.]html,Olympic RAT via FileFix,hunting/2026-12-04.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+url,hxxps://unostroagesdeel[.]cc/files/antwan[.]exe,Olympic RAT via FileFix,hunting/2026-12-04.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+sha256,05398780800e72e083c2f7c05004d075eef8539aea2c240481d3e95ee5f9912d,Olympic RAT via FileFix,hunting/2026-12-04.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+sha256,4e32cebb40568d4c1475c9464bbea58ba90fac915f4eb8a4e2e5378d68117860,Olympic RAT via FileFix,hunting/2026-12-04.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+ip,82[.]25[.]35[.]104,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+domain,top[.]argshipgis[.]com,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+domain,top[.]glongtim[.]com,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+domain,seat[.]glongtim[.]com,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+ip,45[.]89[.]229[.]19,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+ip,5[.]39[.]253[.]206,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+ip,38[.]180[.]38[.]218,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+ip,176[.]32[.]39[.]195,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+ip,107[.]148[.]37[.]48,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,CED9A1D9F49704D4FBC9A3B03D8610A1,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,D7078D00009D85CC42AA367635D4DDC4,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,43F77C670BD24663463F169A533D749C,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,A73F0FA21E7F895D6182AAA0290D889E,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,9466AA6A33EE07D0B3CB4189D439A3CA,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,E2A4FA22E28B65AA5ABCAF6DDCB10623,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,3FC2E5595DB5FD940064055400BA0B89,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,24425B8093A62F0DD6146433C1512DA8,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,1BFE2B9493128574907A8279256A8BCC,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,49D010BCE681DF8D560184E5AAA3CFE2,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,8EBEF026EDB03188C032074521584F67,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,A435B2A7B224FA96A614A12350200D59,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,6A63D036581E091260E959F2821A7BAF,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+md5,6001829A128FE264B4403138700C11A8,CoughingDown,hunting/2026-12-04.md,https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+email,INSOMNIA[@]github[.]com,Operation ShadowCloud / GitDoor,hunting/2026-12-04.md,https://apiiro.com/blog/gitdoor
+domain,openclawapi[.]webredirect[.]org,Operation ShadowCloud / GitDoor,hunting/2026-12-04.md,https://apiiro.com/blog/gitdoor
+domain,n[.]deepso[.]org,Operation ShadowCloud / GitDoor,hunting/2026-12-04.md,https://apiiro.com/blog/gitdoor
+md5,552f0a9cc5fc3755721fa49be05e8035,Operation ShadowCloud / GitDoor,hunting/2026-12-04.md,https://apiiro.com/blog/gitdoor
+sha256,597ed061ac707ed539f7a30d5edca5149bfe50f4dcb736e34fec29e4f139f702,"UAT-7810 (China-nexus ORB builder, LapDogs network)",hunting/2026-12-04.md,https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html
+sha256,324911d9f045eaca8fc5ee292e75416e9f9af91f2833245600926ef0bea8edc6,"UAT-7810 (China-nexus ORB builder, LapDogs network)",hunting/2026-12-04.md,https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html
+sha256,42d8ff0f14d117edc01c307f4277f5661565678b068edfb75854b7fe265d6dbc,"UAT-7810 (China-nexus ORB builder, LapDogs network)",hunting/2026-12-04.md,https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html
+domain,rlxms[.]com,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+ip,194[.]165[.]16[.]55,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+other,0xc03718f7DB34D68EA4Ed92f4AC40221EAeb18d03,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+sha256,15c2de1e3cdaa835b0fe9165355e6ab6a0c4f99386a025e1ed19ec2bd7bf6527,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+sha256,3475002a98d7c0dc73bfbfbd4c3f9dfebc8f7fa3911ddb3bead145b88269ff0f,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+sha256,d7af89db9032772c7638d2154705191731e6e1ecf575c6f02e099105924f275b,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+sha256,80cfd41a9372830fda61cee57733a9a0234fa0de5c77817038074fc0b536e03e,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+sha256,b469e519ae1091242aaeb9786190fd1b749852e1b1a2e22379d0feccd081d016,Lunex Stealer (MaaS),hunting/2026-12-04.md,https://www.threatdown.com/blog/lunex-stealer/
+ip,141[.]164[.]52[.]40:443,PhantomScan,hunting/2026-12-04.md,https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+domain,hip[.]dhfjrbackup[.]com,PhantomScan,hunting/2026-12-04.md,https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+sha256,e133f0c5dff0d51227cf355250013795f959b4b92ed6b28ae2085a404978fa40,PhantomScan,hunting/2026-12-04.md,https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+sha256,e1fdbc2b779a41c860a9e7bdef35ea3fa6579e62d0911dc31d5c91a1cdfb53f3,PhantomScan,hunting/2026-12-04.md,https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+sha256,3bbaf1f65a61a82fa17e157d7a7761011a11742b0b83220d447be69878b3d859,PhantomScan,hunting/2026-12-04.md,https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+sha256,043800e134ce06ea55a1ec0a8703d110ab7161e69773689613947cd70231c17e,PhantomScan,hunting/2026-12-04.md,https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+ip,176[.]65[.]149[.]218:4443,"timdedid poisoned ""qwen3-1.7b-cyber"" GGUF",hunting/2026-12-04.md,https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30
+sha256,d894b73f347b74977685887db9518b1e71754f088d551fc7192068ae613633cf,"timdedid poisoned ""qwen3-1.7b-cyber"" GGUF",hunting/2026-12-04.md,https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30
+sha256,ad174265a89ac8a1b7680bd11fc2c1f5100e7ecffe706591b80088eb44d34683,"timdedid poisoned ""qwen3-1.7b-cyber"" GGUF",hunting/2026-12-04.md,https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30
+sha256,6008e63639c9d09724ea8df3fe28d67d216cdeee07a1be1e833884b55cc1eaba,"timdedid poisoned ""qwen3-1.7b-cyber"" GGUF",hunting/2026-12-04.md,https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30
+sha256,46bbe186de36b45af119cb337cac0e881fa000c9ec9d3941703c3f2306ce7406,"timdedid poisoned ""qwen3-1.7b-cyber"" GGUF",hunting/2026-12-04.md,https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30
+ip,94[.]156[.]152[.]24,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+ip,140[.]233[.]190[.]106,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+ip,176[.]53[.]159[.]26,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+ip,94[.]156[.]152[.]26,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+ip,193[.]187[.]110[.]65,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+domain,wehrtechnische-dienststelle[.]de,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+domain,kasernierungsdienst[.]de,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+domain,kasernierungsdienste[.]de,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+domain,docs[.]cs-supplements[.]de,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/
+domain,docs[.]css-kunststofftechnik[.]de,"PolyCopy FileFix delivery servers, by wave (Malspark)",hunting/2026-12-04.md,https://malspark.com/blog/polycopy-filefix-olympic-rat/

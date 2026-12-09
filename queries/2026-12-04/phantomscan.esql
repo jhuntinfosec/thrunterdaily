@@ -1,0 +1,18 @@
+// Hunt: PhantomScan
+// Query: Hunt (starting point, tune): Canon utility out of place, unsigned DLL load, wmplayer injection target, registry staging
+// Date: 2026-12-04
+// ATT&CK: T1566.001, T1204.002, T1059.005, T1564.001, T1036.007, T1574.002, T1112, T1010, T1055, T1070.004, T1071.001
+// Source: https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| WHERE (event.category == "library" AND TO_LOWER(process.name) == "cnmfsut6.exe" AND TO_LOWER(dll.name) == "cnmfsur6.dll"
+         AND (dll.code_signature.trusted IS NULL OR dll.code_signature.trusted == false))
+   OR (event.category == "process" AND event.type == "start" AND TO_LOWER(process.executable) RLIKE "c:\\\\users\\\\public\\\\downloads\\\\.*\\.exe")
+   OR (event.category == "process" AND event.type == "start" AND process.name IN ("wmplayer.exe", "WinMail.exe") AND TO_LOWER(process.parent.name) IN ("cnmfsut6.exe", "wscript.exe"))
+   OR (event.category == "registry" AND registry.path RLIKE ".*\\\\Software\\\\UnGzgrat\\\\AvalArgr.*")
+   OR file.hash.sha256 IN ("e133f0c5dff0d51227cf355250013795f959b4b92ed6b28ae2085a404978fa40", "e1fdbc2b779a41c860a9e7bdef35ea3fa6579e62d0911dc31d5c91a1cdfb53f3", "3bbaf1f65a61a82fa17e157d7a7761011a11742b0b83220d447be69878b3d859", "043800e134ce06ea55a1ec0a8703d110ab7161e69773689613947cd70231c17e")
+   OR CIDR_MATCH(destination.ip, "141.164.52.40/32") OR dns.question.name == "hip.dhfjrbackup.com"
+| STATS events = COUNT(*), cats = VALUES(event.category), procs = VALUES(process.executable) BY host.name, user.name

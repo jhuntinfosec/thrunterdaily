@@ -1,0 +1,14 @@
+// Hunt: Olympic RAT via FileFix
+// Query: Hunt (starting point, tune): network IOCs
+// Date: 2026-12-04
+// ATT&CK: T1566.002, T1204.004, T1059.001, T1027, T1036.005, T1548.002, T1562.001, T1068, T1071.001, T1113, T1056.001, T1555.003
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt
+// Source: https://malspark.com/blog/polycopy-filefix-olympic-rat/
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(destination.ip, "193.32.204.47/32")
+   OR dns.question.name IN ("abgabenportal.de", "unostroagesdeel.cc")
+| STATS hits = COUNT(*), ports = VALUES(destination.port), last_seen = MAX(@timestamp) BY host.name, process.name, destination.ip, dns.question.name

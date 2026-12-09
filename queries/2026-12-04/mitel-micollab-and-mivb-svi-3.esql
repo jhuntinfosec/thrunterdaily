@@ -1,0 +1,17 @@
+// Hunt: Mitel MiCollab and MiVB SVI
+// Query: Hunt (starting point, tune): MiCollab Linux host artifacts and agent tooling
+// Date: 2026-12-04
+// ATT&CK: T1190, T1505.003, T1068, T1003.001, T1003.004, T1558.003, T1070.002, T1041, T1572
+// Source: https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+// Source: https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018
+// Source: https://digital.nhs.uk/cyber-alerts/2026/cc-4908
+// Source: https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+// Briefing: hunting/2026-12-04.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 45 days AND host.os.type == "linux"
+| WHERE file.path == "/var/lib/.cache/.sysd" OR process.executable == "/var/lib/.cache/.sysd"
+   OR (file.path LIKE "/tmp/*" AND file.name RLIKE "(roast.*\\.py|mkccache\\.py|testcreds2?\\.py|relay\\.py|relay_one\\.exp|.*_batch_.*\\.tgz)")
+   OR (process.name LIKE "python*" AND process.command_line RLIKE ".*(impacket|ldap3|GetUserSPNs|secretsdump).*")
+| STATS events = COUNT(*), paths = VALUES(file.path), cmds = VALUES(process.command_line) BY host.name, user.name
