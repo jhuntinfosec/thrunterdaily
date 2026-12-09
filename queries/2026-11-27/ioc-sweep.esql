@@ -1,0 +1,23 @@
+// Hunt: IOC sweep
+// Query: Sweep for the open-directory and staging infrastructure above
+// Date: 2026-11-27
+// Source: https://x.com/moonlock_lab/status/2126271763919327537
+// Source: https://x.com/moonlock_lab/status/2126271776514810130
+// Source: https://x.com/malwrhunterteam/status/2126033602894811567
+// Source: https://x.com/0x534c/status/2125970280988450939
+// Source: https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+// Source: https://x.com/masaomi346/status/2126196166362894656
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp > NOW() - 14 days
+  AND (
+    dns.question.name RLIKE "(.*\\.)?(ld-me\\.cfd|itkeyenroll\\.com|kerino\\.vip)"
+    OR url.domain RLIKE "(.*\\.)?(ld-me\\.cfd|itkeyenroll\\.com|kerino\\.vip)"
+    OR CIDR_MATCH(destination.ip, "91.108.189.67/32")
+    OR file.path IN ("/tmp/.spotlight", "/tmp/.udev")
+    OR (process.name == "xattr" AND process.command_line LIKE "*com.apple.quarantine*" AND process.parent.name IN ("bash", "sh", "zsh"))
+  )
+| STATS events = COUNT(*), first_seen = MIN(@timestamp) BY host.name, user.name, process.name, dns.question.name, destination.ip
+| SORT events DESC

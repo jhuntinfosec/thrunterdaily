@@ -1,0 +1,21 @@
+// Hunt: PolinRider / Contagious Interview
+// Query: PolinRider and HF-stealer C2s, plus Ethereum RPC lookups from dev tooling
+// Date: 2026-11-27
+// ATT&CK: T1195.001, T1195.002, T1059.007, T1059.006, T1102, T1027, T1543.001, T1543.002, T1113, T1555, T1552.001, T1567
+// Source: https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+// Source: https://safedep.io/blog/polinrider-python-loader-ethereum-calldata
+// Source: https://www.stepsecurity.io/blog/polinrider-malware-open-source-pull-requests
+// Source: https://medium.com/@trompi/hug-me-im-from-pyongyang-a-north-korean-stealer-that-lives-on-hugging-face-cb92376829d3
+// Source: https://x.com/trompi/status/2126302208924725584
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp > NOW() - 30 days
+  AND (
+    CIDR_MATCH(destination.ip, "95.135.181.84/32", "95.135.181.151/32", "166.88.134.75/32", "103.179.142.155/32", "103.179.143.219/32", "23.27.13.72/32", "195.201.194.107/32", "65.21.30.171/32", "95.216.232.162/32", "45.61.162.41/32", "142.248.80.24/32")
+    OR ((dns.question.name == "ethereum.publicnode.com" OR dns.question.name LIKE "*ethplorer*") AND process.name RLIKE "(node|python).*")
+    OR dns.question.name RLIKE ".*(jrodacooker\\.dev|cutupdev\\.com|whisdev\\.org|pricesheet\\.ink|janusai\\.live|logger-text\\.live|color-picker\\.live|huntrole\\.org|accurasofthire\\.com)"
+  )
+| STATS events = COUNT(*), first_seen = MIN(@timestamp) BY host.name, process.name, destination.ip, destination.port, dns.question.name
+| SORT events DESC

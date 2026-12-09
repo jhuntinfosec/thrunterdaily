@@ -1,0 +1,14 @@
+// Hunt: Tracebit TuringPot
+// Query: if you ship TuringPot or Worker logs to Elastic, pivot its source IPs into auth and web logs (replace the placeholder with flagged IPs)
+// Date: 2026-11-27
+// ATT&CK: T1595.002, T1590
+// Source: https://github.com/tracebit-com/turingpot
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp > NOW() - 3 days
+  AND CIDR_MATCH(source.ip, "192.0.2.10/32")
+  AND (event.category == "authentication" OR url.path IS NOT NULL)
+| STATS events = COUNT(*), outcomes = VALUES(event.outcome), paths = COUNT_DISTINCT(url.path) BY source.ip, event.dataset, user.name
+| SORT events DESC

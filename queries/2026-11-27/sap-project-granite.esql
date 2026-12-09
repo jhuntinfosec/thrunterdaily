@@ -1,0 +1,14 @@
+// Hunt: SAP "Project Granite"
+// Query: one actor/IP cloning or pushing to an unusual number of repos (GitHub audit integration)
+// Date: 2026-11-27
+// ATT&CK: T1528, T1550.001, T1213.003, T1565.001
+// Source: https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-github.audit-*
+| WHERE @timestamp > NOW() - 7 days
+  AND event.action IN ("git.clone", "git.push", "git.fetch")
+| STATS ops = COUNT(*), repos = COUNT_DISTINCT(github.repo), ips = VALUES(source.ip) BY user.name, event.action
+| WHERE repos >= 20
+| SORT repos DESC

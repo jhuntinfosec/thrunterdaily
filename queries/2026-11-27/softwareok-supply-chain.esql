@@ -1,0 +1,22 @@
+// Hunt: SoftwareOK supply chain
+// Query: the RAT's Python runtime, installer hashes and task creation
+// Date: 2026-11-27
+// ATT&CK: T1195.002, T1105, T1053.005, T1036.004, T1059.006, T1518.001, T1113, T1071.001
+// Source: https://asec.ahnlab.com/en/96827/
+// Source: https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp > NOW() - 30 days
+  AND (
+    process.command_line LIKE "*py_client_dsv2.py*"
+    OR process.executable LIKE "*ProgramData*DeviceSync*b2*"
+    OR file.path LIKE "*ProgramData*DeviceSync*b2*"
+    OR file.path LIKE "*Tasks*UPnp*MicrosoftEdge_dcntel*"
+    OR process.command_line LIKE "*dsv2_py39_agent*"
+    OR file.hash.sha256 IN ("434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8", "1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0", "551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d", "5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a", "393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83")
+    OR process.hash.sha256 IN ("434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8", "1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0", "551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d", "5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a", "393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83")
+  )
+| KEEP @timestamp, host.name, user.name, event.category, event.action, process.name, process.executable, process.command_line, process.parent.name, file.path, file.hash.sha256
+| SORT @timestamp DESC

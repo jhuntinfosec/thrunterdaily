@@ -1,0 +1,18 @@
+// Hunt: TrojanPony
+// Query: hidden Defender exclusions from a GUP-lineage chain, fake RuntimeBroker, C2 ports
+// Date: 2026-11-27
+// ATT&CK: T1195.002, T1574.002, T1036.005, T1053.005, T1548.002, T1562.001, T1571, T1555, T1552
+// Source: https://www.air.security/blog-posts/trojanpony
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp > NOW() - 30 days
+  AND (
+    (process.name == "powershell.exe" AND process.command_line LIKE "*Add-MpPreference*ExclusionPath*" AND process.parent.name NOT IN ("MsMpEng.exe", "svchost.exe"))
+    OR process.executable == """C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe"""
+    OR (destination.port IN (406, 408) AND network.direction == "egress")
+    OR CIDR_MATCH(destination.ip, "145.63.134.94/32", "192.162.199.167/32")
+  )
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.executable, process.command_line, destination.ip, destination.port
+| SORT @timestamp DESC

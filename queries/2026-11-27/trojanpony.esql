@@ -1,0 +1,14 @@
+// Hunt: TrojanPony
+// Query: signed Notepad++ updater outside Notepad++ loading libcurl.dll (agent skill and plugin folders)
+// Date: 2026-11-27
+// ATT&CK: T1195.002, T1574.002, T1036.005, T1053.005, T1548.002, T1562.001, T1571, T1555, T1552
+// Source: https://www.air.security/blog-posts/trojanpony
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.library-*
+| WHERE @timestamp > NOW() - 30 days
+  AND dll.name == "libcurl.dll"
+  AND (process.pe.original_file_name == "GUP.exe" OR process.hash.sha256 == "eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1")
+  AND NOT process.executable LIKE "*Notepad++*"
+| KEEP @timestamp, host.name, user.name, process.executable, dll.path, dll.hash.sha256, dll.code_signature.trusted

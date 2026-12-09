@@ -1,0 +1,77 @@
+type,value,context,briefing,source_url
+domain,nip[.]io,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+domain,trycloudflare[.]com,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,103[.]235[.]74[.]71,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,103[.]235[.]74[.]72,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,157[.]245[.]122[.]230,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,152[.]89[.]170[.]194,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,180[.]232[.]236[.]101,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,201[.]79[.]120[.]217,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,112[.]78[.]154[.]32,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,167[.]71[.]75[.]155,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,43[.]163[.]8[.]253,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+ip,51[.]79[.]199[.]209,WP Rocket CVE-2026-125812,hunting/2026-11-27.md,https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/
+url,hxxps://mail[.]c1a2[.]top/dl/7zr.exe,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+url,hxxps://mail[.]c1a2[.]top/dl/dsv2_py39_agent.7z,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+ip,8[.]210[.]69[.]51:9876,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+sha256,434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+sha256,1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+sha256,551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+sha256,5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+sha256,393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83,SoftwareOK supply chain,hunting/2026-11-27.md,https://asec.ahnlab.com/en/96827/
+ip,95[.]135[.]181[.]84,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,95[.]135[.]181[.]151,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,166[.]88[.]134[.]75,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,103[.]179[.]142[.]155,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,103[.]179[.]143[.]219,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,23[.]27[.]13[.]72,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+other,0x3b1574417524c11a7403c4b232CAcBb320CceBC6,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+other,0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+other,0xa322E5f3D311D3080e6f0121063e9aDC2490Ef1a,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,huntrole[.]org,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,accurasofthire[.]com,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,195[.]201[.]194[.]107:8010,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,65[.]21[.]30[.]171:8010,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,95[.]216[.]232[.]162:8010,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,45[.]61[.]162[.]41,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,142[.]248[.]80[.]24,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,jrodacooker[.]dev,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,cutupdev[.]com,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,whisdev[.]org,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,pricesheet[.]ink,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,janusai[.]live,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,logger-text[.]live,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+domain,color-picker[.]live,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+url,huggingface[.]co/jpeek998/system-releases,PolinRider / Contagious Interview,hunting/2026-11-27.md,https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+ip,145[.]63[.]134[.]94,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+domain,mopsikimilie[.]cc,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+domain,mopsteam[.]cc,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+domain,moooooooooooops[.]cv,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+ip,192[.]162[.]199[.]167,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+domain,*.duckdns[.]org,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+domain,promptreel[.]xo[.]je,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,7559c583a38c62cad5632b2e3d049821077ccd2ec27949c5860b8b2881fe2cb8,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,cb01d145768463e1ea16de2e490fbddb1f0d53599cf154d78fead5feb54a1c5e,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,6b17049a3c165093849f37cdcfda1858248c742c0cad45a2f049eb14b7d4e24b,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,1af1badc7e9714ad80236e5272a2474ae6be053a5edd2d6208e02fa656423072,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,32481ad9e507fcc4c4238b8502177f8bcf3d731dc94ce63a974589d590d67765,TrojanPony,hunting/2026-11-27.md,https://www.air.security/blog-posts/trojanpony
+sha256,2d92fe0b3b918bdbca318879a65bd5a00e63e00b181085afdeed6922c85f90bd,"Remus stealer (MaaS, Lumma lineage)",hunting/2026-11-27.md,https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis
+sha256,e13e019dae958f20d7a252adf64888ab6e6c427622b67c5bf7ae6ffa4a0e25f3,"Remus stealer (MaaS, Lumma lineage)",hunting/2026-11-27.md,https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis
+sha256,75e5225cb2fca8b62718648e0c663b9003048a19860ae9f0458f7d904220e693,"Remus stealer (MaaS, Lumma lineage)",hunting/2026-11-27.md,https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis
+sha256,39cb29f0985fa58d6b4f632948d543c3633e0a8ab1a51a360a813f2752eb082f,"Remus stealer (MaaS, Lumma lineage)",hunting/2026-11-27.md,https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis
+domain,snipp[.]codes-team[.]com,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+domain,codes-team[.]com,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+domain,setup-assistant[.]com,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+domain,monkeysholder[.]info,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+ip,67[.]43[.]239[.]139,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+sha256,8beaa8db7b85c08de59313a53c67e7ed0f1c62cd54991555d41561b68c49808f,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+sha256,28ef014272655afc4e5246c1661abf81a7807e2a3e445cbdf00fa73aaab08414,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+sha256,8eea1de7ad1e4483b8c92f484662a4d67b7a0343fcfe9a233997a39a9c8bfd96,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+sha256,7e68eeee6a3e02a1c80dc743234a51bc32c0b377baa1042b9484b70cde9176f3,Vinci RAT via a Microsoft Store app,hunting/2026-11-27.md,https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+domain,ld-me[.]cfd,Pear.Stealer macOS/Linux dropper,hunting/2026-11-27.md,https://x.com/moonlock_lab/status/2126271763919327537
+ip,91[.]108[.]189[.]67,Pear.Stealer macOS/Linux dropper,hunting/2026-11-27.md,https://x.com/moonlock_lab/status/2126271763919327537
+domain,itkeyenroll[.]com,"""Com""-affiliated vishing staging",hunting/2026-11-27.md,https://x.com/0x534c/status/2125970280988450939
+domain,*.itkeyenroll[.]com,"""Com""-affiliated vishing staging",hunting/2026-11-27.md,https://x.com/0x534c/status/2125970280988450939
+url,hxxps://kerino[.]vip/p/virusbuster,"Android ""Virus Buster"" fake security app",hunting/2026-11-27.md,https://x.com/masaomi346/status/2126196166362894656
+sha256,1c6659044540667baf219c457bc1ad08549c3de70490c45063f7a435c3782842,"Android ""Virus Buster"" fake security app",hunting/2026-11-27.md,https://x.com/masaomi346/status/2126196166362894656

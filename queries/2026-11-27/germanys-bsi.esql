@@ -1,0 +1,16 @@
+// Hunt: Germany's BSI
+// Query: machine-speed breadth from one source (many distinct paths and status codes within a minute)
+// Date: 2026-11-27
+// ATT&CK: T1595, T1190, T1110.003, T1078
+// Source: https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261126_agentische-KI.html
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp > NOW() - 1 day
+  AND source.ip IS NOT NULL AND url.path IS NOT NULL
+| EVAL minute = DATE_TRUNC(1 minute, @timestamp)
+| STATS reqs = COUNT(*), paths = COUNT_DISTINCT(url.path), statuses = COUNT_DISTINCT(http.response.status_code), uas = COUNT_DISTINCT(user_agent.original) BY source.ip, minute
+| WHERE paths >= 40 AND statuses >= 3
+| SORT paths DESC
+| LIMIT 200

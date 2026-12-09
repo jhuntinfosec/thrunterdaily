@@ -1,0 +1,17 @@
+// Hunt: Vinci RAT via a Microsoft Store app
+// Date: 2026-11-27
+// ATT&CK: T1189, T1608.006, T1204.002, T1059.001, T1059.007, T1562.001, T1053.005, T1518.001, T1620
+// Source: https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store
+// Source: https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp > NOW() - 30 days
+  AND (
+    dns.question.name RLIKE "(.*\\.)?(codes-team\\.com|setup-assistant\\.com|monkeysholder\\.info)"
+    OR CIDR_MATCH(destination.ip, "67.43.239.139/32")
+    OR file.hash.sha256 IN ("8beaa8db7b85c08de59313a53c67e7ed0f1c62cd54991555d41561b68c49808f", "28ef014272655afc4e5246c1661abf81a7807e2a3e445cbdf00fa73aaab08414", "8eea1de7ad1e4483b8c92f484662a4d67b7a0343fcfe9a233997a39a9c8bfd96", "7e68eeee6a3e02a1c80dc743234a51bc32c0b377baa1042b9484b70cde9176f3")
+    OR (process.name == "powershell.exe" AND process.parent.executable LIKE "*WindowsApps*" AND process.command_line RLIKE ".*(-enc|FromBase64String|AmsiUtils|IEX).*")
+  )
+| KEEP @timestamp, host.name, user.name, process.parent.executable, process.command_line, dns.question.name, destination.ip, file.hash.sha256

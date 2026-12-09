@@ -1,0 +1,16 @@
+// Hunt: PolinRider / Contagious Interview
+// Query: HF-stealer persistence and state artifacts (macOS/Linux)
+// Date: 2026-11-27
+// ATT&CK: T1195.001, T1195.002, T1059.007, T1059.006, T1102, T1027, T1543.001, T1543.002, T1113, T1555, T1552.001, T1567
+// Source: https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+// Source: https://safedep.io/blog/polinrider-python-loader-ethereum-calldata
+// Source: https://www.stepsecurity.io/blog/polinrider-malware-open-source-pull-requests
+// Source: https://medium.com/@trompi/hug-me-im-from-pyongyang-a-north-korean-stealer-that-lives-on-hugging-face-cb92376829d3
+// Source: https://x.com/trompi/status/2126302208924725584
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*
+| WHERE @timestamp > NOW() - 30 days
+  AND (file.path LIKE "*com.launchkeeper.MicrosoftSystem64*" OR file.path LIKE "*/.pcl-state*" OR file.name LIKE "MicrosoftSystem64*")
+| KEEP @timestamp, host.name, host.os.type, user.name, event.action, process.name, process.executable, file.path

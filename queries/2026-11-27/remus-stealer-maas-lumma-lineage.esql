@@ -1,0 +1,21 @@
+// Hunt: Remus stealer (MaaS, Lumma lineage)
+// Date: 2026-11-27
+// ATT&CK: T1176.001, T1059.001, T1112, T1565.001, T1114.002, T1114, T1539
+// Source: https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis
+// Source: https://invokere.com/posts/2026/11/from-remus-with-love-fake-google-sheets-extension-for-mail-collection/
+// Source: https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/
+// Briefing: hunting/2026-11-27.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp > NOW() - 30 days
+  AND (
+    process.command_line LIKE "*cfmepkojgnkahbmgablgdahdomjdppgf*"
+    OR process.command_line LIKE "*mgggekjcdcdaiagafcbdhcdapifehhmc*"
+    OR file.path LIKE "*cfmepkojgnkahbmgablgdahdomjdppgf*"
+    OR file.path LIKE "*mgggekjcdcdaiagafcbdhcdapifehhmc*"
+    OR (file.name == "Secure Preferences" AND event.action IN ("modification", "overwrite", "rename") AND process.name NOT IN ("chrome.exe", "GoogleUpdate.exe", "updater.exe"))
+    OR dll.hash.sha256 IN ("2d92fe0b3b918bdbca318879a65bd5a00e63e00b181085afdeed6922c85f90bd", "e13e019dae958f20d7a252adf64888ab6e6c427622b67c5bf7ae6ffa4a0e25f3")
+  )
+| KEEP @timestamp, host.name, user.name, event.category, event.action, process.name, process.command_line, file.path
+| SORT @timestamp DESC
