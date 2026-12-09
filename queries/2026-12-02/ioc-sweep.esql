@@ -1,0 +1,17 @@
+// Hunt: IOC sweep
+// Date: 2026-12-02
+// Source: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+// Source: https://x.com/orlof_v/status/2127809841250889890
+// Source: https://x.com/Malwarehunterr/status/2128123480281690573
+// Source: https://x.com/iocwatch/status/2128081743731368339
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days
+  AND (dns.question.name IN ("psy.flise-mesteren.dk", "ask.shurimaster.com", "pre.hifive.net.au", "pp.andreeamunteanu.com", "hor.kaitorinihon.jp",
+         "ooe.myserver.com.bd", "pir.rapidphonebuyer.co.uk", "msi.swadeshcomputer.com", "ctl.it-bd.com", "lat.sodstreams.com",
+         "newsession-view.us", "www.newsession-view.us", "tg.ccnhgnfeii.shop")
+       OR file.hash.sha256 == "14f58e0e6b16ce71f3f3fd33a99fa10495ca85d63937e7eaa9574dc6164e992e"
+       OR (file.name LIKE "Statement-Review-*" AND file.extension IN ("js", "apk", "dmg", "mobileconfig")))
+| STATS Esql.count = COUNT(*), Esql.first = MIN(@timestamp) BY host.name, user.name, process.name, dns.question.name, file.name

@@ -1,0 +1,15 @@
+// Hunt: PavokwiLoader
+// Query: Non-browser processes driving DevTools on localhost:9222 or doing DoH straight to 8[.]8[.]8[.]8 / 1[.]1[.]1[.]1
+// Date: 2026-12-02
+// ATT&CK: T1204.002, T1027, T1620, T1134.004, T1562.006, T1564.003, T1185, T1555.003, T1539, T1071.001, T1572
+// Source: https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows"
+  AND ((destination.port == 9222 AND CIDR_MATCH(destination.ip, "127.0.0.0/8"))
+       OR (destination.port == 443 AND CIDR_MATCH(destination.ip, "8.8.8.8/32", "1.1.1.1/32")))
+  AND NOT process.name IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe")
+| STATS Esql.count = COUNT(*), Esql.dsts = VALUES(destination.ip), Esql.ports = VALUES(destination.port) BY host.name, process.executable
+| SORT Esql.count DESC

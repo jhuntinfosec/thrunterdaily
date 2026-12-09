@@ -1,0 +1,19 @@
+// Hunt: Cacti "4HTTP2SHELL" (GHSA-5x85-g4vc-gq53, no CVE)
+// Query: Clients walking the exploit sequence (web/proxy/WAF logs)
+// Date: 2026-12-02
+// ATT&CK: T1190, T1059.004, T1078.001, T1552.001
+// Source: https://blog.previdian.com/cacti-zero-day-what-we-know-so-far/
+// Source: https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53
+// Source: https://corgea.com/research/cacti-4http2shell-guest-sqli-realtime-poller-rce-november-2026
+// Source: https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days
+  AND (url.path LIKE "*auth_profile.php" OR url.path LIKE "*graph_view.php" OR url.path LIKE "*graph_realtime.php")
+  AND (url.query LIKE "*update_data*" OR url.query LIKE "*action=preview*" OR url.query LIKE "*action=init*")
+| EVAL Esql.step = CASE(url.query LIKE "*update_data*", "1_profile_update", url.query LIKE "*action=preview*", "2_preview", "3_realtime_init")
+| STATS Esql.steps = VALUES(Esql.step), Esql.hits = COUNT(*), Esql.first = MIN(@timestamp), Esql.last = MAX(@timestamp) BY source.ip, url.domain
+| WHERE MV_COUNT(Esql.steps) >= 2
+| SORT Esql.hits DESC

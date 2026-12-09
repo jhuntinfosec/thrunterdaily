@@ -1,0 +1,18 @@
+// Hunt: PavokwiLoader
+// Query: IOC sweep (domains, JA3, hashes)
+// Date: 2026-12-02
+// ATT&CK: T1204.002, T1027, T1620, T1134.004, T1562.006, T1564.003, T1185, T1555.003, T1539, T1071.001, T1572
+// Source: https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+  AND (dns.question.name IN ("hegweagfvwqga.com", "fgsdgeasbhjasg.com", "haladgfwdgagasfa.com", "lenaogfkalgklagl.com", "meloafgagagbmsd.com", "meynonewluslowtop.com",
+         "salobakodasofne.com", "ajdbsgjlgbdfgsdlfkbskldf.com", "ksgksgagsadgwesgoasdgbpkm.com", "belmenloradingo.com", "belmenloradingonew.com", "diftepetlixpa.org", "thu-iphone-07.cfd")
+       OR tls.client.ja3 == "c195af5d97d6ca29871bcc87062ad987"
+       OR CIDR_MATCH(destination.ip, "104.238.140.55/32")
+       OR file.hash.sha256 IN ("5cb25ff89dde993421a3a1fdaadceb55ef9a615be089b92ce2168f6d2874221b", "9fd4ddd874d4f0c4b081f0d53d698cd703f39cdbab34f415a926b0ca82ae0590",
+         "7920ea69b0d7cd7eb02e95a70ab3b836c7e9959439e48470942b3eb2759709f4", "e883c7ddfa7558eaa63445e4ca5014771207b6efe28d87aa112665a94cc431cf",
+         "58272495220838a02d8cc65659503244776236ec55d9a1efacf3c2752d1e65a7"))
+| STATS Esql.count = COUNT(*), Esql.first = MIN(@timestamp) BY host.name, process.name, dns.question.name, destination.ip

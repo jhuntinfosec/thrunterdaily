@@ -1,0 +1,16 @@
+// Hunt: React2Keys
+// Query: Stolen AWS keys being validated or used to unlock Bedrock (CloudTrail)
+// Date: 2026-12-02
+// ATT&CK: T1595, T1190, T1059.007, T1552.001, T1552.004, T1552.005, T1528, T1213.003, T1078.004, T1098.004
+// Source: https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+// Source: https://www.thaicert.or.th/en/2026/12/01/react2keys-campaign-uses-ai-to-steal-more-than-50000-credentials-from-400-organizations/
+// Source: https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-aws.cloudtrail-*
+| WHERE @timestamp >= NOW() - 30 days
+  AND event.action IN ("GetCallerIdentity", "PutUseCaseForModelAccess", "ListFoundationModels")
+| STATS Esql.actions = VALUES(event.action), Esql.ips = VALUES(source.ip), Esql.asns = VALUES(source.as.organization.name), Esql.count = COUNT(*)
+    BY aws.cloudtrail.user_identity.arn, aws.cloudtrail.user_identity.access_key_id
+| SORT Esql.count DESC

@@ -1,0 +1,20 @@
+// Hunt: Trojanized Microsoft Store apps
+// Query: IOC sweep
+// Date: 2026-12-02
+// ATT&CK: T1608.006, T1204.002, T1102.001, T1518.001, T1562.001, T1059.001, T1053.005, T1547.001, T1036.005
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+// Source: https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+  AND (dns.question.name IN ("lodercheck.xyz", "lodertech.xyz", "lodereservehost.xyz", "yg2gh9erfyh5f4g.top", "fruwertrwasq23.top", "load.kokas4d.org", "pub.futsalbandung.org", "dir.sonikjp.org")
+       OR url.full LIKE "*github.com/Mikepreston1/pssw13*"
+       OR file.name IN ("vxhpejAggregate.ps1", "2fa2610GoGit.ps1", "2fa2610BiGit.ps1", "ascora-26-10.ps1")
+       OR file.path LIKE "*MyFileside*"
+       OR file.hash.sha256 IN ("30817f6a204df51da52c3830309eba8a39aa879ac44742db0dfbe07d3185bf2d", "b2040efbb0291451314ba4821eb412f7f2a061a88a99c830afe1621ea7d19904",
+         "e27d133c3b29c1a0c0eca19b56dbb1db2f731db5c7b6dd3e7acacfdf49615cd3", "65bb68bc934757abeece91a377d528e4fb1960e9da5f781ee5776b2f6be18c25",
+         "ab0bf52dd02d0264acd22f7ce916c1d90f7490f09a81bbe81684ca1fe4e40860", "0d4312e2184f5f27ac53e55d2b8a25caa0aa3a59c3a910cff25d764a1c135f2f",
+         "e802167f923c0a8e8359ee64e1fc14b50c2d4876e04878ac0004dc47097ce52b"))
+| STATS Esql.count = COUNT(*), Esql.first = MIN(@timestamp) BY host.name, user.name, process.name, dns.question.name, file.name

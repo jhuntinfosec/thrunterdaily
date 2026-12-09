@@ -1,0 +1,15 @@
+// Hunt: INC Ransom (Russia-linked RaaS, active since July 2023)
+// Query: Bulk S3 reads by a single access key, from many IPs or unusual ASNs (needs S3 data events)
+// Date: 2026-12-02
+// ATT&CK: T1552.001, T1078.004, T1530, T1657
+// Source: https://cybernews.com/security/accenture-inc-ransom-claims-data-breach/
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-aws.cloudtrail-*
+| WHERE @timestamp >= NOW() - 30 days AND event.provider == "s3.amazonaws.com"
+  AND event.action IN ("GetObject", "ListObjects", "ListObjectsV2")
+| STATS Esql.calls = COUNT(*), Esql.src_ips = COUNT_DISTINCT(source.ip), Esql.asns = VALUES(source.as.organization.name), Esql.buckets = VALUES(aws.cloudtrail.resources.arn)
+    BY aws.cloudtrail.user_identity.access_key_id, aws.cloudtrail.user_identity.arn
+| WHERE Esql.calls > 1000
+| SORT Esql.calls DESC

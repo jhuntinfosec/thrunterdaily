@@ -1,0 +1,16 @@
+// Hunt: Sophos CTU
+// Query: ARTEX/AdaptixC2 infrastructure
+// Date: 2026-12-02
+// ATT&CK: T1595, T1190, T1505.001, T1505.003, T1059.003, T1046, T1552.001, T1606, T1550.001, T1071.001
+// Source: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+// Source: https://x.com/Sophos/status/2128124928562241999
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 45 days
+  AND (CIDR_MATCH(destination.ip, "85.202.161.25/32", "45.249.89.172/32")
+       OR CIDR_MATCH(source.ip, "85.202.161.25/32", "45.249.89.172/32")
+       OR file.hash.sha256 == "527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5"
+       OR tls.server.x509.subject.common_name == "dc-https-443")
+| STATS Esql.count = COUNT(*), Esql.first = MIN(@timestamp) BY host.name, source.ip, destination.ip, destination.port, process.name

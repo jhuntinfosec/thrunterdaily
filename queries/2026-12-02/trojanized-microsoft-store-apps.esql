@@ -1,0 +1,16 @@
+// Hunt: Trojanized Microsoft Store apps
+// Query: Store (WindowsApps) apps spawning PowerShell that tampers with Defender or bypasses policy
+// Date: 2026-12-02
+// ATT&CK: T1608.006, T1204.002, T1102.001, T1518.001, T1562.001, T1059.001, T1053.005, T1547.001, T1036.005
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+// Source: https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "windows" AND event.type == "start"
+  AND process.name IN ("powershell.exe", "pwsh.exe", "cmd.exe")
+  AND (process.parent.executable LIKE "*WindowsApps*" OR process.parent.name IN ("Velora Auth.exe", "Vespera Auth.exe", "Ascalora.exe", "2FA Code Engine.exe"))
+  AND (process.command_line LIKE "*MpPreference*" OR process.command_line LIKE "*ExclusionPath*"
+       OR process.command_line LIKE "*SecurityCenter2*" OR process.command_line LIKE "*ExecutionPolicy Bypass*")
+| STATS Esql.cmds = VALUES(process.command_line), Esql.count = COUNT(*) BY host.name, user.name, process.parent.executable

@@ -1,0 +1,15 @@
+// Hunt: IOC sweep
+// Query: Non-browser processes fetching Steam profile pages (Vidar dead-drop pattern)
+// Date: 2026-12-02
+// Source: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+// Source: https://x.com/orlof_v/status/2127809841250889890
+// Source: https://x.com/Malwarehunterr/status/2128123480281690573
+// Source: https://x.com/iocwatch/status/2128081743731368339
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "windows"
+  AND dns.question.name == "steamcommunity.com"
+  AND NOT process.name IN ("steam.exe", "steamwebhelper.exe", "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe")
+| STATS Esql.count = COUNT(*), Esql.first = MIN(@timestamp) BY host.name, process.executable

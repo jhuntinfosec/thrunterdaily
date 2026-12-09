@@ -1,0 +1,64 @@
+type,value,context,briefing,source_url
+domain,lodercheck[.]xyz,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,lodertech[.]xyz,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,lodereservehost[.]xyz,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,yg2gh9erfyh5f4g[.]top,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,fruwertrwasq23[.]top,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,load[.]kokas4d[.]org,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,pub[.]futsalbandung[.]org,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,dir[.]sonikjp[.]org,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+url,hxxps://github[.]com/Mikepreston1/pssw13/releases/,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+url,t[.]me/+klbTf424YgcyYmJh,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+url,t[.]me/+1YlPQRrP18o2MWZh,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+url,t[.]me/+finyIS99lt80MGIx,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,30817f6a204df51da52c3830309eba8a39aa879ac44742db0dfbe07d3185bf2d,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,b2040efbb0291451314ba4821eb412f7f2a061a88a99c830afe1621ea7d19904,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,e27d133c3b29c1a0c0eca19b56dbb1db2f731db5c7b6dd3e7acacfdf49615cd3,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,65bb68bc934757abeece91a377d528e4fb1960e9da5f781ee5776b2f6be18c25,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,ab0bf52dd02d0264acd22f7ce916c1d90f7490f09a81bbe81684ca1fe4e40860,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,0d4312e2184f5f27ac53e55d2b8a25caa0aa3a59c3a910cff25d764a1c135f2f,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+sha256,e802167f923c0a8e8359ee64e1fc14b50c2d4876e04878ac0004dc47097ce52b,Trojanized Microsoft Store apps,hunting/2026-12-02.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-11-29-Trojanized-applications-in-app-store.txt
+domain,hegweagfvwqga[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,fgsdgeasbhjasg[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,haladgfwdgagasfa[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,lenaogfkalgklagl[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,meloafgagagbmsd[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,meynonewluslowtop[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,salobakodasofne[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,ajdbsgjlgbdfgsdlfkbskldf[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,ksgksgagsadgwesgoasdgbpkm[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,belmenloradingo[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+domain,belmenloradingonew[.]com,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+url,hxxp://104[.]238[.]140[.]55/,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+url,hxxps://diftepetlixpa[.]org/css/,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+url,hxxps://thu-iphone-07[.]cfd/,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+url,hxxps://www[.]dsaudit[.]co[.]th/wp-includes/js/,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+other,c195af5d97d6ca29871bcc87062ad987,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+sha256,5cb25ff89dde993421a3a1fdaadceb55ef9a615be089b92ce2168f6d2874221b,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+sha256,9fd4ddd874d4f0c4b081f0d53d698cd703f39cdbab34f415a926b0ca82ae0590,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+sha256,7920ea69b0d7cd7eb02e95a70ab3b836c7e9959439e48470942b3eb2759709f4,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+sha256,e883c7ddfa7558eaa63445e4ca5014771207b6efe28d87aa112665a94cc431cf,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+sha256,58272495220838a02d8cc65659503244776236ec55d9a1efacf3c2752d1e65a7,PavokwiLoader,hunting/2026-12-02.md,https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html
+ip,2[.]26[.]80[.]51,Microsoft,hunting/2026-12-02.md,https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+domain,internet-money[.]xyz,Microsoft,hunting/2026-12-02.md,https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+ip,78[.]47[.]123[.]137,Microsoft,hunting/2026-12-02.md,https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+sha256,9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1,Microsoft,hunting/2026-12-02.md,https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+ip,85[.]202[.]161[.]25,Sophos CTU,hunting/2026-12-02.md,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+ip,45[.]249[.]89[.]172,Sophos CTU,hunting/2026-12-02.md,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+sha256,527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5,Sophos CTU,hunting/2026-12-02.md,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+sha1,ddffc01fd55a2139e3cf9820625f82d4070e586f,Sophos CTU,hunting/2026-12-02.md,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+md5,46e6d7b5ed6f14b6d8d4de59d449e8d6,Sophos CTU,hunting/2026-12-02.md,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+ip,85[.]202[.]161[.]25:9999,Open directory,hunting/2026-12-02.md,https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+domain,psy[.]flise-mesteren[.]dk,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,ask[.]shurimaster[.]com,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,pre[.]hifive[.]net[.]au,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,pp[.]andreeamunteanu[.]com,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,hor[.]kaitorinihon[.]jp,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,ooe[.]myserver[.]com[.]bd,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,pir[.]rapidphonebuyer[.]co[.]uk,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,msi[.]swadeshcomputer[.]com,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,ctl[.]it-bd[.]com,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,lat[.]sodstreams[.]com,Vidar using Steam profiles as dead drops,hunting/2026-12-02.md,https://x.com/orlof_v/status/2127809841250889890
+domain,newsession-view[.]us,Fake US SSA portal → obfuscated JScript loader,hunting/2026-12-02.md,https://x.com/Malwarehunterr/status/2128123480281690573
+sha256,14f58e0e6b16ce71f3f3fd33a99fa10495ca85d63937e7eaa9574dc6164e992e,Fake US SSA portal → obfuscated JScript loader,hunting/2026-12-02.md,https://x.com/Malwarehunterr/status/2128123480281690573
+domain,tg[.]ccnhgnfeii[.]shop,DongziRAT,hunting/2026-12-02.md,https://x.com/iocwatch/status/2128081743731368339

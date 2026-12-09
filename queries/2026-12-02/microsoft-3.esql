@@ -1,0 +1,16 @@
+// Hunt: Microsoft
+// Query: IOCs, ntfy uploads, and relay/coercion tooling
+// Date: 2026-12-02
+// ATT&CK: T1190, T1059.004, T1505.003, T1098.004, T1053.003, T1548.003, T1552.001, T1552.004, T1003.008, T1187, T1557.001, T1649, T1046, T1570, T1213, T1090.001, T1105, T1567.004
+// Source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+  AND (CIDR_MATCH(destination.ip, "2.26.80.51/32", "78.47.123.137/32")
+       OR dns.question.name == "internet-money.xyz"
+       OR file.hash.sha256 == "9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1"
+       OR (process.name == "curl" AND process.command_line LIKE "*ntfy.sh*" AND process.command_line LIKE "*--data-binary @*")
+       OR process.command_line LIKE "*ntlmrelayx*" OR process.command_line LIKE "*printerbug*" OR process.command_line LIKE "*certipy*")
+| STATS Esql.count = COUNT(*), Esql.first = MIN(@timestamp), Esql.cmds = VALUES(process.command_line) BY host.name, process.name, destination.ip

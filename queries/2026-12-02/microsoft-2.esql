@@ -1,0 +1,15 @@
+// Hunt: Microsoft
+// Query: Machine-speed bursts: 20+ distinct commands per minute under PHP/Java/Node
+// Date: 2026-12-02
+// ATT&CK: T1190, T1059.004, T1505.003, T1098.004, T1053.003, T1548.003, T1552.001, T1552.004, T1003.008, T1187, T1557.001, T1649, T1046, T1570, T1213, T1090.001, T1105, T1567.004
+// Source: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+// Briefing: hunting/2026-12-02.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND host.os.type == "linux" AND event.type == "start"
+  AND (process.parent.name LIKE "php*" OR process.parent.name IN ("java", "node"))
+| EVAL Esql.minute = DATE_TRUNC(1 minute, @timestamp)
+| STATS Esql.distinct_cmds = COUNT_DISTINCT(process.command_line), Esql.events = COUNT(*) BY host.name, Esql.minute
+| WHERE Esql.distinct_cmds >= 20
+| SORT Esql.distinct_cmds DESC
