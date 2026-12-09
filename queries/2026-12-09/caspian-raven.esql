@@ -1,0 +1,17 @@
+// Hunt: Caspian Raven
+// Query: Office spawning a shell that runs Plink, or any Plink/cloudflared tunnel set-up.
+// Date: 2026-12-09
+// ATT&CK: T1110.003, T1133, T1566.001, T1204.002, T1137.001, T1059.005, T1071.001, T1572, T1543.003, T1046, T1550.002, T1114.002, T1090.003
+// Source: https://research.checkpoint.com/2026/caspian-raven/
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 90 days AND event.type == "start" AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE (process.parent.name IN ("WINWORD.EXE", "winword.exe", "EXCEL.EXE", "OUTLOOK.EXE") AND process.name IN ("cmd.exe", "plink.exe", "powershell.exe"))
+   OR (process.name == "plink.exe" OR (cmd LIKE "*-ssh*" AND cmd LIKE "* -r *" AND cmd LIKE "*-batch*"))
+   OR (process.name LIKE "cloudflared*" AND cmd LIKE "*service install*")
+   OR process.hash.md5 IN ("5dfa47b84bb4738e7ec7b38c9bf853bb", "4cd50ab93b32ec271abf5d7248a31d8f")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.executable, process.command_line
+| SORT @timestamp ASC

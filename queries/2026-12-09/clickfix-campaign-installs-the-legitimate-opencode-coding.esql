@@ -1,0 +1,20 @@
+// Hunt: ClickFix campaign installs the legitimate OpenCode coding agent, auto-approves it, and feeds it a remote "emergency backup" prompt to stage and upload browser cookies, alongside a "PDF Viewer" extension implant
+// Query: OpenCode (or any coding agent) launched by PowerShell from a user-profile path, or the campaign's runner, task or installer.
+// Date: 2026-12-09
+// ATT&CK: T1204.004, T1059.001, T1553.005, T1176.001, T1185, T1539, T1053.005, T1119, T1560.001, T1071.001, T1041, T1102
+// Source: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+// Source: https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start" AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line), exe = TO_LOWER(process.executable)
+| WHERE (process.name LIKE "opencode*" AND (exe LIKE "*appdata*local*pdfviewer*" OR process.parent.name IN ("powershell.exe", "pwsh.exe")))
+   OR cmd LIKE "*run-ai.ps1*"
+   OR cmd LIKE "*pdfviewermaintenance*"
+   OR cmd LIKE "*pdfviewer*maintenance*maintenance.ps1*"
+   OR (cmd LIKE "*wln.ink*")
+   OR (cmd LIKE "*i.ps1*" AND cmd LIKE "*unblock-file*")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.executable, process.command_line
+| SORT @timestamp ASC

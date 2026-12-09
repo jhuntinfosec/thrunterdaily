@@ -1,0 +1,24 @@
+// Hunt: Mops Stealer
+// Query: new Mops hashes and infrastructure, plus any non-agent process touching AI agent config folders. File-open telemetry varies, so treat the second branch as best effort.
+// Date: 2026-12-09
+// ATT&CK: T1608.001, T1204.002, T1553.005, T1562.001, T1548.002, T1497.001, T1555.003, T1552.001, T1005, T1041
+// Source: https://socket.dev/blog/github-mops-stealer
+// Source: https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines
+// Source: https://www.helpnetsecurity.com/2026/12/09/github-infostealer-campaign-mops-stealer/
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE file.hash.sha256 IN ("548bf4f4baf538e7edab61afa5d56aa0e7fd1b55c23dae3b0670b1a9a66d6a53",
+                             "9cfbc29f6d8e2487da7a477186963b8c1074b506e1251902c00b87f027af6b3a",
+                             "83923ae73da008cd76e3691a1c69e8214651c9cf43e2eee556f6226ca7df751b")
+   OR process.hash.sha256 IN ("548bf4f4baf538e7edab61afa5d56aa0e7fd1b55c23dae3b0670b1a9a66d6a53",
+                              "9cfbc29f6d8e2487da7a477186963b8c1074b506e1251902c00b87f027af6b3a")
+   OR dns.question.name IN ("mops.to", "gitrm.sbs", "gitview.sbs", "viewgit.sbs", "gitsl.xyz")
+   OR CIDR_MATCH(destination.ip, "45.91.202.47/32", "89.105.213.118/32", "196.251.122.57/32")
+   OR (event.category == "file" AND file.path RLIKE """.*\\\.(claude|codex|gemini)\\.*"""
+       AND NOT process.name IN ("claude.exe", "codex.exe", "gemini.exe", "node.exe", "Code.exe", "explorer.exe"))
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), procs = VALUES(process.name), paths = VALUES(file.path)
+    BY host.name, user.name
+| SORT first_seen ASC

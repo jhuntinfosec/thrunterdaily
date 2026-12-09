@@ -1,0 +1,20 @@
+// Hunt: StormStealer
+// Query: embedded Python started from the campaign's hidden folder or worker script, and traffic to the C2 port and /24.
+// Date: 2026-12-09
+// ATT&CK: T1204.004, T1059.001, T1059.006, T1497.001, T1027.003, T1105, T1555.003, T1539, T1113, T1115, T1041, T1102
+// Source: https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+// Source: https://www.infosecurity-magazine.com/news/stormstealer-malware-mp4/
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line), exe = TO_LOWER(process.executable)
+| WHERE (event.category == "process" AND event.type == "start" AND
+         (exe LIKE "*.jd09ead98a0d*py-embed*" OR cmd RLIKE """.*ch_w_[0-9a-f-]+\.py.*""" OR process.name == "cF2PROTEctION.exe"))
+   OR (event.category == "file" AND (file.name LIKE ".ch_d3a67089e1a0*" OR file.name == "wp1.mp4"))
+   OR process.hash.sha256 == "031f6de77e27b282f11f74564acff3c64145315bfbac25820e822bdbeb97e03e"
+   OR (event.category == "network" AND (destination.port == 2356 OR CIDR_MATCH(destination.ip, "196.251.122.0/24", "13.143.167.42/32")))
+   OR dns.question.name == "cloudflare2protection.com"
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, file.path, destination.ip, destination.port
+| SORT @timestamp ASC

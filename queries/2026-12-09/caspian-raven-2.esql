@@ -1,0 +1,19 @@
+// Hunt: Caspian Raven
+// Query: persistent macro templates in Word STARTUP, plus contact with the infrastructure.
+// Date: 2026-12-09
+// ATT&CK: T1110.003, T1133, T1566.001, T1204.002, T1137.001, T1059.005, T1071.001, T1572, T1543.003, T1046, T1550.002, T1114.002, T1090.003
+// Source: https://research.checkpoint.com/2026/caspian-raven/
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| WHERE (event.category == "file" AND file.path RLIKE """.*[Mm]icrosoft.[Ww]ord.(STARTUP|[Ss]tartup).*\.(dotm|dot|docm)""")
+   OR CIDR_MATCH(destination.ip, "5.180.20.229/32", "45.11.181.125/32", "185.32.124.201/32", "185.120.78.88/32",
+                 "143.20.97.146/32", "46.30.188.124/32")
+   OR CIDR_MATCH(source.ip, "5.180.20.229/32", "45.11.181.125/32", "185.32.124.201/32", "185.120.78.88/32",
+                 "143.20.97.146/32", "46.30.188.124/32")
+   OR dns.question.name LIKE "*regiontoday.com"
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), datasets = VALUES(event.dataset), procs = VALUES(process.name)
+    BY host.name, source.ip, destination.ip, file.path
+| SORT first_seen ASC

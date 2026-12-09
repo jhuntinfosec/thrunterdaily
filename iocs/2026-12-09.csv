@@ -1,0 +1,76 @@
+type,value,context,briefing,source_url
+ip,192[.]236[.]152[.]52,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,23[.]95[.]230[.]28,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,188[.]253[.]112[.]109,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,47[.]103[.]211[.]180,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,69[.]48[.]229[.]121,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,69[.]8[.]136[.]156,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,146[.]70[.]14[.]25,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,92[.]118[.]204[.]235,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,43[.]167[.]217[.]64,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,146[.]0[.]236[.]50,NemesIIS (CVE-2026-142748),hunting/2026-12-09.md,https://www.slcyber.io/research/nemesiis-writeup
+ip,5[.]180[.]20[.]229:443,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,5[.]180[.]20[.]229,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,45[.]11[.]181[.]125,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,185[.]32[.]124[.]201,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,185[.]120[.]78[.]88,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,143[.]20[.]97[.]146,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,46[.]30[.]188[.]124,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+domain,regiontoday[.]com,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+md5,5dfa47b84bb4738e7ec7b38c9bf853bb,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+md5,4cd50ab93b32ec271abf5d7248a31d8f,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+ip,145[.]224[.]109[.]36,Caspian Raven,hunting/2026-12-09.md,https://research.checkpoint.com/2026/caspian-raven/
+domain,gitrm[.]sbs,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+sha256,548bf4f4baf538e7edab61afa5d56aa0e7fd1b55c23dae3b0670b1a9a66d6a53,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+sha256,9cfbc29f6d8e2487da7a477186963b8c1074b506e1251902c00b87f027af6b3a,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+sha256,83923ae73da008cd76e3691a1c69e8214651c9cf43e2eee556f6226ca7df751b,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+domain,mops[.]to,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+ip,45[.]91[.]202[.]47,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+ip,89[.]105[.]213[.]118,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+ip,196[.]251[.]122[.]57,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+domain,gitview[.]sbs,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+domain,viewgit[.]sbs,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+domain,gitsl[.]xyz,Mops Stealer,hunting/2026-12-09.md,https://socket.dev/blog/github-mops-stealer
+url,hxxp://68[.]211[.]161[.]46/validation[.]txt,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+url,hxxps://fakeupdate[.]net/win10ue,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,negratomasa2026[.]online,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,gestionmontelavaria2026[.]online,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,ratonvaquero2026[.]online,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,monteviral2026[.]duckdns[.]org,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,osogransd[.]online,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,ssinvestigaciones[.]com,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,bancaporinternetbbmx[.]online,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,fakeupdate[.]net,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+ip,68[.]211[.]161[.]46,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+ip,216[.]250[.]112[.]100,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+ip,185[.]242[.]246[.]169,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+sha256,b30cb0aa977aacdab94d2ef503186c8f0b2fc10d7cf0d7c7c0ada70c127dc7e8,SCMBANKER (Elastic's REF6045),hunting/2026-12-09.md,https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+domain,cloudflare2protection[.]com,StormStealer,hunting/2026-12-09.md,https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+ip,196[.]251[.]122[.]23,StormStealer,hunting/2026-12-09.md,https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+url,hxxp://13[.]143[.]167[.]42/wp1.mp4,StormStealer,hunting/2026-12-09.md,https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+ip,196[.]251[.]122[.]23:2356,StormStealer,hunting/2026-12-09.md,https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+sha256,a9d7a8a62c271f9c0de20dd056abc219952f0c31618877d60a47885e8650070a,StormStealer,hunting/2026-12-09.md,https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+sha256,031f6de77e27b282f11f74564acff3c64145315bfbac25820e822bdbeb97e03e,StormStealer,hunting/2026-12-09.md,https://www.pointwild.com/threat-intelligence/hidden-in-plain-sight-stormstealers-mp4-steganography-infection-chain/
+url,hxxps://wln[.]ink/?tst=1&id=1,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+url,wln[.]ink/i,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+domain,wln[.]ink,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+domain,pt[.]macbookboost[.]pro,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+domain,pt[.]macosboost[.]pro,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+url,wln[.]ink/p,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+url,wln[.]ink/u?id=,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+url,wln[.]ink/n,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+url,ws://wln[.]ink:8791/ws/core,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+domain,c[.]doghodl[.]com,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+sha256,138386E8B4363A5FED9E2CB4A0614589241172633439C6F970ABCCC6B23ECCD4,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+sha256,64CF02D9EE87BF0748FC8F7D9A6D7FB741E5F68C2644186C3BC29719DECDC998,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+sha256,4066A01D6BD9119BC2F99812E2C9D4824D1679103686F5DC25F5BEE66DEDA2EE,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+sha256,BA8CA9E5DD7A27BAEEF6EB94A08DD0BA8D8F8A01D945C987F656B53F522ACD57,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+sha256,0D0EC67EE49D35E22089EC55ABFFB62ED4A86EF2D2941A87AF5A315E2A581DE7,ClickFix campaign installs the legitimate OpenCode coding agent,hunting/2026-12-09.md,https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+ip,103[.]40[.]114[.]210,"C3 ""SmallYu"" RAT/C2 panels",hunting/2026-12-09.md,https://malwr-analysis.com/2026/12/09/a-multi-platform-rat-and-c2-framework-with-botnet-capabilities/
+ip,103[.]40[.]114[.]214,"C3 ""SmallYu"" RAT/C2 panels",hunting/2026-12-09.md,https://malwr-analysis.com/2026/12/09/a-multi-platform-rat-and-c2-framework-with-botnet-capabilities/
+domain,www[.]smallyu[.]us[.]ci,"C3 ""SmallYu"" RAT/C2 panels",hunting/2026-12-09.md,https://malwr-analysis.com/2026/12/09/a-multi-platform-rat-and-c2-framework-with-botnet-capabilities/
+ip,154[.]205[.]9[.]109,"C3 SmallYu iOS component, new infrastructure",hunting/2026-12-09.md,https://x.com/Malwarehunterr/status/2130425929486991492
+ip,138[.]197[.]102[.]93,"C3 SmallYu iOS component, new infrastructure",hunting/2026-12-09.md,https://x.com/Malwarehunterr/status/2130425929486991492
+ip,31[.]169[.]126[.]32,C2 servers followed by NetFlow when fingerprints rotate,hunting/2026-12-09.md,https://www.team-cymru.com/post/c2-tracking-changing-fingerprints
+ip,168[.]100[.]8[.]179,C2 servers followed by NetFlow when fingerprints rotate,hunting/2026-12-09.md,https://www.team-cymru.com/post/c2-tracking-changing-fingerprints
+ip,178[.]128[.]63[.]20,C2 servers followed by NetFlow when fingerprints rotate,hunting/2026-12-09.md,https://www.team-cymru.com/post/c2-tracking-changing-fingerprints

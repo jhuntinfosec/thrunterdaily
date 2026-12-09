@@ -1,0 +1,25 @@
+// Hunt: SCMBANKER (Elastic's REF6045)
+// Query: the ClickFix paste, kiosk-mode fake update, bitsadmin pulls and the toolkit's on-disk state.
+// Date: 2026-12-09
+// ATT&CK: T1204.004, T1548.002, T1197, T1547.001, T1113, T1056.001, T1115, T1219, T1529, T1657, T1036.005
+// Source: https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/
+// Source: https://www.elastic.co/security-labs/threat-command/mexican-banking-fraud-scmbanker-ref6045
+// Source: https://x.com/DFIR_Radar/status/2130362480593355072
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE (event.category == "process" AND event.type == "start" AND (
+         (cmd LIKE "*curl -k http*" AND cmd LIKE "*| cmd*")
+      OR (process.name == "msedge.exe" AND cmd LIKE "*--kiosk*" AND cmd LIKE "*fakeupdate*")
+      OR (process.name == "bitsadmin.exe" AND process.parent.name IN ("cmd.exe", "powershell.exe"))
+      OR (process.name == "powershell.exe" AND cmd RLIKE """.*(jujuzkt|rotor1|screen2|cliente|clip2?|avs|correr|edifhjwe)\.ps1.*""")))
+   OR (event.category == "file" AND ((file.name == "client_id.txt" AND TO_LOWER(file.path) LIKE "*users*public*") OR file.name IN ("run.vbs", "comando.txt", "comentario.txt", "99.kut")))
+   OR (event.category == "network" AND CIDR_MATCH(destination.ip, "68.211.161.46/32", "216.250.112.100/32", "185.242.246.169/32"))
+   OR dns.question.name IN ("negratomasa2026.online", "gestionmontelavaria2026.online", "ratonvaquero2026.online",
+                            "monteviral2026.duckdns.org", "osogransd.online", "ssinvestigaciones.com",
+                            "bancaporinternetbbmx.online", "fakeupdate.net")
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, file.path, destination.ip, dns.question.name
+| SORT @timestamp ASC

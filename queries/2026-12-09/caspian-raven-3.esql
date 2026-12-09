@@ -1,0 +1,13 @@
+// Hunt: Caspian Raven
+// Query: Hunt 3 (heuristic of mine, not from the report): bulk EWS pulls from a Python client. exchangelib's default User-Agent normally names the library.
+// Date: 2026-12-09
+// ATT&CK: T1110.003, T1133, T1566.001, T1204.002, T1137.001, T1059.005, T1071.001, T1572, T1543.003, T1046, T1550.002, T1114.002, T1090.003
+// Source: https://research.checkpoint.com/2026/caspian-raven/
+// Briefing: hunting/2026-12-09.md
+// Starting point: tune before use.
+
+FROM logs-iis.access-*
+| WHERE @timestamp >= NOW() - 90 days AND url.path LIKE "/EWS/*"
+  AND (TO_LOWER(user_agent.original) LIKE "*exchangelib*" OR TO_LOWER(user_agent.original) LIKE "*python-requests*")
+| STATS requests = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY source.ip, user_agent.original, host.name
+| SORT requests DESC
