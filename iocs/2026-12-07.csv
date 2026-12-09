@@ -1,2 +1,96 @@
 type,value,context,briefing,source_url
 domain,gskill[.]cfd,G.SKILL,intel/2026-12-07.md,https://www.gskill.com/community/1502239313/1796637082/G.SKILL-Issues-Security-Notice-Regarding-Website-Software-Downloads
+domain,animocacouncil[.]xyz,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,somniabuilders[.]network,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,swathely[.]space,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,208[.]84[.]100[.]64,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,icagllmbt[.]space,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,193[.]160[.]32[.]10,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,api[.]chestsoi[.]ink,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,securitytrails[.]pro,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,manager[.]securitytrails[.]pro,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,mgmt[.]securitytrails[.]pro,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,2[.]58[.]56[.]216,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,cdn[.]node-js[.]dev,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,2[.]58[.]56[.]142,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,135[.]181[.]231[.]25,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,166[.]88[.]134[.]62,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,23[.]27[.]13[.]43,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,202[.]155[.]8[.]17,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,cdecli-agent[.]cdebase[.]dev,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,166[.]88[.]73[.]46,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,193[.]247[.]144[.]38,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,23[.]27[.]13[.]135,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,23[.]27[.]20[.]187,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,91[.]218[.]183[.]174,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,181[.]214[.]149[.]147,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,access[.]megainfo[.]store,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,public-announcement[.]qicnj[.]com,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,23[.]227[.]202[.]244,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,goldenmatch[.]pics,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,paralead[.]net,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,paris-vpn[.]mooo[.]com,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,216[.]126[.]225[.]104,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,45[.]140[.]167[.]218,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,blockchain-newtech[.]com,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,ccwaterfall[.]com,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,detankwar[.]com,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+domain,starglowventures[.]com,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,112[.]216[.]9[.]171,DPRK clusters,hunting/2026-12-07.md,https://research.veryserious.systems/dprk-infrastructure-mapped
+ip,91[.]219[.]238[.]66,G.SKILL website hijacked,hunting/2026-12-07.md,https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/
+domain,privatel11ayer[.]com,G.SKILL website hijacked,hunting/2026-12-07.md,https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/
+sha256,0fe42620751f6b419ecf41942814ec976fc66b1f50f24b73ac28cfe7cf021742,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+sha256,31fc8c4981a9b867c9dfd3dbe03ee549ae731da2bdd67b6523a58a51f0b058da,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+sha256,0f9ea744c22f004331f37a42c0dd954646f70b9872b7080942e3ee7390821116,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+sha256,208a7d16795506fff5d5aa15f57183ec67870e0e68a63521953932d74132e266,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+sha256,d28b29353a0c341478853bbaa02366bd9b24c10b21f1b5c0ddb26360debc479e,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+sha256,6e9daf9a5869a916d73544d2e211dacdc848ceb3fdaf607e7b7f89f7ea33f924,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+sha256,79121c5d9ddfafd532c30b9c20644b9a45fadadee9163eb2e5678e4efceb4312,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,hunter-chicago-contributions-meaningful[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,hobbies-blair-draws-excitement[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,gap-gilbert-tongue-refine[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,shower-corners-trade-smoking[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,returns-tops-scripts-according[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,packet-microwave-harvard-lifetime[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,deviant-employee-invision-novel[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+domain,wise-minutes-trying-expects[.]trycloudflare[.]com,"Fake Telegram Desktop ""CVE-2026-148392"" PoC",hunting/2026-12-07.md,https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer
+url,hxxps://pestudio[.]org,ClickFix lure on pestudio[.]org aimed at analysts,hunting/2026-12-07.md,https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+domain,8h19c[.]futuristechdev[.]buzz,ClickFix lure on pestudio[.]org aimed at analysts,hunting/2026-12-07.md,https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+ip,93[.]152[.]220[.]62,ClickFix lure on pestudio[.]org aimed at analysts,hunting/2026-12-07.md,https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+domain,futuristechdev[.]buzz,ClickFix lure on pestudio[.]org aimed at analysts,hunting/2026-12-07.md,https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+url,hxxp://93[.]152[.]220[.]62/454,ClickFix lure on pestudio[.]org aimed at analysts,hunting/2026-12-07.md,https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+url,hxxp://1570298942/454,ClickFix lure on pestudio[.]org aimed at analysts,hunting/2026-12-07.md,https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+url,wss://api.rorun[.]org/v1/c2,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+url,wss://rbxmulti[.]guru/ws,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,multiroblox[.]cc,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+url,hxxps://multiroblox[.]cc/runtime,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,rbxroblox[.]net,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,rbxmulti[.]app,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,rbxmulti[.]guru,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,multirbx[.]pro,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,omnirbx[.]cc,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+domain,api[.]rorun[.]org,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+sha256,3c0f4e1a988b8babb96b129c1cedd2d2e8c1ae8c0515dfaa9198753105841ab7,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+sha256,3db2359f50fc5e2709f6d3bc69e7abf6cb2f7d9c284d293929987750d2de9851,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+sha256,d8292c8baa491692e23fb20fba7a0ce4bc884f6b193cc8c35f41e01e864574b9,"Roblox ""multi-account"" Chrome extensions pushed by 1,000+ YouTube videos",hunting/2026-12-07.md,https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+ip,39[.]106[.]219[.]216,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+sha256,a33ff087b0512736a57fd5252fd999f9e7494e26b3f448e01e32870fc3782ae8,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+ip,39[.]106[.]219[.]216:443,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,google[.]luccycatch[.]tech,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,scorecardresearch[.]xyz,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,zylbzxcv[.]online,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,dyhuiying[.]com,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,sh-mylike[.]com,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,vergen[.]click,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+domain,huangqing[.]net,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+ip,2[.]26[.]172[.]85,"Fake ""GTA VI for PC"" GitHub releases",hunting/2026-12-07.md,https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+ip,45[.]38[.]20[.]248,ARTEX operator open directory targeting Banco do Brasil and Brazilian payments,hunting/2026-12-07.md,https://x.com/akaclandestine/status/2129304301818593506
+domain,ns1[.]api-msft[.]link,ARTEX operator open directory targeting Banco do Brasil and Brazilian payments,hunting/2026-12-07.md,https://x.com/akaclandestine/status/2129304301818593506
+domain,api-msft[.]link,ARTEX operator open directory targeting Banco do Brasil and Brazilian payments,hunting/2026-12-07.md,https://x.com/akaclandestine/status/2129304301818593506
+sha256,9f03ed5ce84ff22141d08c001a5b47dc528b6fa9f4f6facd9f5659a1e02c0532,VantaRAT open directory,hunting/2026-12-07.md,https://tuxxin.com/services/cybersecurity/finds/autohotkey-loader-and-amsi-bypass-in-an-open-directory-deliver-a-new-v-1124bd
+sha256,6d3382710d9d0e45e6364ba4748c66d0df8b623dfc1f797269d8e1bc8be431ce,VantaRAT open directory,hunting/2026-12-07.md,https://tuxxin.com/services/cybersecurity/finds/autohotkey-loader-and-amsi-bypass-in-an-open-directory-deliver-a-new-v-1124bd
+sha256,be1a0369fb4f27df79d0ede115deebe4c2cf4391b8a23b09e51895cdaea33886,VantaRAT open directory,hunting/2026-12-07.md,https://tuxxin.com/services/cybersecurity/finds/autohotkey-loader-and-amsi-bypass-in-an-open-directory-deliver-a-new-v-1124bd
+sha256,5497c26173865512381c0423b7556c456db297d31dd8b5290e1ac17d248394a3,VantaRAT open directory,hunting/2026-12-07.md,https://tuxxin.com/services/cybersecurity/finds/autohotkey-loader-and-amsi-bypass-in-an-open-directory-deliver-a-new-v-1124bd
+sha256,a408fab887da59cb33ac1d5c7d12c036b60efc6f128a508f8cac0ea0c947c77b,VantaRAT open directory,hunting/2026-12-07.md,https://tuxxin.com/services/cybersecurity/finds/autohotkey-loader-and-amsi-bypass-in-an-open-directory-deliver-a-new-v-1124bd
+sha256,017ec1ec73ffbab7b7bc7102b73607a0e076b84428eb1dcb73da302f0fa07a52,VantaRAT open directory,hunting/2026-12-07.md,https://tuxxin.com/services/cybersecurity/finds/autohotkey-loader-and-amsi-bypass-in-an-open-directory-deliver-a-new-v-1124bd
+domain,forticlient-vpn[.]org,forticlient-vpn[.]org open directory,hunting/2026-12-07.md,https://x.com/muha2xmad/status/2129612039010009117

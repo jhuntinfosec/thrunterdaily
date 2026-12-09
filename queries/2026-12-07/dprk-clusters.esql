@@ -1,0 +1,19 @@
+// Hunt: DPRK clusters
+// Query: DNS lookups or connections to the live DPRK infrastructure (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1583.003, T1195.002, T1102.001, T1071.001, T1608.001
+// Source: https://research.veryserious.systems/dprk-infrastructure-mapped
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| WHERE dns.question.name IN ("animocacouncil.xyz", "somniabuilders.network", "swathely.space", "icagllmbt.space", "api.chestsoi.ink",
+    "securitytrails.pro", "manager.securitytrails.pro", "mgmt.securitytrails.pro", "cdn.node-js.dev", "cdecli-agent.cdebase.dev",
+    "access.megainfo.store", "public-announcement.qicnj.com", "goldenmatch.pics", "paralead.net", "paris-vpn.mooo.com",
+    "blockchain-newtech.com", "ccwaterfall.com", "detankwar.com", "starglowventures.com")
+   OR TO_STRING(destination.ip) IN ("208.84.100.64", "193.160.32.10", "2.58.56.216", "2.58.56.142", "135.181.231.25", "166.88.134.62",
+    "23.27.13.43", "202.155.8.17", "166.88.73.46", "193.247.144.38", "23.27.13.135", "23.27.20.187", "91.218.183.174",
+    "181.214.149.147", "23.227.202.244", "216.126.225.104", "45.140.167.218", "112.216.9.171")
+| STATS hits = COUNT(*), first = MIN(@timestamp), last = MAX(@timestamp), procs = VALUES(process.name) BY host.name, dns.question.name, destination.ip
+| SORT last DESC

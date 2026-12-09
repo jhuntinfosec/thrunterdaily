@@ -1,0 +1,16 @@
+// Hunt: Fake "GTA VI for PC" GitHub releases
+// Query: d3d10warp.dll loaded from outside System32/SysWOW64, and RuntimeBroker.exe running from ProgramData (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1608.001, T1204.002, T1562.001, T1553.005, T1548.002, T1574.001, T1036.005, T1071.001, T1573
+// Source: https://flare.io/learn/resources/blog/fake-gta-vi-cobalt-strike-github
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.library-*, logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE (dll.name == "d3d10warp.dll" AND NOT dll.path LIKE "C:*Windows*System32*" AND NOT dll.path LIKE "C:*Windows*SysWOW64*")
+   OR (process.name == "RuntimeBroker.exe" AND process.executable LIKE "*ProgramData*")
+   OR process.hash.sha256 == "a33ff087b0512736a57fd5252fd999f9e7494e26b3f448e01e32870fc3782ae8"
+   OR TO_STRING(destination.ip) == "39.106.219.216"
+| STATS events = COUNT(*), procs = VALUES(process.executable), dlls = VALUES(dll.path), first = MIN(@timestamp) BY host.name
+| SORT first DESC

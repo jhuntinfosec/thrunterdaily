@@ -1,0 +1,16 @@
+// Hunt: ARTEX operator open directory targeting Banco do Brasil and Brazilian payments firms
+// Query: the open-dir host, its C2 domain, and Laravel/.env probe bursts typical of agent recon (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1595.002, T1590.002, T1190, T1083, T1005, T1552.001
+// Source: https://x.com/akaclandestine/status/2129304301818593506
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE TO_STRING(source.ip) == "45.38.20.248" OR TO_STRING(destination.ip) == "45.38.20.248"
+   OR dns.question.name LIKE "*api-msft.link"
+   OR url.path IN ("/.env", "/telescope", "/horizon", "/composer.json", "/phpinfo.php", "/storage/logs/laravel.log", "/.git/config")
+| STATS reqs = COUNT(*), paths = COUNT_DISTINCT(url.path), sample = VALUES(url.path) BY source.ip, dns.question.name
+| WHERE reqs >= 5 OR dns.question.name IS NOT NULL
+| SORT reqs DESC

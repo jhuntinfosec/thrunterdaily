@@ -1,0 +1,16 @@
+// Hunt: ClickFix lure on pestudio[.]org aimed at analysts
+// Query: curl to a decimal-encoded IP or to the known host, the dropped file names, and PowerShell spawning csc (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1189, T1204.004, T1059.003, T1059.001, T1105, T1027.013, T1027.010, T1620, T1036
+// Source: https://isecradar.com/blog/clickfix-fake-cloudflare-check-aes-shellcode-loader-and-what-to-check
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days AND event.type == "start"
+| WHERE (process.name == "curl.exe" AND (process.command_line LIKE "*1570298942*" OR process.command_line LIKE "*93.152.220.62*"
+        OR process.command_line RLIKE ".*https?://[0-9]{8,10}/.*"))
+   OR process.command_line LIKE "*gdangle.txt*" OR process.command_line LIKE "*Z696.ps1*" OR process.command_line LIKE "*__VSCMD_WIN_64BIT=true*"
+   OR (process.parent.name == "powershell.exe" AND process.name == "csc.exe" AND process.parent.command_line LIKE "*tbtb*")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line
+| SORT @timestamp DESC

@@ -1,0 +1,15 @@
+// Hunt: G.SKILL website hijacked
+// Query: the TechMaxliteTechSoft install path and C2 lookups (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1195.002, T1574, T1218, T1547.001, T1059.007, T1071.001, T1105
+// Source: https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 21 days
+| WHERE process.executable LIKE "*TechMaxliteTechSoft*" OR file.path LIKE "*TechMaxliteTechSoft*"
+   OR dns.question.name IN ("privatel11ayer.com", "gskill.cfd")
+   OR TO_STRING(destination.ip) == "91.219.238.66"
+| STATS events = COUNT(*), procs = VALUES(process.executable), first = MIN(@timestamp), last = MAX(@timestamp) BY host.name, user.name
+| SORT last DESC

@@ -1,0 +1,15 @@
+// Hunt: ArtexPot
+// Query: git-dumper-style sweeps of exposed .git/ objects, a common agent step (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1595.003, T1213, T1005, T1059.006
+// Source: https://nebusec.ai/research/artexpot/
+// Source: https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 14 days AND url.path LIKE "*/.git/*"
+| EVAL win = DATE_TRUNC(5 minutes, @timestamp)
+| STATS reqs = COUNT(*), uniq = COUNT_DISTINCT(url.path), uas = VALUES(user_agent.original) BY source.ip, win
+| WHERE uniq >= 10
+| SORT reqs DESC

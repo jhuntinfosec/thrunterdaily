@@ -1,0 +1,12 @@
+// Hunt: DPRK clusters
+// Query: developer endpoints talking to Evoxt (AS149440), the most common DPRK hosting network in this set (starting point; expect some benign hits)
+// Date: 2026-12-07
+// ATT&CK: T1583.003, T1195.002, T1102.001, T1071.001, T1608.001
+// Source: https://research.veryserious.systems/dprk-infrastructure-mapped
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 30 days AND destination.as.number == 149440
+| STATS conns = COUNT(*), dips = VALUES(destination.ip), procs = VALUES(process.name) BY host.name, user.name
+| SORT conns DESC

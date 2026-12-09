@@ -1,0 +1,16 @@
+// Hunt: Roblox "multi-account" Chrome extensions pushed by 1,000+ YouTube videos
+// Query: the fake RobloxPlayerBeta path, CookieDump compilation, and C2 lookups (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1176.001, T1204.002, T1539, T1555.003, T1056.003, T1115, T1027.004, T1036.005, T1071.001
+// Source: https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE (process.name == "RobloxPlayerBeta.exe" AND process.executable LIKE "*RobloxPlayerLauncher*")
+   OR process.name == "CookieDump.exe" OR file.name == "CookieDump.exe"
+   OR (process.name == "csc.exe" AND process.command_line LIKE "*CookieDump*")
+   OR dns.question.name IN ("multiroblox.cc", "rbxmulti.app", "rbxmulti.guru", "multirbx.pro", "omnirbx.cc", "api.rorun.org", "rbxroblox.net")
+| STATS events = COUNT(*), procs = VALUES(process.executable), domains = VALUES(dns.question.name), first = MIN(@timestamp) BY host.name, user.name
+| SORT first DESC

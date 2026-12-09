@@ -1,0 +1,15 @@
+// Hunt: FBI PSA I-120526-PSA (Dec 5)
+// Query: ARTEX/agent User-Agent fingerprints and tool-like UA strings (starting point)
+// Date: 2026-12-07
+// ATT&CK: T1595.002, T1596.003, T1589, T1110.003, T1078, T1136, T1098.001, T1098.004, T1505.003, T1578.002, T1071.001
+// Source: https://www.ic3.gov/PSA/2026/PSA261205
+// Source: https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/
+// Briefing: hunting/2026-12-07.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-10-01T00:00:00Z" AND user_agent.original IS NOT NULL
+| EVAL ua = TO_LOWER(user_agent.original)
+| WHERE ua LIKE "*artex*" OR ua LIKE "*security-scan*" OR ua LIKE "*authorized*scan*" OR ua LIKE "*authorized*pentest*" OR ua LIKE "*playwright*"
+| STATS reqs = COUNT(*), paths = COUNT_DISTINCT(url.path), first = MIN(@timestamp), last = MAX(@timestamp) BY source.ip, user_agent.original
+| SORT reqs DESC
