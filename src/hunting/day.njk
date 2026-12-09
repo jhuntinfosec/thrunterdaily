@@ -1,0 +1,26 @@
+---
+pagination:
+  data: huntingBriefings
+  size: 1
+  alias: briefing
+permalink: "/hunting/{{ briefing.date }}/"
+layout: layouts/base.njk
+nav: hunting
+eleventyComputed:
+  title: "{{ briefing.title }}"
+  editionDate: "{{ briefing.date }}"
+  description: "{{ briefing.topline or briefing.title }}"
+---
+<article class="briefing briefing--hunting">
+  <header class="briefing-header">
+    <p class="section-flag"><a href="/hunting/">Hunting</a></p>
+    <p class="briefing-date"><time datetime="{{ briefing.date }}">{{ briefing.date | editionDate }}</time></p>
+  </header>
+  <div class="briefing-body columns">
+    {{ briefing.content | safe }}
+  </div>
+  <nav class="briefing-footer-nav" aria-label="Section navigation">
+    <a href="/hunting/">← All hunting briefings</a>
+    <a href="/">Today’s edition</a>
+  </nav>
+</article>

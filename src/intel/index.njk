@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+title: Intel Archive
+nav: intel
+permalink: /intel/
+description: Archive of daily threat intelligence briefings.
+---
+<section class="archive">
+  <header class="archive-header">
+    <h1>Intel</h1>
+    <p>Daily threat intelligence briefings, newest first.</p>
+  </header>
+
+  <ol class="archive-list">
+    {% for briefing in intelBriefings %}
+    <li>
+      <time datetime="{{ briefing.date }}">{{ briefing.date | editionDate }}</time>
+      <a href="{{ briefing.url }}">{{ briefing.title }}</a>
+      {% if briefing.topline %}
+      <p class="archive-deck">{{ briefing.topline }}</p>
+      {% endif %}
+    </li>
+    {% else %}
+    <li>No intel briefings found.</li>
+    {% endfor %}
+  </ol>
+</section>

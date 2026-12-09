@@ -1,0 +1,26 @@
+---
+pagination:
+  data: intelBriefings
+  size: 1
+  alias: briefing
+permalink: "/intel/{{ briefing.date }}/"
+layout: layouts/base.njk
+nav: intel
+eleventyComputed:
+  title: "{{ briefing.title }}"
+  editionDate: "{{ briefing.date }}"
+  description: "{{ briefing.topline or briefing.title }}"
+---
+<article class="briefing briefing--intel">
+  <header class="briefing-header">
+    <p class="section-flag"><a href="/intel/">Intel</a></p>
+    <p class="briefing-date"><time datetime="{{ briefing.date }}">{{ briefing.date | editionDate }}</time></p>
+  </header>
+  <div class="briefing-body columns">
+    {{ briefing.content | safe }}
+  </div>
+  <nav class="briefing-footer-nav" aria-label="Section navigation">
+    <a href="/intel/">← All intel briefings</a>
+    <a href="/">Today’s edition</a>
+  </nav>
+</article>

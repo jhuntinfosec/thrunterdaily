@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+nav: home
+permalink: /
+eleventyComputed:
+  title: "Today’s Edition"
+  editionDate: "{{ latestEdition.date }}"
+  description: "Latest hunting and intel briefings from Thrunter Daily."
+---
+{% set hunting = latestEdition.hunting %}
+{% set intel = latestEdition.intel %}
+
+<section class="edition-banner">
+  <h1 class="visually-hidden">Today’s Edition</h1>
+  <p class="edition-label">Vol. I · Dual Edition</p>
+  {% if latestEdition.date %}
+  <p class="edition-lead">The latest hunting and intel briefings for {{ latestEdition.date | editionDate }}.</p>
+  {% else %}
+  <p class="edition-lead">No briefings found yet.</p>
+  {% endif %}
+</section>
+
+<section class="front-page" aria-label="Today’s dual edition">
+  {% if intel %}
+  <article class="front-story front-story--intel">
+    <p class="section-flag">Intel</p>
+    <h2 class="front-headline"><a href="{{ intel.url }}">{{ intel.title }}</a></h2>
+    {% if intel.topline %}
+    <p class="front-deck">{{ intel.topline }}</p>
+    {% endif %}
+    <p class="front-continue"><a href="{{ intel.url }}">Continue reading the intel briefing →</a></p>
+  </article>
+  {% endif %}
+
+  {% if hunting %}
+  <article class="front-story front-story--hunting">
+    <p class="section-flag">Hunting</p>
+    <h2 class="front-headline"><a href="{{ hunting.url }}">{{ hunting.title }}</a></h2>
+    {% if hunting.topline %}
+    <p class="front-deck">{{ hunting.topline }}</p>
+    {% endif %}
+    <p class="front-continue"><a href="{{ hunting.url }}">Continue reading the hunting briefing →</a></p>
+  </article>
+  {% endif %}
+</section>
+
+<aside class="archive-strip" aria-label="Browse archives">
+  <p><a href="/hunting/">Browse all hunting briefings</a> · <a href="/intel/">Browse all intel briefings</a></p>
+</aside>
