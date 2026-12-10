@@ -12,14 +12,15 @@ eleventyComputed:
 
 <section class="edition-banner">
   <h1 class="visually-hidden">Today’s Edition</h1>
-  <p class="edition-label">Vol. I · Dual Edition</p>
   {% if latestEdition.date %}
+  <p class="edition-label">Vol. I · Dual Edition</p>
   <p class="edition-lead">The latest hunting and intel briefings for {{ latestEdition.date | editionDate }}.</p>
   {% else %}
-  <p class="edition-lead">No briefings found yet.</p>
+  <p class="edition-lead">No dual edition is available yet. Browse the section archives for individual briefings.</p>
   {% endif %}
 </section>
 
+{% if latestEdition.date %}
 <section class="front-page" aria-label="Today’s dual edition">
   {% if intel %}
   <article class="front-story front-story--intel">
@@ -43,6 +44,7 @@ eleventyComputed:
   </article>
   {% endif %}
 </section>
+{% endif %}
 
 <aside class="archive-strip" aria-label="Browse archives">
   <p><a href="/hunting/">Browse all hunting briefings</a> · <a href="/intel/">Browse all intel briefings</a></p>

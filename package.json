@@ -5,6 +5,7 @@
   "description": "Thrunter Daily — static newspaper site for hunting and intel briefings",
   "scripts": {
     "build": "eleventy",
+    "test": "node --test",
     "start": "eleventy --serve",
     "clean": "rm -rf _site"
   },

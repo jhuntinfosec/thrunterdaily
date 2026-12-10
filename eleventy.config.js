@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const MarkdownIt = require("markdown-it");
+const selectLatestEdition = require("./lib/latest-edition");
 
 // linkify off: briefings already use explicit markdown links, and bare
 // tokens like ASP.NET must not become http://ASP.NET.
@@ -78,16 +79,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("huntingBriefings", () => loadBriefings("hunting"));
   eleventyConfig.addGlobalData("intelBriefings", () => loadBriefings("intel"));
 
-  eleventyConfig.addGlobalData("latestEdition", () => {
-    const hunting = loadBriefings("hunting")[0] || null;
-    const intel = loadBriefings("intel")[0] || null;
-    const dates = [hunting?.date, intel?.date].filter(Boolean).sort();
-    return {
-      date: dates.at(-1) || null,
-      hunting,
-      intel,
-    };
-  });
+  eleventyConfig.addGlobalData("latestEdition", () =>
+    selectLatestEdition(loadBriefings("hunting"), loadBriefings("intel"))
+  );
 
   return {
     dir: {
