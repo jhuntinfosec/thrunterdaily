@@ -1,0 +1,23 @@
+// Hunt: IOC sweep
+// Query: Sweep for the infrastructure in this section, plus the MSI → Python → hidden PowerShell chain from the DFIR Report case.
+// Date: 2026-12-10
+// Source: https://x.com/MalGamy12/status/2130747041139548629
+// Source: https://x.com/MalGamy12/status/2130747479586955420
+// Source: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+// Source: https://x.com/TheDFIRReport/status/2131037588513264003
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE CIDR_MATCH(destination.ip, "185.215.151.182/32", "156.240.9.93/32", "156.233.235.221/32", "182.16.82.194/32", "148.66.59.46/32",
+                   "148.66.13.106/32", "148.66.13.70/32", "23.132.132.30/32", "154.36.161.241/32", "23.132.132.70/32",
+                   "186.244.247.196/32", "23.153.36.167/32", "23.153.36.230/32", "186.241.121.142/32", "23.132.132.45/32",
+                   "38.55.150.245/32", "23.132.132.134/32", "194.37.97.180/32")
+   OR dns.question.name LIKE "*moneroocean.stream" OR dns.question.name LIKE "*dnslog.cn"
+   OR file.hash.sha256 == "03eaa703febbb5fe9f8d8242922220318c164ae9cbdde36f9a99353b9b3c310b"
+   OR (process.parent.name IN ("python.exe", "pythonw.exe") AND process.name == "powershell.exe" AND cmd LIKE "*-w*hidden*")
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), ports = VALUES(destination.port), procs = VALUES(process.name)
+    BY host.name, destination.ip
+| SORT first_seen ASC

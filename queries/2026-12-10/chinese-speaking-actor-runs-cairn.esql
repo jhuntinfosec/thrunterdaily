@@ -1,0 +1,24 @@
+// Hunt: Chinese-speaking actor runs Cairn
+// Query: the agent's footprint on web servers: Linux web or DB service accounts spawning curl|bash, Postgres running a shell (COPY TO PROGRAM), w3wp from Power BI Report Server spawning children, the javaw/jli.dll sideload, and the published IOCs.
+// Date: 2026-12-10
+// ATT&CK: T1595.002, T1596, T1190, T1078, T1136.003, T1505.003, T1059.004, T1059.001, T1105, T1090.002, T1090.003, T1552.001, T1574.002, T1027, T1588.007
+// Source: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+// Source: https://x.com/Threatlabz/status/2130727241042833565
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days
+| EVAL cmd = TO_LOWER(process.command_line), pparent = TO_LOWER(process.parent.name)
+| EVAL sig = CASE(
+    pparent IN ("postgres", "postmaster") AND process.name IN ("sh", "bash", "dash", "curl", "wget"), "pg_copy_to_program",
+    pparent IN ("php-fpm", "php", "nginx", "httpd", "apache2", "java", "node") AND cmd RLIKE """.*(curl|wget)[^|]*\|[ ]*(ba)?sh.*""", "web_curl_pipe_sh",
+    pparent IN ("reportingservicesservice.exe", "rsportal.exe", "powerbi.exe") AND process.name IN ("cmd.exe", "powershell.exe", "whoami.exe"), "pbirs_child",
+    process.name == "javaw.exe" AND TO_LOWER(dll.name) == "jli.dll" AND NOT TO_LOWER(dll.path) LIKE """*\\java\\*""", "javaw_jli_sideload",
+    TO_LOWER(file.name) == "carpad.log", "carpad_payload",
+    CIDR_MATCH(destination.ip, "170.205.30.211/32", "170.205.31.53/32") OR dns.question.name LIKE "*faoiai68.xyz", "zscaler_ioc",
+    process.hash.sha256 IN ("5cbd8c7c0e461950b4c5570f190abb92b957ed57b88a6ac7bbf2a2280f5b1a87", "8d7ac70542daeb27de4dd74ab606ccae3365fe619fbec42924f6d7ba44f50363"), "snowlight_vshell_hash",
+    null)
+| WHERE sig IS NOT NULL
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), samples = VALUES(process.command_line) BY host.name, sig
+| SORT first_seen ASC

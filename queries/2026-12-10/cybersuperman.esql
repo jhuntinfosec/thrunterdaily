@@ -1,0 +1,24 @@
+// Hunt: CyberSuperMan
+// Query: pod-side patterns from the agent's playbook: Chisel or watchdog scripts in /tmp, IMDS token grabs from app containers, renderers spawning shells, and dnslog callbacks.
+// Date: 2026-12-10
+// ATT&CK: T1190, T1059.004, T1552.005, T1552.007, T1572, T1090.001, T1558.004, T1649, T1134.001, T1210, T1505.001, T1003.002, T1567, T1195.002, T1588.007
+// Source: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+// Source: https://x.com/DFIR_Radar/status/2130951504672542789
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL cmd = TO_LOWER(process.command_line), exe = TO_LOWER(process.executable)
+| EVAL sig = CASE(
+    exe == "/tmp/chisel" OR (process.name == "chisel" AND cmd LIKE "*client*" AND cmd LIKE "*r:socks*"), "chisel_socks",
+    cmd LIKE "*/tmp/wd.sh*" OR TO_LOWER(file.path) == "/tmp/wd.sh", "watchdog_script",
+    cmd LIKE "*169.254.169.254*" AND (cmd LIKE "*metadata/identity/oauth2/token*" OR cmd LIKE "*resource=*"), "imds_token",
+    process.parent.name IN ("wkhtmltopdf", "dotnet") AND process.name IN ("sh", "bash") AND cmd LIKE "*base64 -w0*", "render_pod_shell",
+    TO_LOWER(file.path) == "c:\\windows\\temp\\gp.exe" OR cmd LIKE "*godpotato*", "godpotato",
+    dns.question.name LIKE "*dnslog.cn", "dnslog_cn",
+    CIDR_MATCH(destination.ip, "156.240.9.93/32", "156.233.235.221/32"), "groupib_ioc",
+    null)
+| WHERE sig IS NOT NULL
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), samples = VALUES(process.command_line) BY host.name, sig
+| SORT first_seen ASC

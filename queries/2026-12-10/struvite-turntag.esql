@@ -1,0 +1,18 @@
+// Hunt: STRUVITE / TURNTAG
+// Query: any internet address holding EtherNet/IP/CIP (44818/tcp, 2222/udp) or PCCC sessions with your controllers. Flow data from the network_traffic, firewall or Zeek integrations works.
+// Date: 2026-12-10
+// ATT&CK: T0883, T0846, T0861, T0836, T0878, T0816, T0809, T0892, T0826, T0831
+// Source: https://www.dragos.com/blog/turntag-ics-malware-struvite
+// Source: https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-03-01T00:00:00Z"
+  AND destination.port IN (44818, 2222)
+  AND NOT CIDR_MATCH(source.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10")
+| STATS sessions = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp),
+        plcs = COUNT_DISTINCT(destination.ip), actions = VALUES(event.action)
+    BY source.ip, source.geo.country_iso_code
+| WHERE plcs >= 1
+| SORT plcs DESC, first_seen ASC

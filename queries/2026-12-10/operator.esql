@@ -1,0 +1,22 @@
+// Hunt: "OPERATOR"
+// Query: the credential-theft core the agent recorded (DCSync from non-DCs, NTDS and LSASS access, Veeam credential pulls), joined with large Telegram API egress.
+// Date: 2026-12-10
+// ATT&CK: T1003.003, T1003.006, T1003.001, T1133, T1210, T1555, T1567, T1486, T1588.007
+// Source: https://x.com/TheDFIRReport/status/2130738896015159333
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-system.security-*, logs-windows.*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL cmd = TO_LOWER(process.command_line)
+| EVAL sig = CASE(
+    event.code == "4662" AND (TO_LOWER(winlog.event_data.Properties) LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" OR TO_LOWER(winlog.event_data.Properties) LIKE "*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*")
+      AND NOT user.name LIKE "*$", "dcsync_by_user",
+    cmd LIKE "*ntdsutil*ifm*" OR cmd LIKE "*ntds.dit*" OR (cmd LIKE "*vssadmin*create shadow*"), "ntds_extract",
+    (cmd LIKE "*comsvcs*minidump*" OR cmd LIKE "*sekurlsa*" OR cmd LIKE "*procdump*lsass*"), "lsass_dump",
+    cmd LIKE "*veeam*" AND (cmd LIKE "*credentials*" OR cmd LIKE "*sqlcmd*"), "veeam_creds",
+    dns.question.name == "api.telegram.org" AND NOT process.name IN ("Telegram.exe", "telegram-desktop"), "telegram_api_nonclient",
+    null)
+| WHERE sig IS NOT NULL
+| STATS hits = COUNT(*), sigs = VALUES(sig), first_seen = MIN(@timestamp) BY host.name, user.name
+| SORT first_seen ASC

@@ -1,0 +1,27 @@
+// Hunt: Emperador ransomware
+// Query: SystemKiller driver/service load, the WUCache encryptor task, chunk reassembly and Symantec hashes.
+// Date: 2026-12-10
+// ATT&CK: T1133, T1110.003, T1047, T1021.002, T1053.005, T1112, T1482, T1018, T1572, T1219, T1105, T1197, T1140, T1068, T1543.003, T1562.001, T1562.004, T1003.002, T1552.006, T1490, T1486, T1547.001
+// Source: https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+// Source: https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-system.*, logs-windows.*
+| WHERE @timestamp >= NOW() - 60 days AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE TO_LOWER(file.name) == "ksldriver.sys" OR TO_LOWER(dll.name) == "ksldriver.sys"
+   OR cmd LIKE "*--kill-svc*" OR TO_LOWER(process.name) IN ("systemkiller.exe", "sk.exe", "sk1.exe", "k1.exe", "ekd.exe", "sk_write_probe.exe")
+   OR (process.name == "schtasks.exe" AND cmd LIKE "*/tn wucache*")
+   OR (cmd LIKE "*copy /b*" AND cmd RLIKE """.*[a-z]+[0-9]{2}\.tt\+.*""")
+   OR (cmd LIKE "*-em full*" AND cmd LIKE "*-sd true*")
+   OR (registry.path LIKE """*\\Services\\SystemKiller*""")
+   OR process.hash.sha256 IN ("46e1dbba4a2fecc48c5f9208b7af92fb37f5fa2f15a81a82c10b2ea79c838c09", "697ee40f82162ad7564b783b448d5a5dfcc15831de33cddd259a06b87486e37e",
+        "bda90aee9f42ba50180dba54da51ca2ef626827c04098b327dbfd0f7ef9a1499", "f08ebe99b6231af171634a818528d5c5a5ea905168b0a9abfed45d11076ba5c5",
+        "3ff95641a592d3e22361b6ebf3961eb05003dc1405429c2f35fe9c2c576665aa", "d336264a61c9931a4309b195b7c438884b3bdb367387ccd9970eb2b8760eda29",
+        "e7ab5096638ae37fd4aff9fd88246545dc0114c2cfe196315cad697ab266f209", "e788f829b1a0141a488afb5f82b94f13035623609ca3b83f0c6985919cd9e83b",
+        "0341ea3547026e11c08588cb4b9b6dc9169addc68a593ade7beba57c8a6d9d96")
+   OR file.hash.sha256 IN ("d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645", "67efd370b6507d86faccc5dc1e7cae5a292c0bd9d233d057270ab42d1eebd834",
+        "86270d5238e50291a0d7eee02f8b0ca7d5f46acb12e19193276fbe84be3835e0")
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, file.path, registry.path
+| SORT @timestamp ASC

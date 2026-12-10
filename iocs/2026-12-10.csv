@@ -1,0 +1,78 @@
+type,value,context,briefing,source_url
+sha256,46e1dbba4a2fecc48c5f9208b7af92fb37f5fa2f15a81a82c10b2ea79c838c09,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,697ee40f82162ad7564b783b448d5a5dfcc15831de33cddd259a06b87486e37e,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,bda90aee9f42ba50180dba54da51ca2ef626827c04098b327dbfd0f7ef9a1499,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,f08ebe99b6231af171634a818528d5c5a5ea905168b0a9abfed45d11076ba5c5,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,3ff95641a592d3e22361b6ebf3961eb05003dc1405429c2f35fe9c2c576665aa,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,d336264a61c9931a4309b195b7c438884b3bdb367387ccd9970eb2b8760eda29,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,e7ab5096638ae37fd4aff9fd88246545dc0114c2cfe196315cad697ab266f209,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,67efd370b6507d86faccc5dc1e7cae5a292c0bd9d233d057270ab42d1eebd834,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,86270d5238e50291a0d7eee02f8b0ca7d5f46acb12e19193276fbe84be3835e0,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,e788f829b1a0141a488afb5f82b94f13035623609ca3b83f0c6985919cd9e83b,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,0341ea3547026e11c08588cb4b9b6dc9169addc68a593ade7beba57c8a6d9d96,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,9cd466213a2b2e34bc2383376513c029214564965d4a5697aac73a7c7b2c87e5,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,09077c552fa94b02c9396b9a2fefa4b8051688b8c6e7b1c22e3ffebd61451444,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,347af99d39406f413365f48e25040a46c6df2da6cba7374b87de9450d2fdd704,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+sha256,d26e18cff41a2da66930608ff32af38d32ec9a394e5c26c453167b2a74d7be57,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+other,emprdr4p7iwlhpky33tswt3k2qdeljyjcdpoysabudmmrz4z32laexad[.]onion,Emperador ransomware,hunting/2026-12-10.md,https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+ip,193[.]143[.]1[.]142,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+domain,cduserly[.]com,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+ip,85[.]193[.]68[.]173,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+url,hxxp://cduserly[.]com/win64.txt,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+url,hxxps://kipmwh3pdc[.]ufs[.]sh/f/7bB6ZShjMtlzMPkHmpvm3zWIA9Sp0nuOqrUThEZN5JfvdGxs,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+ip,91[.]215[.]85[.]42,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+ip,193[.]143[.]1[.]247,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+ip,91[.]215[.]85[.]155,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+domain,thegentlemen[.]st,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+other,tezwsse5czllksjb7cwp65rvnk4oobmzti2znn42i43bjdfd2prqqkad[.]onion,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+sha256,a57ba04a22adb89366ba4bfa2d806c459f5f74f7a351fe98127841813eafbf2b,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+sha256,cefdccd2093fb81138607ad90e5896c3c941f6b4ccf77b6368d807f8912b0904,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+sha256,cb49538776c8fffba0b79ab6c563d53c427ceb0ad366f4249d47176c7188e218,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+sha256,705470720b0bd8917272f4036cbf7d919dbfc403e94f033bd8bcc841c7947809,The Gentlemen (RaaS),hunting/2026-12-10.md,https://hunt.io/blog/thegentlemen-nvidia-leak-host-dcrat-cluster
+url,fpsrc-namezone[.]centralus[.]cloudapp[.]azure[.]com/files/,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,172[.]169[.]234[.]136,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,89[.]124[.]72[.]122,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+other,0x15eaa861e67d1d941cd7ab79dea19b77c549ca9c,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,31[.]77[.]14[.]189,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,46[.]149[.]73[.]84,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,2[.]26[.]53[.]194,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,45[.]61[.]130[.]32,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+ip,2[.]26[.]230[.]136,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+domain,siramexolori[.]click,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+domain,fpsrc-namezone[.]centralus[.]cloudapp[.]azure[.]com,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+sha256,9968294eed98a669e0c989e14f7584998ce59e01167aba76ccce1bc145b26561,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+sha256,7b480d9c12d9a674d1535fd96ded484956c44762fa2b4577eb28f519dad6c39b,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+sha256,be5654d2c1985e19c397bb6691fdd08940f25aae82f3267ddeb87a60495f291d,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+sha256,33e6a15c27348a42cc7fc97d67a866a96a84e8686c363193dc88078019873d1e,Fake IT support over Teams,hunting/2026-12-10.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-09-Fake-IT-Support-for-Mister-Shell-RAT-and-EtherRAT-Dropper.txt
+domain,mail[.]tm,Chinese-speaking actor runs Cairn,hunting/2026-12-10.md,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+ip,170[.]205[.]30[.]211,Chinese-speaking actor runs Cairn,hunting/2026-12-10.md,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+domain,asdqwe[.]faoiai68[.]xyz,Chinese-speaking actor runs Cairn,hunting/2026-12-10.md,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+ip,170[.]205[.]31[.]53,Chinese-speaking actor runs Cairn,hunting/2026-12-10.md,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+sha256,5cbd8c7c0e461950b4c5570f190abb92b957ed57b88a6ac7bbf2a2280f5b1a87,Chinese-speaking actor runs Cairn,hunting/2026-12-10.md,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+sha256,8d7ac70542daeb27de4dd74ab606ccae3365fe619fbec42924f6d7ba44f50363,Chinese-speaking actor runs Cairn,hunting/2026-12-10.md,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+ip,156[.]240[.]9[.]93:9998,CyberSuperMan,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+domain,tmpfiles[.]org,CyberSuperMan,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+domain,catbox[.]moe,CyberSuperMan,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,185[.]215[.]151[.]182:8000,NemesIIS cryptojacking open directory,hunting/2026-12-10.md,https://x.com/MalGamy12/status/2130747041139548629
+domain,pool[.]moneroocean[.]stream,NemesIIS cryptojacking open directory,hunting/2026-12-10.md,https://x.com/MalGamy12/status/2130747041139548629
+ip,156[.]240[.]9[.]93,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,156[.]233[.]235[.]221,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,182[.]16[.]82[.]194,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,148[.]66[.]59[.]46,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,148[.]66[.]13[.]106,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,148[.]66[.]13[.]70:8082,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]132[.]132[.]30,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,154[.]36[.]161[.]241,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]132[.]132[.]70,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,186[.]244[.]247[.]196,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]153[.]36[.]167,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]153[.]36[.]230,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,186[.]241[.]121[.]142,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]132[.]132[.]45,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,38[.]55[.]150[.]245,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]132[.]132[.]134,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,23[.]153[.]36[.]167:16000,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+domain,dnslog[.]cn,ARTEX / CyberStrikeAI / CyberSuperMan console fleet,hunting/2026-12-10.md,https://www.group-ib.com/blog/cybersuperman-ai-agent/
+ip,194[.]37[.]97[.]180:443,Active DFIR Report case,hunting/2026-12-10.md,https://x.com/TheDFIRReport/status/2131037588513264003
+sha256,03eaa703febbb5fe9f8d8242922220318c164ae9cbdde36f9a99353b9b3c310b,Active DFIR Report case,hunting/2026-12-10.md,https://x.com/TheDFIRReport/status/2131037588513264003

@@ -1,0 +1,20 @@
+// Hunt: Chinese-speaking actor runs Cairn
+// Query: agentic web probing at a polite rate. One source touches many distinct paths on one site at a steady pace below 2 rps, with sign-ups on throwaway mail domains.
+// Date: 2026-12-10
+// ATT&CK: T1595.002, T1596, T1190, T1078, T1136.003, T1505.003, T1059.004, T1059.001, T1105, T1090.002, T1090.003, T1552.001, T1574.002, T1027, T1588.007
+// Source: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+// Source: https://x.com/Threatlabz/status/2130727241042833565
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 7 days AND url.path IS NOT NULL AND source.ip IS NOT NULL
+  AND event.dataset IN ("nginx.access", "apache.access", "iis.access", "cloudflare_logpush.http_request", "aws.elb_logs")
+| EVAL mailtm = CASE(TO_LOWER(url.query) LIKE "*mail.tm*", 1, 0),
+       is4xx = CASE(http.response.status_code >= 400 AND http.response.status_code < 500, 1, 0)
+| STATS reqs = COUNT(*), paths = COUNT_DISTINCT(url.path), err4xx = SUM(is4xx),
+        mailtm_hits = SUM(mailtm), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip, url.domain
+| EVAL secs = GREATEST(DATE_DIFF("second", first_seen, last_seen), 1), rps = TO_DOUBLE(reqs) / secs
+| WHERE (paths >= 300 AND rps <= 2.0 AND err4xx >= paths / 2) OR mailtm_hits > 0
+| SORT paths DESC

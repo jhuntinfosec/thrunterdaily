@@ -1,0 +1,20 @@
+// Hunt: Emperador ransomware
+// Query: the pre-ransomware stage: LocalAccountTokenFilterPolicy set across many hosts, wmiexec ADMIN$ redirection, and BITS pulls from internal :8098.
+// Date: 2026-12-10
+// ATT&CK: T1133, T1110.003, T1047, T1021.002, T1053.005, T1112, T1482, T1018, T1572, T1219, T1105, T1197, T1140, T1068, T1543.003, T1562.001, T1562.004, T1003.002, T1552.006, T1490, T1486, T1547.001
+// Source: https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate
+// Source: https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.registry-*
+| WHERE @timestamp >= NOW() - 60 days AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line)
+| EVAL sig = CASE(
+    registry.path LIKE "*LocalAccountTokenFilterPolicy*" OR cmd LIKE "*localaccounttokenfilterpolicy*", "latfp_enabled",
+    process.parent.name == "WmiPrvSE.exe" AND cmd RLIKE """.*127\.0\.0\.1.admin\$.__[0-9.]+.*""", "wmiexec_admin_share",
+    process.name == "bitsadmin.exe" AND cmd LIKE "*/transfer*" AND cmd LIKE "*:8098/*", "bits_8098",
+    null)
+| WHERE sig IS NOT NULL
+| STATS hosts = COUNT_DISTINCT(host.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), samples = VALUES(process.command_line) BY sig
+| SORT hosts DESC

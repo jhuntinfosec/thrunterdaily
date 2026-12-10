@@ -1,0 +1,21 @@
+// Hunt: Fivetran Terraform provider CI breach
+// Query: the same CI-poisoning moves in your GitHub audit logs (GitHub integration): new workflow files on non-default branches, PRs closed within minutes with the branch deleted, and pushes by the Actions bot that change test data.
+// Date: 2026-12-10
+// ATT&CK: T1078, T1195.001, T1195.002, T1677, T1552.001, T1552.004, T1027, T1567, T1070
+// Source: https://safedep.io/blog/fivetran-ci-secret-theft
+// Source: https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline
+// Briefing: hunting/2026-12-10.md
+// Starting point: tune before use.
+
+FROM logs-github.audit-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL act = TO_LOWER(event.action)
+| WHERE act IN ("git.push", "pull_request.create", "pull_request.close", "protected_branch.policy_override", "workflows.created_workflow_run", "repo.add_member")
+   OR act LIKE "workflows.*"
+| EVAL suspicious_branch = CASE(TO_LOWER(github.ref) RLIKE """.*chore/(release-metadata|acceptance-(env|matrix).*|framework-release-compat|release-compat-notice).*""", 1, 0)
+| STATS events = COUNT(*), actions = VALUES(act), repos = VALUES(github.repo), refs = VALUES(github.ref),
+        hits_known_branch = SUM(suspicious_branch), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY user.name
+| EVAL burst_minutes = DATE_DIFF("minute", first_seen, last_seen)
+| WHERE hits_known_branch > 0 OR (events >= 5 AND burst_minutes <= 240 AND MV_COUNT(repos) >= 2)
+| SORT hits_known_branch DESC, events DESC
