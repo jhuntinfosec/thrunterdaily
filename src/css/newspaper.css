@@ -150,6 +150,153 @@ a:hover {
   border-bottom-color: var(--rule);
 }
 
+.site-search {
+  position: relative;
+  max-width: 36rem;
+  margin: 0.85rem auto 0.35rem;
+  text-align: left;
+}
+
+.site-search-form {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.site-search-label {
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.site-search-input {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 0.55rem 0.7rem;
+}
+
+.site-search-input::placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.site-search-input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  background: #fff;
+}
+
+.site-search-panel {
+  margin-top: 0.45rem;
+  border: 1px solid var(--rule);
+  background: var(--newsprint);
+  box-shadow: 0 8px 18px rgba(17, 17, 17, 0.08);
+}
+
+.site-search-status {
+  margin: 0;
+  padding: 0.65rem 0.8rem 0.15rem;
+  font-family: var(--font-meta);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.site-search-status:empty {
+  display: none;
+}
+
+.site-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0 0.4rem;
+  max-height: min(24rem, 60vh);
+  overflow: auto;
+}
+
+.site-search-results li {
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+}
+
+.site-search-results a {
+  display: block;
+  padding: 0.7rem 0.8rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-search-results a:hover,
+.site-search-results a:focus,
+.site-search-results li.is-active a {
+  background: rgba(17, 17, 17, 0.06);
+  outline: none;
+}
+
+.site-search-results a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.site-search-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.2rem;
+  font-family: var(--font-meta);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.site-search-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.site-search-excerpt {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.site-search-excerpt mark {
+  background: rgba(17, 17, 17, 0.12);
+  color: inherit;
+  padding: 0 0.08em;
+}
+
+@media (max-width: 640px) {
+  .site-search {
+    max-width: none;
+    margin-top: 0.7rem;
+  }
+
+  .site-search-input {
+    font-size: 16px;
+  }
+
+  .site-search-results {
+    max-height: min(20rem, 55vh);
+  }
+
+  .site-search-results a {
+    padding: 0.8rem 0.7rem;
+  }
+}
+
 .page {
   padding: 1.5rem 0 3rem;
 }

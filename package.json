@@ -4,9 +4,9 @@
   "private": true,
   "description": "Thrunter Daily — static newspaper site for hunting and intel briefings",
   "scripts": {
-    "build": "eleventy",
+    "build": "eleventy && pagefind --site _site",
     "test": "node --test",
-    "start": "eleventy --serve",
+    "start": "npm run build && eleventy --serve",
     "clean": "rm -rf _site"
   },
   "engines": {
@@ -15,5 +15,8 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
     "markdown-it": "^14.1.0"
+  },
+  "dependencies": {
+    "pagefind": "^1.6.0"
   }
 }
