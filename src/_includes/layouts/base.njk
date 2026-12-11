@@ -27,6 +27,30 @@
       <a href="/hunting/" {% if nav == "hunting" %}aria-current="page"{% endif %}>Hunting</a>
       <a href="/intel/" {% if nav == "intel" %}aria-current="page"{% endif %}>Intel</a>
     </nav>
+    <div class="site-search" data-site-search>
+      <form class="site-search-form" role="search" action="/" method="get">
+        <label class="site-search-label" for="site-search">Search briefings</label>
+        <input
+          id="site-search"
+          class="site-search-input"
+          type="search"
+          name="q"
+          placeholder="Search hunting and intel…"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="site-search-results"
+          aria-haspopup="listbox"
+        >
+      </form>
+      <div class="site-search-panel" id="site-search-panel" hidden>
+        <p class="site-search-status" id="site-search-status" role="status" aria-live="polite"></p>
+        <ol class="site-search-results" id="site-search-results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
     <div class="masthead-rule" aria-hidden="true"></div>
   </header>
 
@@ -38,5 +62,6 @@
     <div class="masthead-rule" aria-hidden="true"></div>
     <p>{{ site.name }} renders briefings from the <a href="{{ site.repo }}">source repository</a>. Content is provided as-is for defensive use.</p>
   </footer>
+  <script src="/js/search.js" defer></script>
 </body>
 </html>

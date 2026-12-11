@@ -19,11 +19,11 @@ The **Thrunter Daily** static newspaper site renders `hunting/` and `intel/` mar
 
 ```bash
 npm install
-npm run build    # writes _site/
-npm start        # local preview with --serve
+npm run build    # writes _site/ and builds the Pagefind search index
+npm start        # build, then local preview with --serve
 ```
 
-Homepage shows the latest dual edition (intel + hunting for the newest shared date). Nav tabs: **Hunting** and **Intel**, each with a date archive and per-day pages at `/hunting/YYYY-MM-DD/` and `/intel/YYYY-MM-DD/`. Briefing markdown is rendered as-is; do not invent or rewrite content in the site layer.
+Homepage shows the latest dual edition (intel + hunting for the newest shared date). Nav tabs: **Hunting** and **Intel**, each with a date archive and per-day pages at `/hunting/YYYY-MM-DD/` and `/intel/YYYY-MM-DD/`. A search box in the masthead queries a Pagefind index of hunting and intel articles. Briefing markdown is rendered as-is; do not invent or rewrite content in the site layer.
 
 ## Notes
 

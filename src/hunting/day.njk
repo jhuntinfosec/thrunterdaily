@@ -11,15 +11,16 @@ eleventyComputed:
   editionDate: "{{ briefing.date }}"
   description: "{{ briefing.topline or briefing.title }}"
 ---
-<article class="briefing briefing--hunting">
+<article class="briefing briefing--hunting" data-pagefind-body>
   <header class="briefing-header">
-    <p class="section-flag"><a href="/hunting/">Hunting</a></p>
-    <p class="briefing-date"><time datetime="{{ briefing.date }}">{{ briefing.date | editionDate }}</time></p>
+    <h1 class="visually-hidden" data-pagefind-meta="title">{{ briefing.title }}</h1>
+    <p class="section-flag"><a href="/hunting/" data-pagefind-meta="section">Hunting</a></p>
+    <p class="briefing-date"><time datetime="{{ briefing.date }}" data-pagefind-meta="date">{{ briefing.date | editionDate }}</time></p>
   </header>
   <div class="briefing-body columns">
     {{ briefing.content | safe }}
   </div>
-  <nav class="briefing-footer-nav" aria-label="Section navigation">
+  <nav class="briefing-footer-nav" aria-label="Section navigation" data-pagefind-ignore>
     <a href="/hunting/">← All hunting briefings</a>
     <a href="/">Today’s edition</a>
   </nav>

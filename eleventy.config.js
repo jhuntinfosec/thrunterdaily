@@ -71,6 +71,7 @@ function formatEditionDate(isoDate) {
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
+  eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
 
   eleventyConfig.addFilter("editionDate", formatEditionDate);
