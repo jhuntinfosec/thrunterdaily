@@ -15,6 +15,8 @@
   let activeIndex = -1;
   let debounceTimer = 0;
   let searchChain = Promise.resolve();
+  let pendingQuery = null;
+  let renderedQuery = null;
 
   function loadPagefind() {
     if (!pagefindPromise) {
@@ -36,9 +38,17 @@
   }
 
   function clearResults() {
+    renderedQuery = null;
     list.replaceChildren();
     status.textContent = "";
     setExpanded(false);
+  }
+
+  function resetSearch() {
+    window.clearTimeout(debounceTimer);
+    requestId++;
+    pendingQuery = null;
+    clearResults();
   }
 
   function optionLinks() {
@@ -101,6 +111,7 @@
   }
 
   function renderResults(query, results, total) {
+    renderedQuery = query;
     list.replaceChildren();
     activeIndex = -1;
     input.removeAttribute("aria-activedescendant");
@@ -175,6 +186,7 @@
       return;
     }
 
+    pendingQuery = query;
     status.textContent = "Searching…";
     setExpanded(true);
 
@@ -195,9 +207,11 @@
         renderResults(query, matched.slice(0, MAX_RESULTS), total);
       } catch (error) {
         if (current !== requestId) return;
-        list.replaceChildren();
+        clearResults();
         status.textContent = "Search is unavailable right now.";
         setExpanded(true);
+      } finally {
+        if (current === requestId) pendingQuery = null;
       }
     };
 
@@ -206,22 +220,25 @@
   }
 
   function scheduleSearch() {
-    window.clearTimeout(debounceTimer);
+    resetSearch();
+    if (!input.value.trim()) return;
     debounceTimer = window.setTimeout(() => runSearch(input.value), 80);
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const links = optionLinks();
-    if (activeIndex >= 0 && links[activeIndex]) {
-      links[activeIndex].click();
+    const query = input.value.trim();
+    if (!query) return;
+
+    if (renderedQuery === query) {
+      const links = optionLinks();
+      const link = links[activeIndex] || links[0];
+      if (link) link.click();
       return;
     }
-    if (links[0] && input.value.trim()) {
-      links[0].click();
-      return;
-    }
-    runSearch(input.value);
+
+    window.clearTimeout(debounceTimer);
+    if (pendingQuery !== query) runSearch(query);
   });
 
   input.addEventListener("input", scheduleSearch);
@@ -237,7 +254,7 @@
       if (!panel.hidden || input.value) {
         event.preventDefault();
         input.value = "";
-        clearResults();
+        resetSearch();
       }
       return;
     }
@@ -285,7 +302,7 @@
       event.preventDefault();
       input.focus();
       input.value = "";
-      clearResults();
+      resetSearch();
     }
   });
 
