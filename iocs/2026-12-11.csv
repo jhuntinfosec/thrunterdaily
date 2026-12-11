@@ -1,2 +1,81 @@
 type,value,context,briefing,source_url
 domain,adoptionsanjose[.]com,StepSecurity,intel/2026-12-11.md,https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised
+ip,166[.]88[.]100[.]226,FortiManager / FortiAnalyzer CVE-2026-147577,hunting/2026-12-11.md,https://www.fortiguard.com/psirt/FG-IR-26-290
+ip,13[.]193[.]195[.]208,FortiManager / FortiAnalyzer CVE-2026-147577,hunting/2026-12-11.md,https://www.fortiguard.com/psirt/FG-IR-26-290
+ip,96[.]126[.]191[.]254,FortiManager / FortiAnalyzer CVE-2026-147577,hunting/2026-12-11.md,https://www.fortiguard.com/psirt/FG-IR-26-290
+ip,107[.]149[.]105[.]246,FortiManager / FortiAnalyzer CVE-2026-147577,hunting/2026-12-11.md,https://www.fortiguard.com/psirt/FG-IR-26-290
+ip,104[.]175[.]8[.]179,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,104[.]190[.]218[.]248,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,104[.]195[.]140[.]74,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,104[.]33[.]27[.]217,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,104[.]34[.]182[.]166,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,108[.]204[.]95[.]81,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,134[.]215[.]20[.]85,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,136[.]25[.]55[.]216,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,136[.]30[.]3[.]71,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,141[.]134[.]17[.]224,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,142[.]196[.]99[.]19,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,149[.]75[.]160[.]10,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,162[.]221[.]31[.]13,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,2[.]249[.]119[.]198,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,204[.]57[.]248[.]246,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,24[.]113[.]137[.]50,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,50[.]246[.]30[.]1,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+ip,76[.]132[.]44[.]17,PLUME CASTLE,hunting/2026-12-11.md,https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+url,hxxps://gitlabresource[.]com/iis.js,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+domain,openclowrestui[.]com,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,149[.]104[.]83[.]63,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,130[.]94[.]109[.]54,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+domain,gitlabresource[.]com,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,23[.]227[.]203[.]213,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,130[.]12[.]182[.]25:8080,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,182[.]255[.]88[.]100,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,180[.]71[.]194[.]241:5999,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,132[.]243[.]175[.]158:8008,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,177[.]231[.]251[.]14:8080,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,45[.]39[.]198[.]18,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,186[.]240[.]199[.]73,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,69[.]48[.]229[.]90,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,144[.]208[.]127[.]163:54346,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,162[.]35[.]108[.]23,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,2[.]57[.]122[.]129:9099,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,149[.]104[.]111[.]71,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,149[.]104[.]111[.]81,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+domain,localaiphotoshop[.]com,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+domain,near-copper-alligator[.]myfilebase[.]com,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+domain,xmr-eu1[.]nanopool[.]org,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,7ae476e5512cfc5a1b8e43047ffd4e9d04b0e5d4ba80db5e1c0f3c99f655ebfe,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,f004643fe2538eae4051661e0a567498d46c81c934bf0e0a8ea2ed454e39cc41,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,51ff965d1bb755ce8f9da03e46202f75ed3875fadee1a6de7118cdf6971bcdc7,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,b97191ad4bdd5a681304d037e1d09870dca0a82a7c35f98cdc69b3b53c770410,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,d9fff802b2390e45d803a770a2264a0544945ada52fd0203ef5d55c4ef39a0bc,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,10c58333f032cb49dc5762472184b66505cc975b1897056dd27f07eb2d294b2c,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,f93c03e96ae19053fd74d169acc4785889d361942afb0dea11de94ae26872476,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,87c3415fb09ef45b154ec20a18abdb8a7ee1918ae83f0c9670f5040355bc6429,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,2ce7cee27db44244b8c782f6873eecf1027600c5862946ef93a8243f15abd527,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+sha256,874821f875cd379afcc8a041aeae03233b1ca38e70ce813f1695253ba9ba3235,NemesIIS CVE-2026-142748,hunting/2026-12-11.md,https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+ip,185[.]189[.]160[.]75,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+ip,167[.]254[.]242[.]39,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+url,hxxp://167[.]254[.]242[.]39/cellbudget.exe,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+domain,verify[.]windows-upgrade[.]app,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+url,hxxps://verify[.]windows-upgrade[.]app/api/v1/pods,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+other,2800f914a7a4ba98aa9df62d316a460c,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,896689365589de4b65c11ceb1519fcc47dea3618b26d60f8e9da062e9306a4f2,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,d2d0aa5eb41010e60d2f914f545f79581970601e48ebbfca38b47d8e871baeba,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,e72acc0ac8ae5a23c1420031e20470ead4f285c3c4f5bdc9556a75d3adebe08f,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,95b115038debcff42c6fe6cf1a89e4072b3e03f360ef62460cffcf7f5f4bdda7,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28,Vite dev-server exploitation,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+domain,fddddee32[.]com,PHANTOMPULSE v2,hunting/2026-12-11.md,https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+domain,sergifdhs[.]com,PHANTOMPULSE v2,hunting/2026-12-11.md,https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+other,0xB18ECA22C43a34021d885c63340e81f4d5a6a68e,PHANTOMPULSE v2,hunting/2026-12-11.md,https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+sha256,2ba84f218b65b2f15a8514c0b2ac530f490576d3f083139bf4267c150facf002,PHANTOMPULSE v2,hunting/2026-12-11.md,https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+sha256,1d9f89f590f68f12126c1196ed5520c1bf40eb2631392497a55d109e3cec32ed,PHANTOMPULSE v2,hunting/2026-12-11.md,https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+sha256,6dcf6401113111e7b4991efbcbb1735f5abe84a7ea2b866ccda10daf80f86820,PHANTOMPULSE v2,hunting/2026-12-11.md,https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+sha256,eeb8e3df31217a3f892fd3dd6f783f745ffb79650ea57dda0628ed30eff3f7ce,Vite → Havoc staging server open listing,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,628d0aacc651a0d79adb712c9106c21ee9e6c6fade6f5672a89571e42dc3aa27,Vite → Havoc staging server open listing,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,63d2c40bd1704ce33f7c82e2db0ba763a2d19deed9cc72ac7a0e230e86108e31,Vite → Havoc staging server open listing,hunting/2026-12-11.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+sha256,41896ee19fcf61ba0c0d0b04e27e9bd1742567139f1536b5b460058061bd70b1,BadIIS delivery mirrors,hunting/2026-12-11.md,https://oisthreat.com/en/research/nemesiis-to-badiis-black-hat-seo/
+sha256,725225fe02b687aa341f48fe3314f60e4e32b1e510c58b73da59a4ed54caf856,BadIIS delivery mirrors,hunting/2026-12-11.md,https://oisthreat.com/en/research/nemesiis-to-badiis-black-hat-seo/
+sha256,7bec02187477fa1531efc89b73b47fb2346930687815a507d4192efa4f002884,BadIIS delivery mirrors,hunting/2026-12-11.md,https://oisthreat.com/en/research/nemesiis-to-badiis-black-hat-seo/

@@ -1,0 +1,21 @@
+// Hunt: PHANTOMPULSE v2
+// Query: non-browser processes querying Blockscout, the PSBridge drop and output files, PowerShell's engine loaded outside PowerShell, and the IOCs.
+// Date: 2026-12-11
+// ATT&CK: T1102, T1059.001, T1620, T1055, T1497.001, T1027, T1071.001, T1056.001, T1113
+// Source: https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell
+// Briefing: hunting/2026-12-11.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL fname = TO_LOWER(file.name), dname = TO_LOWER(dll.name)
+| WHERE (dns.question.name IN ("eth.blockscout.com", "base.blockscout.com", "optimism.blockscout.com")
+         AND process.name NOT IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe"))
+   OR fname IN ("psb_.dll", "psb_.out")
+   OR (dname LIKE "system.management.automation*" AND process.name NOT IN ("powershell.exe", "pwsh.exe", "powershell_ise.exe", "sdiagnhost.exe", "wsmprovhost.exe"))
+   OR dns.question.name IN ("fddddee32.com", "sergifdhs.com")
+   OR file.hash.sha256 IN ("2ba84f218b65b2f15a8514c0b2ac530f490576d3f083139bf4267c150facf002", "1d9f89f590f68f12126c1196ed5520c1bf40eb2631392497a55d109e3cec32ed",
+                           "6dcf6401113111e7b4991efbcbb1735f5abe84a7ea2b866ccda10daf80f86820")
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), procs = VALUES(process.executable), names = VALUES(dns.question.name), files = VALUES(file.name)
+    BY host.name
+| SORT hits DESC

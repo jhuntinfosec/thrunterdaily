@@ -1,0 +1,26 @@
+// Hunt: Agentic frameworks rode the NemesIIS wave
+// Query: the agentic signature from Bitdefender's data, meaning three or more distinct install steps from IIS-launched shells in one 5-minute window, or the same command repeated on one host.
+// Date: 2026-12-11
+// ATT&CK: T1190, T1059.001, T1105, T1140, T1053.005, T1547.001, T1562.001
+// Source: https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours
+// Source: https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/
+// Source: https://www.kaspersky.com/about/press-releases/kaspersky-detects-automated-attacks-hitting-more-than-1000-organizations-worldwide-hours-after-microsoft-patch-release
+// Briefing: hunting/2026-12-11.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-12-09T00:00:00Z" AND event.type == "start"
+| EVAL cmd = TO_LOWER(process.command_line), usr = TO_LOWER(COALESCE(user.name, ""))
+| WHERE process.parent.name IN ("w3wp.exe", "cmd.exe", "powershell.exe") AND (process.parent.name == "w3wp.exe" OR usr LIKE "*apppool*" OR usr == "network service" OR usr == "system")
+| EVAL step = CASE(process.name == "schtasks.exe" AND cmd LIKE "*/create*", "sched_task",
+                   process.name == "reg.exe" AND cmd LIKE """*currentversion\\run*""", "run_key",
+                   cmd LIKE "*expand-archive*" OR process.name IN ("tar.exe", "expand.exe") OR cmd LIKE "*.zip*", "unpack",
+                   cmd LIKE "*downloadfile*" OR cmd LIKE "*invoke-webrequest*" OR cmd LIKE "*irm *" OR process.name IN ("curl.exe", "certutil.exe", "bitsadmin.exe"), "download",
+                   cmd LIKE "*set-mppreference*" OR cmd LIKE "*avkiller*" OR cmd LIKE "*sc stop*", "defense_evasion",
+                   cmd LIKE "*artex-*", "artex_marker", null)
+| WHERE step IS NOT NULL
+| EVAL bucket = DATE_TRUNC(5 minutes, @timestamp)
+| STATS steps = COUNT_DISTINCT(step), kinds = VALUES(step), runs = COUNT(*), distinct_cmds = COUNT_DISTINCT(cmd)
+    BY host.name, bucket
+| WHERE steps >= 3 OR (runs >= 6 AND distinct_cmds <= 2)
+| SORT bucket ASC

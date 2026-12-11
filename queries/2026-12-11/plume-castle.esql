@@ -1,0 +1,26 @@
+// Hunt: PLUME CASTLE
+// Query: IIS/WinRM host processes making lateral SMB/WinRM/RPC connections, key-stealer artifacts on SharePoint and StoreFront, the NetScaler bypass headers, and GTIG's IPs.
+// Date: 2026-12-11
+// ATT&CK: T1190, T1542.003, T1505.003, T1505.004, T1556, T1552.004, T1620, T1021.006, T1021.002, T1003.001, T1649, T1070, T1070.006, T1562.001, T1090.003, T1074.001
+// Source: https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+// Briefing: hunting/2026-12-11.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*, logs-endpoint.events.file-*, logs-*
+| WHERE @timestamp >= NOW() - 180 days
+| EVAL path = TO_LOWER(file.path), m = TO_LOWER(COALESCE(message, ""))
+| WHERE (event.category == "network" AND process.name IN ("w3wp.exe", "wsmprovhost.exe")
+         AND destination.port IN (135, 445, 5985, 5986)
+         AND CIDR_MATCH(destination.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
+   OR (event.category == "file" AND process.name IN ("w3wp.exe", "wsmprovhost.exe")
+       AND (path LIKE "*temporary asp.net files*signout*" OR path LIKE "*temporary asp.net files*logout*"
+            OR path LIKE """*\\global.asax""" OR (path LIKE """c:\\programdata\\*""" AND (path LIKE "*.log" OR path LIKE "*.logs"))))
+   OR m LIKE "*sec-fetch-vpnauth*" OR m LIKE "*sec-fetch-vpnmfa*" OR m LIKE "*mod_auth_main.so*" OR m LIKE "*/flash/boot/loader*"
+   OR CIDR_MATCH(source.ip, "104.175.8.179/32", "104.190.218.248/32", "104.195.140.74/32", "104.33.27.217/32", "104.34.182.166/32",
+                 "108.204.95.81/32", "134.215.20.85/32", "136.25.55.216/32", "136.30.3.71/32", "141.134.17.224/32",
+                 "142.196.99.19/32", "149.75.160.10/32", "162.221.31.13/32", "2.249.119.198/32", "204.57.248.246/32",
+                 "24.113.137.50/32", "50.246.30.1/32", "76.132.44.17/32")
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp),
+        procs = VALUES(process.name), dests = VALUES(destination.ip), files = VALUES(file.path), srcs = VALUES(source.ip)
+    BY host.name
+| SORT first_seen ASC

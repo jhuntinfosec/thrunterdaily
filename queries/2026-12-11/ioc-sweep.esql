@@ -1,0 +1,24 @@
+// Hunt: IOC sweep
+// Query: Sweep for the staging and C2 infrastructure in this section and the hunts above.
+// Date: 2026-12-11
+// Source: https://www.lupovis.io/blog/nemesiis-operator-open-server-notepad-backdoor
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt
+// Source: https://oisthreat.com/en/research/nemesiis-to-badiis-black-hat-seo/
+// Briefing: hunting/2026-12-11.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(destination.ip, "23.227.203.213/32", "130.12.182.25/32", "167.254.242.39/32", "149.104.83.63/32", "130.94.109.54/32",
+                   "182.255.88.100/32", "180.71.194.241/32", "132.243.175.158/32", "177.231.251.14/32", "45.39.198.18/32",
+                   "186.240.199.73/32", "69.48.229.90/32", "144.208.127.163/32", "162.35.108.23/32", "2.57.122.129/32",
+                   "149.104.111.71/32", "149.104.111.81/32")
+   OR dns.question.name IN ("openclowrestui.com", "gitlabresource.com", "verify.windows-upgrade.app", "localaiphotoshop.com",
+                            "near-copper-alligator.myfilebase.com", "xmr-eu1.nanopool.org", "fddddee32.com", "sergifdhs.com")
+   OR user_agent.original IN ("xmllite-installer/1.0", "iis-scan/1.0")
+   OR file.hash.sha256 IN ("eeb8e3df31217a3f892fd3dd6f783f745ffb79650ea57dda0628ed30eff3f7ce", "628d0aacc651a0d79adb712c9106c21ee9e6c6fade6f5672a89571e42dc3aa27",
+                           "63d2c40bd1704ce33f7c82e2db0ba763a2d19deed9cc72ac7a0e230e86108e31", "41896ee19fcf61ba0c0d0b04e27e9bd1742567139f1536b5b460058061bd70b1",
+                           "725225fe02b687aa341f48fe3314f60e4e32b1e510c58b73da59a4ed54caf856", "7bec02187477fa1531efc89b73b47fb2346930687815a507d4192efa4f002884")
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), ports = VALUES(destination.port), procs = VALUES(process.name)
+    BY host.name, destination.ip
+| SORT first_seen ASC
