@@ -1,0 +1,22 @@
+// Hunt: JPCERT/CC
+// Query: JPCERT infrastructure, OAST/wildcard-DNS callbacks from servers, and the Strix-style post-exploitation toolset under IIS.
+// Date: 2026-12-14
+// ATT&CK: T1595.002, T1593, T1190, T1505.003, T1068, T1003.001, T1003.002, T1003.005, T1110.002, T1552.006, T1558, T1572, T1039, T1213, T1048, T1070.004
+// Source: https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html
+// Source: https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+// Source: https://gbhackers.com/ai-powered-cyberattacks-2/
+// Briefing: hunting/2026-12-14.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL pname = TO_LOWER(process.name), parent = TO_LOWER(process.parent.name), q = TO_LOWER(dns.question.name)
+| WHERE CIDR_MATCH(source.ip, "95.214.181.14/32", "103.213.248.178/32", "104.223.55.96/32", "176.65.144.71/32", "207.241.172.54/32")
+   OR CIDR_MATCH(destination.ip, "95.214.181.14/32", "103.213.248.178/32", "104.223.55.96/32", "176.65.144.71/32", "207.241.172.54/32")
+   OR (host.os.type == "windows" AND (q LIKE "*.sslip.io" OR q LIKE "*.oast.*" OR q LIKE "*.interact.sh"))
+   OR (parent IN ("w3wp.exe", "cmd.exe", "powershell.exe") AND pname IN ("printspoofer64.exe", "rubeus.exe", "plink.exe", "psexec.exe", "m.exe"))
+   OR (process.name == "w3wp.exe" AND file.name RLIKE "[0-9]{4,}\\.aspx")
+   OR (process.name == "w3wp.exe" AND file.name IN ("up.aspx", "probe.txt"))
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), procs = VALUES(process.name), files = VALUES(file.name), domains = VALUES(dns.question.name)
+    BY host.name, source.ip, destination.ip
+| SORT first_seen ASC

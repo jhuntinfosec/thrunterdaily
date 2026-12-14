@@ -1,0 +1,23 @@
+// Hunt: StormBamboo (Evasive Panda / DaggerFly; China-nexus)
+// Query: StormBamboo infrastructure, hashes, and the _MACOSX\0.exe side-load pattern.
+// Date: 2026-12-14
+// ATT&CK: T1566.002, T1586.002, T1584.004, T1608.001, T1204.002, T1553.005, T1036.008, T1574.002, T1620, T1027.002, T1071.001, T1095
+// Source: https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/
+// Source: https://cryptobriefing.com/stormbamboo-flood-phishing-tibetan-organizations/
+// Briefing: hunting/2026-12-14.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-07-01T00:00:00Z"
+| WHERE dns.question.name IN ("blog.tibetanmonasteries.com", "file.tibetanmonasteries.com", "cdn.cloudshare.sbs", "tibet-library.shop")
+   OR dns.question.name LIKE "*.tibetanmonasteries.com"
+   OR CIDR_MATCH(destination.ip, "92.38.178.53/32")
+   OR file.hash.sha256 IN ("2de6314cfcee03adadda4ccf2dbda18b8770e679019a84018dcb3daaa726df7e", "380b87f8d7e457734b55b2d855355eb720b143e5ae489d64fa40ee15a177a47f",
+                           "5add737bf1ccfb3c2c44b866fdf00804edf831d3ba6e95e1e0d75993d597d897", "8d6e11a67e154dbb6cb726879856094b150b01e8eb55bf5bd8bdd3a2b01ed703",
+                           "c6c58005c9c4652a56de670c1239c919e58c759e26245ba86a044a5e9f5f911f", "7e097d848add51031d75a66ea1ce70e213e1d57fefdd3a9bfcfacbc4c6e8b2ad")
+   OR (process.executable LIKE "*_MACOSX*" AND process.name LIKE "*.exe")
+   OR (process.name == "MpDlpService.exe" AND NOT process.executable LIKE "C:*Program*Windows Defender*")
+   OR (file.name LIKE "*.tar.gz" AND file.name LIKE "*deceased*")
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), procs = VALUES(process.executable), domains = VALUES(dns.question.name)
+    BY host.name, user.name
+| SORT first_seen ASC
