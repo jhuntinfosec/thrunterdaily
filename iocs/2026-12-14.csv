@@ -98,5 +98,5 @@ sha256,e2fa67cb76ba7aeb3d23308627be11723855b050d61fb9f1badcf93aa8a0184e,Node.js 
 sha256,8da0c5445a70d832f82b7d4cc72fb4c76c24e2b3e64d913e1540856fe8baa7e2,Node.js Linux RAT/DDoS botnet panel with a polymorphic bot generator,hunting/2026-12-14.md,https://x.com/Malwarehunterr/status/2132429314595713192
 sha256,68b0e832a2282f32c316fa5f28404396cf519588af8e24f18b53df688eb12f78,Node.js Linux RAT/DDoS botnet panel with a polymorphic bot generator,hunting/2026-12-14.md,https://x.com/Malwarehunterr/status/2132429314595713192
 sha256,eaeb70981ec44d329fd839fb81af90da9cdc48764727b6c560cee0535d94e0ee,Node.js Linux RAT/DDoS botnet panel with a polymorphic bot generator,hunting/2026-12-14.md,https://x.com/Malwarehunterr/status/2132429314595713192
-ip,196[.]251[.]122[.]187:5000,"""macOS WS Agent"", a new C++/Objective-C backdoor",hunting/2026-12-14.md,https://x.com/Seifreed/status/2131526925768421641
+ip,196[.]251[.]122[.]187:5000,"""macOS WS Agent"", a new C++/Objective-C backdoor",hunting/2026-12-14.md,https://x.com/Seifreed/status/2131526920378667177
 ip,41[.]71[.]27[.]166:5068,FadeRAT (FadeAgent/LokiCore) C2,hunting/2026-12-14.md,https://x.com/Jane_0sint/status/2132457024252162203

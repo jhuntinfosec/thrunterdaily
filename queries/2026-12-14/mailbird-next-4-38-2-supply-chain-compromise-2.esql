@@ -13,7 +13,7 @@ FROM logs-endpoint.events.process-*, logs-endpoint.events.library-*
 | WHERE @timestamp >= "2026-11-19T00:00:00Z" AND host.os.type == "windows"
 | EVAL pname = TO_LOWER(process.name), parent = TO_LOWER(process.parent.name), cmd = TO_LOWER(process.command_line), pcmd = TO_LOWER(process.parent.command_line)
 | WHERE (parent LIKE "mailbird*" AND pname IN ("python.exe", "pythonw.exe", "cmd.exe", "powershell.exe", "schtasks.exe", "reg.exe"))
-   OR (pname IN ("python.exe", "pythonw.exe") AND (cmd LIKE "*winwheel*" OR cmd LIKE "*rdboot_*" OR process.executable LIKE "*AppData*Local*python*"))
+   OR (pname IN ("python.exe", "pythonw.exe") AND (cmd LIKE "*winwheel*" OR cmd LIKE "*rdboot_*" OR TO_LOWER(process.executable) LIKE "*appdata*local*python*"))
    OR TO_LOWER(dll.name) == "librustdesk.dll"
    OR (parent == "dllhost.exe" AND pcmd LIKE "*3e5fc7f9-9a51-4367-9063-a120244fbec7*")
 | STATS events = COUNT(*), first_seen = MIN(@timestamp), procs = VALUES(process.name), parents = VALUES(process.parent.name),
