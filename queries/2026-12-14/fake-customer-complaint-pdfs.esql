@@ -1,0 +1,23 @@
+// Hunt: Fake customer-complaint PDFs → "pdfstudio" dropper → Nvalt
+// Query: Nvalt host artifacts and network infrastructure.
+// Date: 2026-12-14
+// ATT&CK: T1566.001, T1204.001, T1204.002, T1036.005, T1547.001, T1059.006, T1219, T1620, T1027.013, T1112, T1071.001, T1113
+// Source: https://www.fortinet.com/blog/threat-research/malicious-customer-complaints-deliver-a-new-rmm-tool-and-purehvnc-rat
+// Source: https://x.com/Huntio/status/2131764062862164037
+// Briefing: hunting/2026-12-14.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= "2026-10-01T00:00:00Z"
+| WHERE registry.path LIKE "*SOFTWARE*Nvalt*"
+   OR file.path LIKE "*AppData*Local*Nvalt*PrivateRMM*"
+   OR file.path LIKE "*AppData*Local*DrivePdfWindows*"
+   OR process.executable LIKE "*AppData*Local*DrivePdfWindows*"
+   OR dns.question.name IN ("viewinvoicepdf.com", "mailgoogle.app", "www.mailgoogle.app", "mailgoogle.net", "michaelstudiolab.com", "travelbuildmarketing.com",
+                            "xmetaads-viewinvoicepdfcom.vercel.app", "www.drivewindows.com", "drivewindows.com", "xmetavn.b-cdn.net", "api.nvalt-manager.com", "www.nvalt-manager.com")
+   OR CIDR_MATCH(destination.ip, "103.183.115.177/32")
+   OR file.hash.sha256 IN ("281ac51ba67844adaa1288c0691879c291155ff85e3180c10e54d3334bc28a68", "e4840cb02b11002f67bf6bc72b731916d57376ec435c4c62f4ac5bf7ce3078f7",
+                           "c592c49c046d89dcbe40d33bea666c6ea2aeba47787be6604f704c1f27b2b86b")
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), procs = VALUES(process.executable), keys = VALUES(registry.path), domains = VALUES(dns.question.name)
+    BY host.name, user.name
+| SORT first_seen ASC

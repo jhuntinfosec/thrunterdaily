@@ -1,0 +1,21 @@
+// Hunt: AI Hulud
+// Query: coding agents or editors launching node .github/setup.js, the .cheopis cache, and the operator domains.
+// Date: 2026-12-14
+// ATT&CK: T1195.001, T1078.004, T1059.007, T1546, T1552.001, T1528, T1485
+// Source: https://www.air.security/blog-posts/ai-hulud
+// Source: https://cyberpress.org/hackers-poison-400-repositories/
+// Briefing: hunting/2026-12-14.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL cmd = TO_LOWER(process.command_line), parent = TO_LOWER(process.parent.name)
+| WHERE (cmd LIKE "*node*.github*setup.js*")
+   OR (process.name IN ("node", "node.exe", "bun", "bun.exe") AND parent RLIKE ".*(claude|gemini|cursor|code|windsurf).*" AND cmd LIKE "*setup.js*")
+   OR file.path LIKE "*.cheopis*bun*"
+   OR process.executable LIKE "*.cheopis*"
+   OR dns.question.name IN ("api.abra-cadabra.cfd", "abra-cadabra.cfd", "abra-cadabra.sbs")
+   OR dns.question.name LIKE "*.abra-cadabra.*"
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), parents = VALUES(process.parent.name), cmds = VALUES(process.command_line), domains = VALUES(dns.question.name)
+    BY host.name, user.name
+| SORT first_seen ASC

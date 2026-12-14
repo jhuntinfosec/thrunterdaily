@@ -1,0 +1,28 @@
+// Hunt: IOC sweep
+// Query: Sweep for the open-directory and C2 infrastructure in this section (Linux host artifacts included).
+// Date: 2026-12-14
+// Source: https://x.com/Yusufcancakiir/status/2131797024517357636
+// Source: https://x.com/Malwarehunterr/status/2131484578917568933
+// Source: https://x.com/Malwarehunterr/status/2131493992911315020
+// Source: https://x.com/Malwarehunterr/status/2131777855419977757
+// Source: https://x.com/Malwarehunterr/status/2132429314595713192
+// Source: https://x.com/Seifreed/status/2131526925768421641
+// Source: https://x.com/Jane_0sint/status/2132457024252162203
+// Briefing: hunting/2026-12-14.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(destination.ip, "95.217.148.137/32", "8.155.175.151/32", "159.194.196.38/32", "129.121.161.99/32", "196.251.122.187/32", "41.71.27.166/32")
+   OR dns.question.name IN ("setrak.com.tr", "rheinmetall-automotive.screenconnect.com", "instance-nmj601-relay.screenconnect.com")
+   OR url.path IN ("/Action/LoggerStatus", "/stg_2n.exe", "/panel/dashboard.js")
+   OR file.hash.sha256 IN ("d26280c7eae8bba70d2849c13cde9e491fc65fabd69b19d281d226f471691f3f", "16e2e13da76a39c25090bf7217efc09a0211193eac72a34ae85e81baaee57b23",
+                           "c08fd45b34f9b0b9fb30c03186e13bd8188733081a61fb42b1753b35d67bb595", "3cb988eda2bed736b922af6868c263d4f802791c9db163fc1e2284f751028e53",
+                           "6072d01b020a0af45d4f0c0c16a2a33bcbd61e9fd1b0d9df748228992ad84bdd", "9627c8115cc37de5d1020375dd363d77f9a5e60f4cf0dfb2bb6272589b413b4f",
+                           "e2fa67cb76ba7aeb3d23308627be11723855b050d61fb9f1badcf93aa8a0184e", "8da0c5445a70d832f82b7d4cc72fb4c76c24e2b3e64d913e1540856fe8baa7e2",
+                           "68b0e832a2282f32c316fa5f28404396cf519588af8e24f18b53df688eb12f78", "eaeb70981ec44d329fd839fb81af90da9cdc48764727b6c560cee0535d94e0ee")
+   OR file.path IN ("/tmp/.svc-agent", "/usr/.systemd-cache/.svc-agent", "/etc/systemd/system/svc-agent.service", "/etc/profile.d/svc-agent.sh", "/etc/init.d/svc-agent")
+   OR file.path LIKE "*/.bot_backup/bot.js"
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), ports = VALUES(destination.port), procs = VALUES(process.name)
+    BY host.name, destination.ip
+| SORT first_seen ASC
