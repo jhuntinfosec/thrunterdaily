@@ -1,0 +1,19 @@
+// Hunt: Hostile Harbor
+// Query: Sign-ins from Hostile Harbor infrastructure, then a security-info registration by the same user within 10 minutes. Field names follow the Azure integration; adjust them to your data.
+// Date: 2026-12-15
+// ATT&CK: T1566.002, T1557, T1111, T1539, T1098.005, T1090.002, T1564.008, T1114.003
+// Source: https://www.huntress.com/blog/hostile-harbor-phishing-kit
+// Source: https://x.com/HuntressLabs/status/2132521199897079836
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-azure.signinlogs-*, logs-azure.auditlogs-*
+| WHERE @timestamp >= NOW() - 45 days
+| EVAL upn = TO_LOWER(COALESCE(azure.signinlogs.properties.user_principal_name, azure.auditlogs.properties.initiated_by.user.userPrincipalName, user.email, user.name))
+| EVAL kit_signin = CASE(event.dataset == "azure.signinlogs" AND CIDR_MATCH(source.ip, "2a02:4780:75:359a::1/128", "159.198.75.197/32", "203.161.62.196/32", "199.192.16.96/32", "209.74.64.63/32", "203.161.52.116/32", "203.161.44.206/32", "104.207.65.209/32", "128.254.195.93/32"), 1, 0),
+       mfa_reg = CASE(event.dataset == "azure.auditlogs" AND TO_LOWER(event.action) LIKE "*registered security info*", 1, 0)
+| WHERE kit_signin == 1 OR mfa_reg == 1
+| EVAL bucket = DATE_TRUNC(10 minutes, @timestamp)
+| STATS kit_signins = SUM(kit_signin), mfa_regs = SUM(mfa_reg), ips = VALUES(source.ip) BY upn, bucket
+| WHERE kit_signins > 0
+| SORT bucket DESC

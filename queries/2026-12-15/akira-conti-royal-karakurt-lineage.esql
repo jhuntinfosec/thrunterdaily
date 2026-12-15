@@ -1,0 +1,17 @@
+// Hunt: Akira (Conti/Royal/Karakurt lineage)
+// Query: Successful RDP or network logons from public IPs, with a first-seen view per account. Bought access often shows up as a valid login from a new location.
+// Date: 2026-12-15
+// ATT&CK: T1133, T1021.001, T1566, T1078, T1486, T1657
+// Source: https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation
+// Source: https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-system.security-*, logs-windows.forwarded-*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE event.code == "4624" AND winlog.event_data.LogonType IN ("3", "10")
+| WHERE source.ip IS NOT NULL
+   AND NOT CIDR_MATCH(source.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "::1/128", "fe80::/10")
+| STATS logons = COUNT(*), first_seen = MIN(@timestamp), hosts = COUNT_DISTINCT(host.name), host_list = VALUES(host.name) BY user.name, source.ip, winlog.event_data.LogonType
+| WHERE first_seen >= NOW() - 2 days
+| SORT first_seen DESC

@@ -1,0 +1,20 @@
+// Hunt: Spectral
+// Query: Non-browser processes resolving LLM API hosts (Groq, OpenAI, Anthropic, DeepSeek), with Spectral persistence and hashes. Expect developer tools, so baseline them.
+// Date: 2026-12-15
+// ATT&CK: T1059.001, T1036.005, T1548.002, T1562.001, T1562.004, T1547.001, T1053.005, T1102, T1588.007
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Evolution-of-LLM-driven-agent-named-Spectral.txt
+// Source: https://x.com/Unit42_Intel/status/2132536313999986816
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= NOW() - 30 days AND host.os.type == "windows"
+| EVAL exe = TO_LOWER(process.executable), r = TO_LOWER(registry.path), pn = TO_LOWER(process.name)
+| WHERE (dns.question.name IN ("api.groq.com", "api.openai.com", "api.anthropic.com", "api.deepseek.com")
+         AND pn NOT IN ("chrome.exe", "msedge.exe", "firefox.exe", "code.exe", "cursor.exe", "node.exe", "python.exe")
+         AND (pn IN ("svchost.exe", "powershell.exe", "pwsh.exe", "rundll32.exe") OR exe LIKE "*appdata*" OR exe LIKE "*programdata*" OR exe LIKE "*temp*"))
+   OR (pn == "svchost.exe" AND exe != "c:\\windows\\system32\\svchost.exe" AND exe != "c:\\windows\\syswow64\\svchost.exe")
+   OR r LIKE "*currentversion*run*spectral*"
+   OR file.hash.sha256 IN ("66aec91111de8f31eba670863adc7e98deaf449499943450a25d2571d287aeee", "63575cd79601101522b0d28715a160257ad8a4841444baceefc0e0f33102378e")
+| KEEP @timestamp, host.name, user.name, process.name, process.executable, process.command_line, dns.question.name, registry.path, file.hash.sha256
+| SORT @timestamp DESC

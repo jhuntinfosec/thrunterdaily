@@ -1,0 +1,21 @@
+// Hunt: DEUTZ SerDia updater hijack
+// Query: The updater dropping script payloads into Startup or GPO script folders, plus generic ARTEX-style zz<intent-id> artifact names. Use the second half to look for this framework's habits beyond DEUTZ.
+// Date: 2026-12-15
+// ATT&CK: T1195.002, T1547.001, T1037, T1059.005, T1059.001, T1218.011, T1555.003, T1555.004, T1539, T1552.001, T1552.004, T1074.001, T1041, T1071.001
+// Source: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+// Source: https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+// Source: https://x.com/MsftSecIntel/status/2132552143601017020
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*, logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL fpath = TO_LOWER(file.path), cmd = TO_LOWER(process.command_line), pn = TO_LOWER(process.name), ppn = TO_LOWER(process.parent.name)
+| WHERE (pn == "deutzupdatetool.exe" AND event.category == "file"
+         AND (fpath LIKE "*start menu*programs*startup*" OR fpath LIKE "*grouppolicy*scripts*startup*" OR fpath LIKE "*programdata*"))
+   OR (ppn == "deutzupdatetool.exe" AND event.category == "process")
+   OR (event.category == "process" AND pn IN ("wscript.exe", "cscript.exe", "rundll32.exe", "powershell.exe")
+         AND cmd RLIKE ".*zz[0-9]{4,5}(_?(probe|beacon|cfg|perm|gpo)|v[0-9]+)?[.\\\\ _].*")
+   OR (event.category == "file" AND fpath RLIKE ".*\\\\zz[0-9]{4,5}(_?(probe|beacon|cfg|perm|gpo)|v[0-9]+)?[^\\\\]*")
+| STATS events = COUNT(*), hosts = COUNT_DISTINCT(host.name), first_seen = MIN(@timestamp), samples = VALUES(fpath), cmds = VALUES(cmd) BY process.name
+| SORT first_seen ASC

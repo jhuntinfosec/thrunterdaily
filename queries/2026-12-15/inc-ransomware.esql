@@ -1,0 +1,22 @@
+// Hunt: INC ransomware
+// Query: Processes spawned by CrushFTP, Restic masquerading as winupdate, the Restricted Admin change and the case IOCs.
+// Date: 2026-12-15
+// ATT&CK: T1190, T1136.001, T1219, T1564, T1046, T1003.001, T1003.003, T1555.004, T1550.002, T1021.001, T1112, T1569.002, T1210, T1036.005, T1567.002, T1486
+// Source: https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+// Source: https://x.com/TheDFIRReport/status/2132506649134846022
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-windows.*, logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| EVAL cmd = TO_LOWER(process.command_line), pcmd = TO_LOWER(process.parent.command_line), pn = TO_LOWER(process.name), ppn = TO_LOWER(process.parent.name), rv = TO_LOWER(registry.value)
+| WHERE (ppn IN ("java.exe", "javaw.exe", "crushftp.exe") AND pcmd LIKE "*crushftp*"
+         AND pn IN ("cmd.exe", "powershell.exe", "magick.exe", "rundll32.exe", "msiexec.exe"))
+   OR (pn == "winupdate.exe" AND (cmd LIKE "*backup*" OR cmd LIKE "*s3:*" OR cmd LIKE "*restic*"))
+   OR (rv == "disablerestrictedadmin" AND registry.data.strings == "0")
+   OR file.hash.sha256 == "71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589"  // desk.exe is the renamed SimpleHelp offline installer
+   OR file.hash.md5 == "a90e6fa01a309d6dc5dfc37b3ef5edfe"
+   OR CIDR_MATCH(source.ip, "185.196.8.195/32", "91.199.163.108/32", "86.54.42.126/32")
+   OR CIDR_MATCH(destination.ip, "146.70.41.131/32", "63.247.183.113/32", "45.227.254.134/32")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line, registry.path, source.ip, destination.ip
+| SORT @timestamp ASC

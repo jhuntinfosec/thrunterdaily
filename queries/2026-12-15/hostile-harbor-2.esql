@@ -1,0 +1,17 @@
+// Hunt: Hostile Harbor
+// Query: DNS and proxy hits on the kit's domains.
+// Date: 2026-12-15
+// ATT&CK: T1566.002, T1557, T1111, T1539, T1098.005, T1090.002, T1564.008, T1114.003
+// Source: https://www.huntress.com/blog/hostile-harbor-phishing-kit
+// Source: https://x.com/HuntressLabs/status/2132521199897079836
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| EVAL d = TO_LOWER(COALESCE(dns.question.name, url.domain, destination.domain))
+| WHERE d IN ("deck-luck.com", "manlivep.org", "yjmssdxcsi.jacobsncompany.com", "gqitipysyn.xavofflence.com", "pvfzfufzek.plandekl.pl",
+              "thdferjgfq.zimageeditor.com", "1cb1532c.doc-expired.pages.dev", "shelngroup.com", "grupocapp.com", "fenimoraxu.com",
+              "samoaworshipcentre.shop", "knjigovodstvo-actormm.com", "kvmfindr.xyz", "marutizeolite.com")
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), users = VALUES(user.name) BY d, host.name
+| SORT first_seen ASC

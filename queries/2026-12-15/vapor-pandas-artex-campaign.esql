@@ -1,0 +1,20 @@
+// Hunt: VAPOR PANDA's ARTEX campaign
+// Query: Pressgang-style masquerade, meaning a process claiming systemd --user that isn't the real systemd binary. Also Graphode's renamed edge.exe outside the Edge install path, and the JetBrains and Nitro sideload pairs.
+// Date: 2026-12-15
+// ATT&CK: T1190, T1110.003, T1505.003, T1558.001, T1606.002, T1572, T1528, T1566.002, T1036.004, T1036.005, T1102.002, T1574.002, T1588.007
+// Source: https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
+// Source: https://x.com/Huntio/status/2132508309940801835
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.library-*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL exe = TO_LOWER(process.executable), dllp = TO_LOWER(dll.path), pn = TO_LOWER(process.name), dn = TO_LOWER(dll.name)
+| WHERE (host.os.type == "linux" AND process.command_line == "systemd --user"
+         AND exe NOT IN ("/usr/lib/systemd/systemd", "/lib/systemd/systemd", "/usr/bin/systemd", "/bin/systemd"))
+   OR (host.os.type == "windows" AND pn == "edge.exe" AND exe NOT LIKE "*microsoft*edge*")
+   OR (pn == "jcef_helper.exe" AND exe NOT LIKE "*jetbrains*")
+   OR (dn == "libcef.dll" AND pn == "jcef_helper.exe" AND dllp NOT LIKE "*jetbrains*")
+   OR dn == "acrobat_compat.dll"
+| KEEP @timestamp, host.name, user.name, process.name, process.executable, process.command_line, process.parent.name, dll.path
+| SORT @timestamp DESC

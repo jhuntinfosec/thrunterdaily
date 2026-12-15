@@ -1,0 +1,26 @@
+// Hunt: 19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against Banco do Brasil corporate banking
+// Query: Add-on XPIs written into Firefox profiles, and Firefox traffic to the campaign's C2 domains.
+// Date: 2026-12-15
+// ATT&CK: T1176.001, T1185, T1056.003, T1539, T1111, T1071.001, T1070.004
+// Source: https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+// Source: https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*, logs-endpoint.events.network-*, logs-*
+| WHERE @timestamp >= "2026-02-01T00:00:00Z"
+| EVAL f = TO_LOWER(file.name), d = TO_LOWER(COALESCE(dns.question.name, url.domain, destination.domain))
+| EVAL d = CASE(d LIKE "api.*", SUBSTRING(d, 5), d)
+| WHERE (f LIKE "*.xpi" AND (f LIKE "*@chavejverificacao.com*" OR f LIKE "*@websessiondiagnostic.com*" OR f LIKE "*@diagnosticoweb.com*"
+         OR f LIKE "*@chronvera.com*" OR f LIKE "*@unosedan.com*" OR f LIKE "*@corsasedan.com*" OR f LIKE "*@bb.com.br*"))
+   OR d IN ("chavejdiagnosticoib.com", "chavejdiagnosticos.com", "chavejdiagnosticopj.com", "chavejverificacao.com", "autodiagnosticopj.com",
+            "diagnosticoacesso.com", "diagnosticonet.com", "diagnosticoportal.com", "clienteeusuario.com", "usuariodeacesso.com",
+            "portalsessiondiagnostic.com", "sessionstateanalyzer.com", "websessiondiagnostic.com", "conexaoliberada.com", "conexaoprotocolo.com",
+            "conexaousuario.com", "cloud-layer-labs.com", "core-dataflow.com", "global-route-hub.com", "aureonwatchwes.com", "chronvera.com",
+            "maisondutempsa.com", "corsasedan.com", "temprasedan.com", "unosedan.com", "dubaipordosul.com", "floripapordosul.com",
+            "mikonospordosul.com", "balneariopapordosul.com", "globalfactwire.com", "primepriefing.com", "metricnewsdaily.com", "axisreports.com",
+            "vertexlnsights.com", "lumvinox.com", "nexocra.com", "vareltrix.com", "zensatia.com", "kyantos.com", "kryzloa.com", "olyxias.com",
+            "viacntora.com", "thrysveo.com", "zelsora.com", "rubytavern.com", "turboember.com", "biosincronia.com", "terrafluxo.com",
+            "veridiaecso.com", "ecoluamen.com", "sustentiahub.com", "biodinamixnet.com", "orizonverde.com", "partbela.com")
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), files = VALUES(file.name), domains = VALUES(d) BY host.name, user.name
+| SORT first_seen ASC

@@ -1,0 +1,24 @@
+// Hunt: Silver Fox (ValleyRAT / Winos 4.0 operators)
+// Query: Sideloading pairs running from AppData\Roaming\Adobe, ValleyRAT registry storage and Kaspersky's IOCs.
+// Date: 2026-12-15
+// ATT&CK: T1566.003, T1204.002, T1059.001, T1027, T1574.002, T1547.001, T1055.012, T1620, T1112, T1070.001, T1070.004, T1548.002, T1071.001
+// Source: https://securelist.com/valleyrat-targets-belarus/122281/
+// Source: https://www.kaspersky.com/about/press-releases/silver-fox-expands-attack-geography-with-new-campaign
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= NOW() - 90 days
+| EVAL p = TO_LOWER(process.executable), r = TO_LOWER(registry.path), dllp = TO_LOWER(dll.path), pn = TO_LOWER(process.name), dn = TO_LOWER(dll.name)
+| WHERE (pn IN ("chgport.exe", "vmtoolsd.exe") AND p LIKE "*appdata*roaming*adobe*")
+   OR (dn IN ("loggercollector.dll", "gmodule-2.0.dll") AND dllp LIKE "*appdata*roaming*adobe*")
+   OR r LIKE "*currentversion*run*chgupsvc*" OR r LIKE "*currentversion*run*casshgsupsvcs*"
+   OR r LIKE "*console*ipdate*" OR r LIKE "*console*d33f351a4aeea5e608853d1a56661059*"
+   OR file.hash.md5 IN ("c49e92f2c497df4d60e9c20077a0124a", "531fe193e72c03a77f2395527cab33e4", "b5da29b2c80fe13de471fc928b101831",
+        "d3a2af4c2dd4d90dffe06f6464cbc42e", "37125a078c8d418271e829ba565b1787", "aee0ce75a10c164ae4735a4a94ac394d",
+        "bae3b3b21b3bc5d97d8ec37e2d897379", "836e62f8b5a9c29611d941ded67f2967", "df0294c002c983e67644dd3bac81a108",
+        "8c54d8bd1012d9cfed263b1217072cf4", "b260a6e08b05a00cc7b7797b6bc5fb26", "6bd5ed4dd87fa4d28394fb6793aecc5a",
+        "1d4d2407ffc8626d8f92a164b2dec0cf", "4915b429a51317267866b530525c7003", "29e0e4adda7ccc00f6fc83cf9724b6fa")
+   OR CIDR_MATCH(destination.ip, "82.23.246.75/32", "137.220.155.23/32", "134.122.130.202/32", "134.122.128.145/32")
+| KEEP @timestamp, host.name, user.name, event.category, process.name, process.executable, dll.path, registry.path, destination.ip, destination.port
+| SORT @timestamp ASC

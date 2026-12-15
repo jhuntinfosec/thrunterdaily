@@ -1,0 +1,105 @@
+type,value,context,briefing,source_url
+domain,deutz-diagnose[.]de,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+domain,deutz[.]com,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+url,hxxps://deutz-diagnose[.]de/zz9911b/c.php,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+url,hxxps://deutz-diagnose[.]de/zz9977b/c.php,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+ip,85[.]209[.]49[.]57,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+sha256,0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+sha256,65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+sha256,9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38,DEUTZ SerDia updater hijack,hunting/2026-12-15.md,https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+url,hxxps://wpopupmakerr[.]com/c-assets/loader.js,Popup Maker notice-feed compromise,hunting/2026-12-15.md,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+url,wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php,Popup Maker notice-feed compromise,hunting/2026-12-15.md,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+sha256,b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589,Popup Maker notice-feed compromise,hunting/2026-12-15.md,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+ip,161[.]97[.]157[.]182,Popup Maker notice-feed compromise,hunting/2026-12-15.md,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+ip,120[.]24[.]47[.]192,Popup Maker notice-feed compromise,hunting/2026-12-15.md,https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+ip,82[.]23[.]246[.]75,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+ip,137[.]220[.]155[.]23:8088,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+ip,137[.]220[.]155[.]23,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+ip,134[.]122[.]130[.]202,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+ip,134[.]122[.]128[.]145,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+url,hxxps://gitee[.]com/standar/plug-in-2/raw/master/QQGame[.]exe,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+md5,d33f351a4aeea5e608853d1a56661059,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+md5,c49e92f2c497df4d60e9c20077a0124a,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+md5,bae3b3b21b3bc5d97d8ec37e2d897379,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+md5,4915b429a51317267866b530525c7003,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+md5,29e0e4adda7ccc00f6fc83cf9724b6fa,Silver Fox (ValleyRAT / Winos 4.0 operators),hunting/2026-12-15.md,https://securelist.com/valleyrat-targets-belarus/122281/
+domain,google[.]com,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,185[.]196[.]8[.]195,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,91[.]199[.]163[.]108,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,86[.]54[.]42[.]126,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,146[.]70[.]41[.]131,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,63[.]247[.]183[.]113,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,45[.]227[.]254[.]134,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+domain,s3[.]wasabisys[.]com,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+sha256,71ffcdf3d2720589acae0334a01429bfc4e71c30c453564f31be1d7c59146589,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+md5,a90e6fa01a309d6dc5dfc37b3ef5edfe,INC ransomware,hunting/2026-12-15.md,https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/
+ip,144[.]172[.]86[.]184,Aurora ransomware (aka Aur0ra; Russian-speaking RaaS),hunting/2026-12-15.md,https://www.huntress.com/blog/aurora-ransomware
+ip,136[.]0[.]213[.]165,Aurora ransomware (aka Aur0ra; Russian-speaking RaaS),hunting/2026-12-15.md,https://www.huntress.com/blog/aurora-ransomware
+domain,www[.]ipdeny[.]com,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132668393581064566
+md5,af51c466dd0943d52dbbedb2866b06ac,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132668393581064566
+url,x[.]trustx[.]cc/sys/iis.exe,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132668393581064566
+url,x[.]trustx[.]cc/sys/dll.exe,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132668393581064566
+sha1,DC7354F29D4C16DD1311F0FE6CCA734D297C321B,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132531261348487376
+sha1,9F958B7BC46E3F8CBF64A56523D261524F4F1D6E,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132531261348487376
+url,i[.]jiancai008[.]com/sys/iis.exe,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132531261348487376
+url,i[.]zhzy999[.]net/sys/iis.exe,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132531261348487376
+domain,ftp[.]jiancai008[.]com,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132531261348487376
+url,x[.]trustx[.]cc/iispost.php,NemesIIS (CVE-2026-142748),hunting/2026-12-15.md,https://x.com/ESETresearch/status/2132531261348487376
+ip,159[.]198[.]75[.]197,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,manlivep[.]org,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,deck-luck[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,203[.]161[.]62[.]196,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,199[.]192[.]16[.]96,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,209[.]74[.]64[.]63,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,203[.]161[.]52[.]116,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,203[.]161[.]44[.]206,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,104[.]207[.]65[.]209,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+ip,128[.]254[.]195[.]93,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,yjmssdxcsi[.]jacobsncompany[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,gqitipysyn[.]xavofflence[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,pvfzfufzek[.]plandekl[.]pl,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,thdferjgfq[.]zimageeditor[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,1cb1532c[.]doc-expired[.]pages[.]dev,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,shelngroup[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,grupocapp[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,fenimoraxu[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,samoaworshipcentre[.]shop,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,knjigovodstvo-actormm[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,kvmfindr[.]xyz,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,marutizeolite[.]com,Hostile Harbor,hunting/2026-12-15.md,https://www.huntress.com/blog/hostile-harbor-phishing-kit
+domain,xinq1[.]com,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+domain,tronecan[.]io,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+domain,vip[.]ethanlogin[.]com,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+domain,s[.]login-rthan[.]com,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+domain,cha[.]login-rthan[.]com,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+sha256,c743568fc713da564506272a3c682189adfa0204a579a169e3884519776ad6f9,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+sha256,b3f1396d89303359e92f32d2bdde82b49f2620632335ea053894786863f776a2,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+sha256,815929c307a6f61b64fb261ac8209e44a718bfb230d7b56443156be03b9960a3,AsyncRAT foothold pivots to a WAV-file stager,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Async-RAT-activity.txt
+domain,autoatendimento[.]bb[.]com[.]br,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,verificacao-chavej[@]chavejverificacao[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,diagnostico-usuarios[@]websessiondiagnostic[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,empresas[@]diagnosticoweb[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,cliente[@]chronvera[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,chronverasedan[@]unosedan[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,corsasedan[@]corsasedan[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,portal[@]bb[.]com[.]br,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,gestor[@]bb[.]com[.]br,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+email,juridica[@]bb[.]com[.]br,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+url,hxxps://api[.],19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,chavejdiagnosticoib[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,websessiondiagnostic[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,portalsessiondiagnostic[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,sessionstateanalyzer[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,cloud-layer-labs[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,core-dataflow[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,global-route-hub[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,unosedan[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,corsasedan[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,partbela[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+domain,conexaoprotocolo[.]com,19 malicious Firefox add-ons on AMO run a man-in-the-browser trojan against,hunting/2026-12-15.md,https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil
+ip,0[.]0[.]0[.]0:8080,Spectral,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Evolution-of-LLM-driven-agent-named-Spectral.txt
+sha256,66aec91111de8f31eba670863adc7e98deaf449499943450a25d2571d287aeee,Spectral,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Evolution-of-LLM-driven-agent-named-Spectral.txt
+sha256,63575cd79601101522b0d28715a160257ad8a4841444baceefc0e0f33102378e,Spectral,hunting/2026-12-15.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Evolution-of-LLM-driven-agent-named-Spectral.txt
+ip,45[.]87[.]104[.]121:8080,RAT Studio builder and C2 panel in an open directory,hunting/2026-12-15.md,https://x.com/Yusufcancakiir/status/2132064953855066585
+ip,104[.]194[.]150[.]87:8080,RAT Studio builder and C2 panel in an open directory,hunting/2026-12-15.md,https://x.com/Yusufcancakiir/status/2132064953855066585
+sha256,b07e01032fbd468a7ece159409e1ac0cf696248250c731f3a590d4eed7e359cb,RAT Studio builder and C2 panel in an open directory,hunting/2026-12-15.md,https://x.com/Yusufcancakiir/status/2132064953855066585

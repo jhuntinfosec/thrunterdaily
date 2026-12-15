@@ -1,0 +1,17 @@
+// Hunt: ARTEX on NemesIIS. Infrawatch reconstructed a Chinese-speaking ARTEX operator's 13-hour run
+// Query: Potato-style escalation from IIS worker processes (EfsPotato, PrintSpoofer and lookalikes) and SYSTEM shells spawned under w3wp.exe.
+// Date: 2026-12-15
+// ATT&CK: T1068, T1134.001, T1552.001, T1090
+// Source: https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+// Source: https://techcommunity.microsoft.com/blog/microsoft-defender-experts/containment-and-recovery-operation-guidance-in-the-fight-against-agentic-intrusi/4582026
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-12-08T00:00:00Z" AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line), pn = TO_LOWER(process.name)
+| WHERE TO_LOWER(process.parent.name) == "w3wp.exe"
+   AND (pn LIKE "*potato*" OR pn LIKE "*spoofer*" OR cmd LIKE "*efspotato*" OR cmd LIKE "*printspoofer*" OR cmd LIKE "*godpotato*"
+        OR (user.id == "S-1-5-18" AND pn IN ("cmd.exe", "powershell.exe", "whoami.exe")))
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), cmds = VALUES(process.command_line) BY host.name, process.parent.name, process.name, user.name
+| SORT first_seen ASC

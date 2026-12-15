@@ -1,0 +1,21 @@
+// Hunt: Popup Maker notice-feed compromise
+// Query: Automatic plugin uploads, loader fetches and backdoor files on WordPress hosts. It covers web access logs, proxy and DNS data, and Linux file telemetry.
+// Date: 2026-12-15
+// ATT&CK: T1195.002, T1059.007, T1185, T1505.003, T1136.001, T1564.002, T1078.003, T1053.003, T1071.001
+// Source: https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+// Source: https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL fpath = TO_LOWER(file.path), upath = TO_LOWER(url.original)
+| WHERE url.domain == "wpopupmakerr.com" OR dns.question.name == "wpopupmakerr.com" OR destination.domain == "wpopupmakerr.com"
+   OR file.hash.sha256 == "b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589"
+   OR fpath LIKE "*/wp-content/plugins/wp-uploads-manager/*"
+   OR fpath RLIKE ".*/wp-content/plugins/.*/xjox-[^/]*\\.php"
+   OR fpath RLIKE ".*/wp-content/uploads/fz[0-9a-z]{6}\\.php"
+   OR (http.request.method == "POST" AND upath LIKE "*/wp-admin/update.php*action=upload-plugin*")
+   OR CIDR_MATCH(source.ip, "161.97.157.182/32", "120.24.47.192/32")
+| KEEP @timestamp, host.name, source.ip, user.name, http.request.method, url.original, http.response.status_code, file.path, process.name
+| SORT @timestamp ASC

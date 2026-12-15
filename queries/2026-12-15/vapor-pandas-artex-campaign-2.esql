@@ -1,0 +1,15 @@
+// Hunt: VAPOR PANDA's ARTEX campaign
+// Query: ARTEX-style lockout bursts, meaning one source failing against many accounts in a short window, with Windows lockout events (4740) counted in the same buckets. 4740 events often carry the caller computer rather than source.ip, so check rows with a null source too. Run it against Windows, Entra ID or Okta authentication data.
+// Date: 2026-12-15
+// ATT&CK: T1190, T1110.003, T1505.003, T1558.001, T1606.002, T1572, T1528, T1566.002, T1036.004, T1036.005, T1102.002, T1574.002, T1588.007
+// Source: https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
+// Source: https://x.com/Huntio/status/2132508309940801835
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-system.security-*, logs-azure.signinlogs-*, logs-okta.system-*
+| WHERE @timestamp >= NOW() - 7 days AND ((event.category == "authentication" AND event.outcome == "failure") OR event.code == "4740")
+| EVAL bucket = DATE_TRUNC(15 minutes, @timestamp), is_failure = CASE(event.category == "authentication" AND event.outcome == "failure", 1, 0), is_lockout = CASE(event.code == "4740", 1, 0)
+| STATS failures = SUM(is_failure), accounts = COUNT_DISTINCT(CASE(is_failure == 1, user.name)), lockouts = SUM(is_lockout) BY source.ip, bucket
+| WHERE accounts >= 25 OR failures >= 500 OR lockouts > 0
+| SORT failures DESC

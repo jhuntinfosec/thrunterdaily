@@ -1,0 +1,19 @@
+// Hunt: Aurora ransomware (aka Aur0ra; Russian-speaking RaaS)
+// Query: The reverse-tunnel implant, WinRM child processes, .aurora file renames and the Huntress IPs.
+// Date: 2026-12-15
+// ATT&CK: T1110.003, T1133, T1572, T1053.005, T1021.006, T1021.001, T1486
+// Source: https://www.huntress.com/blog/aurora-ransomware
+// Source: https://x.com/HuntressLabs/status/2132837283690688799
+// Briefing: hunting/2026-12-15.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= NOW() - 60 days
+| EVAL pn = TO_LOWER(process.name), ppn = TO_LOWER(process.parent.name)
+| WHERE pn == "wpnagentmanager.exe"
+   OR (ppn == "wsmprovhost.exe" AND pn IN ("cmd.exe", "powershell.exe", "schtasks.exe", "net.exe", "nltest.exe"))
+   OR (event.category == "file" AND file.extension == "aurora")
+   OR CIDR_MATCH(source.ip, "144.172.86.184/32")
+   OR CIDR_MATCH(destination.ip, "136.0.213.165/32")
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), procs = VALUES(process.name) BY host.name, user.name
+| SORT first_seen ASC
