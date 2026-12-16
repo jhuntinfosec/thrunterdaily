@@ -1,0 +1,24 @@
+// Hunt: 16 typosquatted Open VSX Solidity extensions
+// Query: Persistence artifacts, extension folders, payload IOCs and the in-memory PowerShell stage on developer hosts.
+// Date: 2026-12-16
+// ATT&CK: T1195.002, T1036.005, T1027.010, T1547.001, T1543.001, T1543.002, T1102, T1059.007, T1059.001, T1027.003, T1620
+// Source: https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-01-01T00:00:00Z"
+| EVAL cmd = TO_LOWER(process.command_line), pn = TO_LOWER(process.name), fpath = TO_LOWER(file.path)
+| WHERE fpath LIKE "*users?public?solidity?solidity-compiler.js"
+   OR (pn IN ("cscript.exe", "wscript.exe") AND cmd LIKE "*solidity-compiler.js*")
+   OR fpath LIKE "*/.solidity/*"
+   OR fpath RLIKE ".*extensions.(blanco|crypto|ethers|hard-hat|hardhat|jaunblanco|juan-|juanbanco-|juanblancows|juanblanco--|juanblanoc|juunfranbianco|juannegro|sepolia|sol|web3)\\.(solidity|hardhat-solidity|solidity-vscode-ext)-.*"
+   OR file.hash.sha256 IN ("c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e", "60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11",
+       "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f", "fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358",
+       "b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565", "9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696")
+   OR CIDR_MATCH(destination.ip, "91.108.240.156/32", "107.189.16.215/32", "107.189.27.46/32", "107.189.27.233/32", "178.16.54.222/32",
+       "193.57.9.17/32", "193.57.9.155/32", "216.126.231.122/32", "158.173.51.187/32")
+   OR TO_LOWER(dns.question.name) == "vault88x.secure-efficient2.su"
+   OR (pn IN ("powershell.exe", "pwsh.exe") AND (cmd LIKE "*msi_121350*" OR cmd LIKE "*fiber.program*"))
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, file.path, file.hash.sha256, destination.ip, dns.question.name
+| SORT @timestamp ASC

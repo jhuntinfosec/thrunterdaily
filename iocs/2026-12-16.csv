@@ -1,0 +1,117 @@
+type,value,context,briefing,source_url
+ip,23[.]95[.]245[.]183,VMware vCenter CVE-2026-123903,hunting/2026-12-16.md,https://hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903
+ip,46[.]8[.]102[.]144:443,ONLYOFFICE Community Server CVE-2026-142119,hunting/2026-12-16.md,https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/
+sha256,54d11e4b80f0ad7c1e4491920acaad1c43cfc42658102872d10c3ed6d85ae97a,ONLYOFFICE Community Server CVE-2026-142119,hunting/2026-12-16.md,https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/
+sha256,92be7fbdb359a2144b95c5b9390459a6b1cc35510a2534c0690fb77d5ec6a765,ONLYOFFICE Community Server CVE-2026-142119,hunting/2026-12-16.md,https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/
+domain,forest-pet[.]com,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+domain,cloudredirect[.]online,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+domain,externalfavicons[.]online,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+domain,fetchcatimages[.]online,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+domain,yellow-tree[.]online,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+domain,greenpark-lake[.]com,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+url,hxxps://www[.]webmastersun[.]com/members/joseph-gordon[.]170884/,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+url,hxxps://www[.]webmastersun[.]com/members/johnathanblake[.]168489/,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+ip,45[.]86[.]231[.]4,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,07e74d98e8f3e5e6757d537bb3d0a8fd3410f8956d3b20b561f56b3c166d9b45,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,529ea16a0610324923f2eee1463ce7634e7d3d9bbcad5911bb622af96f432367,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,0e75b3da134986cc28ba474d7da0801ab7f667e2dcdb7f17ab3057cff7cd9ea3,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,55dcbc51704a4267a704188e1327ca1116a3a1dda4129f605e87f3bcb89d7ee8,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,9440b191b4bcf4e8e37d1888a7dac6bb5df4f6b32fc43974a7b1d27d2f3d6d92,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,b5775fbfaada7c99403ea7c4c44ae1f737353e16d4e52928c291aae38547070b,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha256,2e9bc1f375a9ef303c034cb02b3c0365c8099c363c5369c1e5604afa3f74735e,Rapid Brigantine,hunting/2026-12-16.md,https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+sha1,eed5dd20ba44c51d284a76604c30a731b0907b01,Rusty Boots (suspected Iran-aligned; new ESET designation),hunting/2026-12-16.md,https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/
+sha1,f0900a55abbc0ceaca9954127bc3ba60309ad3c6,Rusty Boots (suspected Iran-aligned; new ESET designation),hunting/2026-12-16.md,https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/
+ip,38[.]247[.]134[.]161:9891,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+ip,38[.]247[.]134[.]161,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+ip,93[.]127[.]130[.]217,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+md5,c7c67ef29dba7b827cfa77c513def2a4,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+md5,cd813c8547b6653cb62fedd3375ba38d,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+md5,6bb70a559cbef6edfca05efe6c5c8576,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+md5,502de9f86decef1f9f0dbc01cb16d376,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+md5,5ce43d2bf65b224ffb576aed30a92be7,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+md5,7ac09d9091d0ea3c9ebd9369a10bb84b,APT36 (aka Transparent Tribe),hunting/2026-12-16.md,https://x.com/Cyberteam008/status/2133033243243126955
+domain,trycloudflare[.]com,NemesIIS CVE-2026-142748,hunting/2026-12-16.md,https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+ip,8[.]218[.]74[.]86:443,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+ip,47[.]84[.]27[.]47:443,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+other,0xb743A11c88E1fb1eCa7581EC1D25618c70a73Ea2,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,b2d2d07556b38e5154d8d09cfb92f288eb8ae97a4c85a5ff879a04d46c2ae715,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,e121ebf0e6f1fcfca80da321730458bf29064fed77917ff19d40edf8396f2e28,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,c3ea345dfacace71148a5c6095ff598adcd2a6da3e430e5d8559f500a46dc6e3,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,23458ca4c2aa49bbfc8a41bb88c8693fcd07a780a83f17c3000b2d13d407e678,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,e20f48e098984796ce4d28c1f77a18ac4af50413d7e4ba5dd4aa8d2bc7f7de34,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,e50aa41ad9e21d8c68907463a4e282202a0186216960f92dd429acd2f055c830,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,24628e95c39c1338e1cf1152352dbbb756f15b482f8fd3cba71203b051d15e1c,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+sha256,a150614db8802e3700db945c42f7e9c2fb03cfdcbea7854b0b072a2e35a11b77,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+domain,polygon-bor-rpc[.]publicnode[.]com,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+domain,polygon[.]gateway[.]tenderly[.]co,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+domain,polygon[.]api[.]onfinality[.]io,Signed-profiler side-load ISOs pull a ValleyRAT,hunting/2026-12-16.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+other,0xf8a900Db50b3331be6B768bA460BB59f3E40C344,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+url,hxxp://91[.]108[.]240[.]156:3000/app[.]js,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+domain,vault88x[.]secure-efficient2[.]su,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,91[.]108[.]240[.]156,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,107[.]189[.]16[.]215,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,107[.]189[.]27[.]46,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,107[.]189[.]27[.]233,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,178[.]16[.]54[.]222,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,193[.]57[.]9[.]17,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,193[.]57[.]9[.]155,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,216[.]126[.]231[.]122,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,158[.]173[.]51[.]187,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696,16 typosquatted Open VSX Solidity extensions,hunting/2026-12-16.md,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+domain,d26sgldutjtny4[.]cloudfront[.]net,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+domain,d35htktbyt7nxc[.]cloudfront[.]net,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+domain,d19v1tntmz2i98[.]cloudfront[.]net,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+domain,d39xdw70idetkz[.]cloudfront[.]net,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+domain,sec-journalists-customize-engines[.]trycloudflare[.]com,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,178[.]128[.]208[.]35,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,157[.]20[.]104[.]111,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,157[.]20[.]104[.]120,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,157[.]20[.]105[.]98,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,157[.]20[.]105[.]100,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,157[.]20[.]105[.]107,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,13[.]250[.]45[.]121,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+ip,45[.]76[.]191[.]94,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+url,hxxps://github[.]com/RonaldCMalcolm1983/staticPage,Pendlock,hunting/2026-12-16.md,https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research
+domain,ftkcore[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,allhealthiness[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,betterofhealth[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,focustohealth[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,healthsafetybuddy[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,healthspendnews[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,hawaiihealthspaking[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,healthdepart[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+domain,healthinformwiki[.]com,VZLoader / TunnelVX,hunting/2026-12-16.md,https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+ip,85[.]137[.]49[.]94,Suspected AI pentest agent exploits the NetScaler SVM auth bypass,hunting/2026-12-16.md,https://x.com/DefusedCyber/status/2132782908788060634
+ip,152[.]53[.]210[.]160,Fingerprinting agentic offensive frameworks on the wire,hunting/2026-12-16.md,https://hunt.io/blog/hunting-ai-offensive-frameworks
+ip,142[.]93[.]66[.]25,Fingerprinting agentic offensive frameworks on the wire,hunting/2026-12-16.md,https://hunt.io/blog/hunting-ai-offensive-frameworks
+ip,213[.]202[.]230[.]191,Fingerprinting agentic offensive frameworks on the wire,hunting/2026-12-16.md,https://hunt.io/blog/hunting-ai-offensive-frameworks
+ip,82[.]29[.]53[.]133:80,Fingerprinting agentic offensive frameworks on the wire,hunting/2026-12-16.md,https://hunt.io/blog/hunting-ai-offensive-frameworks
+ip,51[.]79[.]89[.]198:8000,Fingerprinting agentic offensive frameworks on the wire,hunting/2026-12-16.md,https://hunt.io/blog/hunting-ai-offensive-frameworks
+ip,91[.]213[.]189[.]7,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,156[.]234[.]100[.]66,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,185[.]233[.]166[.]156,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,194[.]165[.]16[.]156,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,178[.]83[.]164[.]171:8089,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,5[.]180[.]31[.]24:9999,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,64[.]20[.]37[.]252,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,204[.]0[.]58[.]187:19443,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,199[.]233[.]217[.]13,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,199[.]233[.]217[.]23,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,201[.]51[.]30[.]166:80,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,2[.]27[.]5[.]5:8888,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,221[.]121[.]2[.]177,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,124[.]221[.]46[.]164,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,147[.]45[.]116[.]31,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,47[.]94[.]191[.]186,NemesIIS operator open directories,hunting/2026-12-16.md,https://hunt.io/blog/nemesiis-cve-2026-142748-exploitation-open-directories
+ip,45[.]178[.]181[.]182:4444,Kaido RAT card-skimming open directory,hunting/2026-12-16.md,https://x.com/akaclandestine/status/2133111361693454798
+domain,skim[.]45-178-181-182[.]nip[.]io,Kaido RAT card-skimming open directory,hunting/2026-12-16.md,https://x.com/akaclandestine/status/2133111361693454798
+md5,9d78219e35807875666e57ec00d94f92,Lunex Stealer sample and C2,hunting/2026-12-16.md,https://x.com/suyog41/status/2133078513548697889
+ip,195[.]58[.]146[.]233,Lunex Stealer sample and C2,hunting/2026-12-16.md,https://x.com/suyog41/status/2133078513548697889
+ip,46[.]8[.]102[.]144,Live infrastructure from today's entries,hunting/2026-12-16.md,
+ip,8[.]218[.]74[.]86,Live infrastructure from today's entries,hunting/2026-12-16.md,
+ip,47[.]84[.]27[.]47,Live infrastructure from today's entries,hunting/2026-12-16.md,

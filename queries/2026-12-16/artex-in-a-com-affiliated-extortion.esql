@@ -1,0 +1,16 @@
+// Hunt: ARTEX in a Com-affiliated extortion intrusion
+// Query: ARTEX api-recon user agents hitting your apps, with per-source path counts.
+// Date: 2026-12-16
+// ATT&CK: T1595.002, T1595.003, T1590, T1566.004, T1656, T1657
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
+// Source: https://x.com/Unit42_Intel/status/2132908568378519805
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE user_agent.original IN ("Mozilla/5.0 (spa-api-recon)", "Mozilla/5.0 (spa-api-recon spider)", "Mozilla/5.0 (artex-recon)")
+   OR (user_agent.original == "python-requests/2.34.2" AND http.response.status_code IN (401, 403, 404))
+| STATS requests = COUNT(*), distinct_paths = COUNT_DISTINCT(url.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), uas = VALUES(user_agent.original) BY source.ip, destination.domain
+| WHERE requests >= 5
+| SORT requests DESC

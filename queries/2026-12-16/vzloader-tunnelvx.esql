@@ -1,0 +1,19 @@
+// Hunt: VZLoader / TunnelVX
+// Query: The ADEncryptService install, the task names and launch arguments, and VZLoader domains in DNS or proxy data (look back to May 2026).
+// Date: 2026-12-16
+// ATT&CK: T1583.008, T1036.005, T1574.002, T1053.005, T1564.003, T1071.004, T1568, T1071.001, T1059, T1087.002, T1555.004, T1558, T1528, T1550.001
+// Source: https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/
+// Source: https://x.com/MalwareTechBlog/status/2132907158065053869
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-05-01T00:00:00Z"
+| EVAL pn = TO_LOWER(process.name), cmd = TO_LOWER(process.command_line), q = TO_LOWER(dns.question.name), d = TO_LOWER(url.domain)
+| WHERE (pn == "adencrypt_gui.exe" AND (cmd LIKE "*--check*" OR cmd LIKE "*--update*" OR cmd LIKE "*--validate*" OR TO_LOWER(process.executable) LIKE "*adencryptservice*"))
+   OR TO_LOWER(file.path) LIKE "*programdata?accessdata?ftk imager?adencryptservice*"
+   OR (pn == "schtasks.exe" AND (cmd LIKE "*adforensic*" OR cmd LIKE "*adserviceupdatechecker*"))
+   OR q IN ("ftkcore.com", "allhealthiness.com", "focustohealth.com", "healthspendnews.com", "healthdepart.com", "betterofhealth.com", "healthsafetybuddy.com", "hawaiihealthspaking.com", "healthinformwiki.com")
+   OR d IN ("ftkcore.com", "betterofhealth.com", "healthsafetybuddy.com", "hawaiihealthspaking.com", "healthinformwiki.com")
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, process.executable, file.path, dns.question.name, url.full
+| SORT @timestamp ASC

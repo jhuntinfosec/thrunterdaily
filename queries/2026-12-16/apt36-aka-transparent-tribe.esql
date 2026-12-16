@@ -1,0 +1,16 @@
+// Hunt: APT36 (aka Transparent Tribe)
+// Query: The ISO/LNK/batch chain and Crimson C2 on high ports.
+// Date: 2026-12-16
+// ATT&CK: T1566.001, T1553.005, T1204.002, T1059.003, T1036.007, T1571, T1071.001
+// Source: https://x.com/Cyberteam008/status/2133033243243126955
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE CIDR_MATCH(destination.ip, "38.247.134.161/32", "93.127.130.217/32")
+   OR file.hash.md5 IN ("c7c67ef29dba7b827cfa77c513def2a4", "cd813c8547b6653cb62fedd3375ba38d", "6bb70a559cbef6edfca05efe6c5c8576", "502de9f86decef1f9f0dbc01cb16d376", "5ce43d2bf65b224ffb576aed30a92be7", "7ac09d9091d0ea3c9ebd9369a10bb84b")
+   OR process.hash.md5 IN ("502de9f86decef1f9f0dbc01cb16d376", "7ac09d9091d0ea3c9ebd9369a10bb84b")
+   OR (TO_LOWER(process.name) == "cmd.exe" AND TO_LOWER(process.command_line) LIKE "*officefiles.bat*")
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, destination.ip, destination.port, file.path, file.hash.md5
+| SORT @timestamp ASC

@@ -1,0 +1,26 @@
+// Hunt: Signed-profiler side-load ISOs pull a ValleyRAT
+// Query: Non-browser Polygon RPC lookups, DoH rotation from explorer or RuntimeBroker, EdgeUpdate persistence and the published hashes.
+// Date: 2026-12-16
+// ATT&CK: T1566.003, T1553.005, T1574.002, T1036.005, T1027.001, T1562.001, T1106, T1102, T1055, T1071.004, T1572, T1547.001
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-Side-loading-activity-for-blockchain-staged-loader.txt
+// Source: https://x.com/Unit42_Intel/status/2132945557974823234
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL pn = TO_LOWER(process.name), q = TO_LOWER(dns.question.name), fpath = TO_LOWER(file.path)
+| WHERE file.hash.sha256 IN ("b2d2d07556b38e5154d8d09cfb92f288eb8ae97a4c85a5ff879a04d46c2ae715", "e121ebf0e6f1fcfca80da321730458bf29064fed77917ff19d40edf8396f2e28",
+       "c3ea345dfacace71148a5c6095ff598adcd2a6da3e430e5d8559f500a46dc6e3", "23458ca4c2aa49bbfc8a41bb88c8693fcd07a780a83f17c3000b2d13d407e678",
+       "e20f48e098984796ce4d28c1f77a18ac4af50413d7e4ba5dd4aa8d2bc7f7de34", "e50aa41ad9e21d8c68907463a4e282202a0186216960f92dd429acd2f055c830",
+       "24628e95c39c1338e1cf1152352dbbb756f15b482f8fd3cba71203b051d15e1c")
+   OR dll.hash.sha256 IN ("b2d2d07556b38e5154d8d09cfb92f288eb8ae97a4c85a5ff879a04d46c2ae715", "e121ebf0e6f1fcfca80da321730458bf29064fed77917ff19d40edf8396f2e28",
+       "c3ea345dfacace71148a5c6095ff598adcd2a6da3e430e5d8559f500a46dc6e3", "23458ca4c2aa49bbfc8a41bb88c8693fcd07a780a83f17c3000b2d13d407e678")
+   OR CIDR_MATCH(destination.ip, "8.218.74.86/32", "47.84.27.47/32")
+   OR (q IN ("polygon-bor-rpc.publicnode.com", "polygon.gateway.tenderly.co", "polygon.api.onfinality.io")
+       AND NOT pn IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe"))
+   OR (q IN ("cloudflare-dns.com", "dns.google", "doh.pub", "dns.alidns.com") AND pn IN ("explorer.exe", "runtimebroker.exe"))
+   OR (fpath LIKE "*programdata?edgeupdate?*" AND (fpath LIKE "*vspmsg.dll" OR fpath LIKE "*config.log"))
+   OR (TO_LOWER(registry.path) LIKE "*currentversion?run?microsoftupdate")
+| KEEP @timestamp, host.name, process.name, process.executable, dns.question.name, destination.ip, file.path, file.hash.sha256, registry.data.strings
+| SORT @timestamp ASC

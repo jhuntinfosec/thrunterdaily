@@ -1,0 +1,16 @@
+// Hunt: Fingerprinting agentic offensive frameworks on the wire
+// Query: Egress TLS sessions presenting AOF default certificates, and outbound connections to the AOF hosts and console ports (Packetbeat, Zeek or Network Packet Capture TLS fields).
+// Date: 2026-12-16
+// ATT&CK: T1588.007, T1587.001, T1583.003, T1071.001
+// Source: https://hunt.io/blog/hunting-ai-offensive-frameworks
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE tls.server.x509.subject.common_name == "CyberStrikeAI" OR tls.server.x509.issuer.common_name == "CyberStrikeAI"
+   OR tls.server.x509.issuer.common_name == "PentAGI CA"
+   OR CIDR_MATCH(destination.ip, "152.53.210.160/32", "142.93.66.25/32", "213.202.230.191/32", "82.29.53.133/32", "51.79.89.198/32")
+   OR (destination.port IN (6869, 8787) AND NOT CIDR_MATCH(destination.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
+| STATS sessions = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), ports = VALUES(destination.port) BY source.ip, destination.ip, tls.server.x509.issuer.common_name
+| SORT sessions DESC

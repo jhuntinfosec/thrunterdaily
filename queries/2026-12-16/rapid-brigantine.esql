@@ -1,0 +1,20 @@
+// Hunt: Rapid Brigantine
+// Query: The TerminalFix paste chain, backup-vendor staging folders, the Python tunnel and hive exfil (Elastic Defend).
+// Date: 2026-12-16
+// ATT&CK: T1204.004, T1059.001, T1564.003, T1574.002, T1027.013, T1001.002, T1102.001, T1547.001, T1053.005, T1564.001, T1036.005, T1113, T1548.002, T1003.002, T1003.004, T1567, T1572, T1550.002, T1021.002, T1021.006, T1021.001, T1070.003, T1562.001
+// Source: https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+// Source: https://www.huntress.com/blog/inside-lorem-ipsum-loader
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start" AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line), pn = TO_LOWER(process.name), ppn = TO_LOWER(process.parent.name)
+| WHERE (pn == "conhost.exe" AND cmd LIKE "*--headless*" AND (cmd LIKE "*iwr*" OR cmd LIKE "*invoke-webrequest*" OR cmd LIKE "*get_verify*"))
+   OR (ppn == "windowsterminal.exe" AND pn IN ("powershell.exe", "pwsh.exe") AND (cmd LIKE "*get_verify*" OR cmd LIKE "*cloudflare id*" OR cmd LIKE "*invoke-webrequest*"))
+   OR (pn == "attrib.exe" AND cmd LIKE "*+h*" AND (cmd LIKE "*arcserveudp*" OR cmd LIKE "*commvaultcompletebackup*" OR cmd LIKE "*azurerecoveryservices*" OR cmd LIKE "*veritasaltarecoveryvault*"))
+   OR (pn == "pythonw.exe" AND cmd LIKE "*client.py*" AND cmd LIKE "*--uuid*")
+   OR (pn == "curl.exe" AND cmd LIKE "*qurl.sh*")
+   OR (pn == "bin.exe" AND process.code_signature.trusted == true AND (process.executable LIKE "*ProgramData*" OR process.executable RLIKE ".*\\\\[0-9]{3}\\\\bin\\.exe"))
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line, process.executable
+| SORT @timestamp ASC

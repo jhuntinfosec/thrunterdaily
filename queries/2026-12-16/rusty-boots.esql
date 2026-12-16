@@ -1,0 +1,19 @@
+// Hunt: Rusty Boots (suspected Iran-aligned; new ESET designation)
+// Query: RandReaper artifacts, raw-disk or boot-file writes by non-servicing processes, and the wallpaper drop. Also verify Secure Boot is on across the fleet.
+// Date: 2026-12-16
+// ATT&CK: T1542.003, T1082, T1120, T1491.001, T1561.001
+// Source: https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 180 days AND host.os.type == "windows"
+| EVAL fname = TO_LOWER(file.name), pn = TO_LOWER(process.name), fpath = TO_LOWER(file.path)
+| WHERE fname IN ("uefi_eraser.efi", "outlook_installer.exe") OR pn == "outlook_installer.exe"
+   OR file.hash.sha1 IN ("eed5dd20ba44c51d284a76604c30a731b0907b01", "f0900a55abbc0ceaca9954127bc3ba60309ad3c6")
+   OR process.hash.sha1 IN ("eed5dd20ba44c51d284a76604c30a731b0907b01", "f0900a55abbc0ceaca9954127bc3ba60309ad3c6")
+   OR (fpath LIKE "*temp*received_file.png")
+   OR (event.category == "file" AND fname IN ("bootx64.efi", "bootmgfw.efi") AND event.type IN ("change", "creation")
+       AND NOT pn IN ("svchost.exe", "trustedinstaller.exe", "tiworker.exe", "bcdboot.exe", "system"))
+| KEEP @timestamp, host.name, user.name, event.category, event.action, process.name, process.executable, file.path, file.hash.sha1
+| SORT @timestamp ASC

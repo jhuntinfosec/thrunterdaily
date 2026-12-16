@@ -1,0 +1,24 @@
+// Hunt: Rapid Brigantine
+// Query: Loader and C2 IOCs across DNS, proxy, file and library telemetry, plus the eight-digit task-file pattern.
+// Date: 2026-12-16
+// ATT&CK: T1204.004, T1059.001, T1564.003, T1574.002, T1027.013, T1001.002, T1102.001, T1547.001, T1053.005, T1564.001, T1036.005, T1113, T1548.002, T1003.002, T1003.004, T1567, T1572, T1550.002, T1021.002, T1021.006, T1021.001, T1070.003, T1562.001
+// Source: https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion
+// Source: https://www.huntress.com/blog/inside-lorem-ipsum-loader
+// Briefing: hunting/2026-12-16.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-09-01T00:00:00Z"
+| EVAL q = TO_LOWER(dns.question.name), d = TO_LOWER(url.domain), fname = TO_LOWER(file.name)
+| WHERE q IN ("cloudredirect.online", "externalfavicons.online", "fetchcatimages.online", "yellow-tree.online", "greenpark-lake.com", "forest-pet.com", "qurl.sh")
+   OR d IN ("cloudredirect.online", "externalfavicons.online", "fetchcatimages.online", "yellow-tree.online", "greenpark-lake.com", "forest-pet.com", "qurl.sh")
+   OR CIDR_MATCH(destination.ip, "45.86.231.4/32")
+   OR file.hash.sha256 IN ("07e74d98e8f3e5e6757d537bb3d0a8fd3410f8956d3b20b561f56b3c166d9b45", "529ea16a0610324923f2eee1463ce7634e7d3d9bbcad5911bb622af96f432367",
+       "0e75b3da134986cc28ba474d7da0801ab7f667e2dcdb7f17ab3057cff7cd9ea3", "55dcbc51704a4267a704188e1327ca1116a3a1dda4129f605e87f3bcb89d7ee8",
+       "9440b191b4bcf4e8e37d1888a7dac6bb5df4f6b32fc43974a7b1d27d2f3d6d92", "b5775fbfaada7c99403ea7c4c44ae1f737353e16d4e52928c291aae38547070b")
+   OR dll.hash.sha256 IN ("07e74d98e8f3e5e6757d537bb3d0a8fd3410f8956d3b20b561f56b3c166d9b45", "55dcbc51704a4267a704188e1327ca1116a3a1dda4129f605e87f3bcb89d7ee8",
+       "9440b191b4bcf4e8e37d1888a7dac6bb5df4f6b32fc43974a7b1d27d2f3d6d92", "b5775fbfaada7c99403ea7c4c44ae1f737353e16d4e52928c291aae38547070b")
+   OR TO_LOWER(url.path) LIKE "/photo/upload/office/*" OR TO_LOWER(url.path) == "/get_verify"
+   OR fname RLIKE "[0-7]{8}\\.(txt|bat|txt\\.ps1)"
+| KEEP @timestamp, host.name, process.name, dns.question.name, url.full, destination.ip, file.path, file.hash.sha256, dll.name
+| SORT @timestamp ASC
