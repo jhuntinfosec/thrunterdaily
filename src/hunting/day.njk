@@ -7,9 +7,9 @@ permalink: "/hunting/{{ briefing.date }}/"
 layout: layouts/base.njk
 nav: hunting
 eleventyComputed:
-  title: "{{ briefing.title }}"
+  title: "{{ briefing.title | safe }}"
   editionDate: "{{ briefing.date }}"
-  description: "{{ briefing.topline or briefing.title }}"
+  description: "{{ (briefing.topline or briefing.title) | safe }}"
 ---
 <article class="briefing briefing--hunting" data-pagefind-body>
   <header class="briefing-header">

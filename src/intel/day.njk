@@ -7,9 +7,9 @@ permalink: "/intel/{{ briefing.date }}/"
 layout: layouts/base.njk
 nav: intel
 eleventyComputed:
-  title: "{{ briefing.title }}"
+  title: "{{ briefing.title | safe }}"
   editionDate: "{{ briefing.date }}"
-  description: "{{ briefing.topline or briefing.title }}"
+  description: "{{ (briefing.topline or briefing.title) | safe }}"
 ---
 <article class="briefing briefing--intel" data-pagefind-body>
   <header class="briefing-header">
