@@ -1,0 +1,19 @@
+// Hunt: Pickle payloads in the wild
+// Query: Python processes (ML notebooks, training jobs, model loaders) spawning shells or opening connections to the published hosts, plus the miner drop path.
+// Date: 2026-12-17
+// ATT&CK: T1195.001, T1059.006, T1059.004, T1059.001, T1204.002, T1620, T1105, T1496, T1071.001
+// Source: https://securelist.com/python-pickle-exploitation/122317/
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-11-01T00:00:00Z"
+| EVAL ppn = TO_LOWER(process.parent.name), pn = TO_LOWER(process.name)
+| WHERE CIDR_MATCH(destination.ip, "136.243.156.120/32", "136.243.156.104/32", "128.204.218.63/32", "91.185.189.19/32", "192.248.1.167/32",
+       "125.34.198.147/32", "114.116.227.194/32", "47.105.186.146/32", "20.239.69.211/32", "47.112.242.70/32", "42.193.97.228/32",
+       "8.140.31.4/32", "49.234.67.167/32", "5.78.73.122/32", "43.156.213.200/32", "217.76.63.67/32", "155.94.155.111/32")
+   OR TO_LOWER(dns.question.name) IN ("eozlys11waso3oz.m.pipedream.net", "tog.re", "xj39k2update.pythonanywhere.com")
+   OR file.path == "/tmp/.9qi7xr"
+   OR (ppn LIKE "python*" AND pn IN ("sh", "bash", "dash", "powershell.exe", "pwsh.exe") AND event.type == "start")
+| KEEP @timestamp, host.name, process.parent.command_line, process.command_line, destination.ip, destination.port, dns.question.name, file.path
+| SORT @timestamp ASC

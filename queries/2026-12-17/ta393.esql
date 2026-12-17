@@ -1,0 +1,16 @@
+// Hunt: TA393
+// Query: Clicks, DNS and mail from TA393 infrastructure, plus Entra sign-ins that follow a visit to one of these domains.
+// Date: 2026-12-17
+// ATT&CK: T1598.003, T1566.002, T1557, T1539, T1111, T1204.001, T1583.001, T1585.002, T1036, T1098.005
+// Source: https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2025-11-01T00:00:00Z"
+| EVAL q = TO_LOWER(COALESCE(dns.question.name, url.domain, destination.domain, ""))
+| WHERE q RLIKE """(.*\.)?(authinc\.help|defaults\.site|idstatus\.co|defaultsync\.cloud|alertinfo\.co|defaultaccess\.com|updates\.onl|msidweb\.com|web-signal\.org|com-ar\.re|mfadata\.cc|webqr\.org|appuser\.online|dashboards\.onl|oauthsync\.link|msliteonline\.com|msupdate\.co|psecure\.online|uaemissions\.com|digitaleid\.ae|emails\.media|msenonline\.live|visituae\.events|mediamail\.news|joinwebmeeting\.com|publish\.email|uaetoun\.org)"""
+   OR email.from.address == "emiliamuller2025@outlook.com"
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), users = VALUES(user.name), domains = VALUES(q)
+    BY host.name, source.ip
+| SORT first_seen ASC

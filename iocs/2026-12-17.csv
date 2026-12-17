@@ -1,0 +1,104 @@
+type,value,context,briefing,source_url
+ip,159[.]26[.]103[.]4,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,159[.]26[.]119[.]4,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,5[.]253[.]204[.]199,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,27[.]100[.]38[.]10,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,45[.]76[.]69[.]213,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,130[.]94[.]122[.]108,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,149[.]102[.]224[.]170,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,176[.]123[.]21[.]248,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,194[.]127[.]166[.]240,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+ip,79[.]127[.]186[.]240,FortiWeb CVE-2026-142383,hunting/2026-12-17.md,https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+url,hxxps://drive[.]idstatus[.]co/Shared-document/Report.pdf,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,authinc[.]help,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,defaults[.]site,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,idstatus[.]co,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,defaultsync[.]cloud,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,alertinfo[.]co,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,defaultaccess[.]com,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,updates[.]onl,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,msidweb[.]com,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,web-signal[.]org,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,com-ar[.]re,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,mfadata[.]cc,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,webqr[.]org,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,appuser[.]online,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,dashboards[.]onl,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,oauthsync[.]link,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,msliteonline[.]com,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,msupdate[.]co,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,psecure[.]online,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,uaemissions[.]com,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,digitaleid[.]ae,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,emails[.]media,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,msenonline[.]live,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,visituae[.]events,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,mediamail[.]news,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,joinwebmeeting[.]com,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,publish[.]email,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+domain,uaetoun[.]org,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+email,emiliamuller2025[@]outlook[.]com,TA393,hunting/2026-12-17.md,https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing
+url,www[.]lowescdn[.]com/mfe/frw_comm_deps/latest/react@18.3.1.js,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+url,hxxps://www[.]topadi[.]com/global-header-footer/search/mh-vendors-1.a9062d7.js,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,topadi[.]com,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+url,hxxps://userway-static[.]s3[.]amazonaws[.]com/widget.js,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+md5,7feb316976a382f48271b72e0ed0b248,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,bigbullmarketing[.]com,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,libgyjka[.]top,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,cdn[.]jsdelivr[.]net,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,userway-static[.]s3[.]amazonaws[.]com,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,liveghotbfg[.]top,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,hgnklghtu[.]top,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+ip,204[.]194[.]50[.]215,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+ip,204[.]194[.]51[.]216,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+ip,104[.]234[.]172[.]128,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,cf72cd591d8985588e4657aea80655a356fa4d9f09ffbe14db951fa1164bb354,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,df3b83beb00c798b5015a2518327c7b2d56da3b06bb2c14808897b50a44e1aef,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,e6f7bbdf1f8433693966cbd234208bb11a5e4bd65e52f0a18ec8121a805b597b,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+domain,turn[.]cloudflare[.]com,WebRTC Magecart,hunting/2026-12-17.md,https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+sha256,fd03cd69a821f19b82f76f6f52cc2f3d13ec9714a6cf5699009644e74934c2cc,HashWhisker,hunting/2026-12-17.md,https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis
+sha1,1fbd0baa66294628952c238dbe029e2a71817a9b,HashWhisker,hunting/2026-12-17.md,https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis
+ip,38[.]60[.]203[.]112:443,HashWhisker,hunting/2026-12-17.md,https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis
+ip,207[.]148[.]122[.]97,HashWhisker,hunting/2026-12-17.md,https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis
+domain,tog[.]re,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,136[.]243[.]156[.]120:53252,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,136[.]243[.]156[.]104:24829/27303,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,128[.]204[.]218[.]63:61844,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,91[.]185[.]189[.]19:61844,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,192[.]248[.]1[.]167:4242/80,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://125[.]34[.]198[.]147/XYFf,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://114[.]116[.]227[.]194:10000/1[.]txt,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://47[.]105[.]186[.]146:8080/shell[.]txt,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://20[.]239[.]69[.]211:8001/test[.]html,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://47[.]112[.]242[.]70/code[.]txt,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://42[.]193[.]97[.]228/shellcode[.]txt,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://8[.]140[.]31[.]4/a[.]html,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://49[.]234[.]67[.]167/,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://5[.]78[.]73[.]122:81/private/bins[.]sh,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,43[.]156[.]213[.]200:8899,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://217[.]76[.]63[.]67:81/private/manager,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxp://155[.]94[.]155[.]111:81/private/manager,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+domain,eozlys11waso3oz[.]m[.]pipedream[.]net,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxps://tog[.]re/shuuush,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+domain,xj39k2update[.]pythonanywhere[.]com,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+md5,24299F5060A6236FF88AB2057F37CCAE,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+md5,78AED7B0705EE345F927D96F0E2C6F81,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+md5,AE1B5A9A2AB8EE6CDD4C6F24F1F4105F,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+md5,ED16139DACE781005041578AE0D760EF,Pickle payloads in the wild,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+url,hxxps://www[.]google[.]com/,Oktos,hunting/2026-12-17.md,https://socradar.io/blog/oktos-agentic-c2-framework/
+sha256,cd568d8bca4a2535654489e9ba91c333e27e508d3350beb3a65620437a553ff8,Oktos,hunting/2026-12-17.md,https://socradar.io/blog/oktos-agentic-c2-framework/
+sha256,380f2e28d1c49e514bdf201deeedd4818fe0167c364ea7b83ea974101c057f1a,Oktos,hunting/2026-12-17.md,https://socradar.io/blog/oktos-agentic-c2-framework/
+sha256,e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d,Oktos,hunting/2026-12-17.md,https://socradar.io/blog/oktos-agentic-c2-framework/
+sha256,d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd,Oktos,hunting/2026-12-17.md,https://socradar.io/blog/oktos-agentic-c2-framework/
+sha256,843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4,Oktos,hunting/2026-12-17.md,https://socradar.io/blog/oktos-agentic-c2-framework/
+ip,136[.]243[.]156[.]120,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,128[.]204[.]218[.]63,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,91[.]185[.]189[.]19,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,192[.]248[.]1[.]167,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,5[.]78[.]73[.]122:81,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,217[.]76[.]63[.]67:81,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/
+ip,155[.]94[.]155[.]111:81,Malicious pickle C2 and staging,hunting/2026-12-17.md,https://securelist.com/python-pickle-exploitation/122317/

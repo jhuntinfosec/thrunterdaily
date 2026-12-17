@@ -1,0 +1,19 @@
+// Hunt: WebRTC Magecart
+// Query: Browsers (including your own checkout synthetic monitors) reaching the loader, control and relay infrastructure, and browsers opening UDP 40000 connections. The UDP 40000 logic applies to the jsDelivr campaign only.
+// Date: 2026-12-17
+// ATT&CK: T1195.002, T1059.007, T1056.003, T1185, T1573.002, T1090.003, T1041, T1027
+// Source: https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+// Source: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+// Source: https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-07T00:00:00Z"
+| EVAL q = TO_LOWER(COALESCE(dns.question.name, url.domain, destination.domain, "")), pn = TO_LOWER(process.name)
+| WHERE q RLIKE """(.*\.)?(topadi\.com|bigbullmarketing\.com|liveghotbfg\.top|libgyjka\.top|hgnklghtu\.top)"""
+   OR q == "userway-static.s3.amazonaws.com"
+   OR CIDR_MATCH(destination.ip, "204.194.50.215/32", "204.194.51.216/32", "104.234.172.128/32")
+   OR (network.transport == "udp" AND destination.port == 40000 AND pn IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "chrome", "firefox"))
+| STATS hits = COUNT(*), first_seen = MIN(@timestamp), hosts = COUNT_DISTINCT(host.name), domains = VALUES(q) BY destination.ip, destination.port
+| SORT first_seen ASC

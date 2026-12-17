@@ -1,0 +1,21 @@
+// Hunt: IOC sweep
+// Query: Hunt (IOC section): one sweep across today's routable network IOCs.
+// Date: 2026-12-17
+// Source: https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis
+// Source: https://socradar.io/blog/oktos-agentic-c2-framework/
+// Source: https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/
+// Source: https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild
+// Source: https://securelist.com/python-pickle-exploitation/122317/
+// Source: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-11-01T00:00:00Z"
+| WHERE CIDR_MATCH(destination.ip, "207.148.122.97/32", "38.60.203.112/32", "136.243.156.120/32", "136.243.156.104/32", "128.204.218.63/32",
+       "91.185.189.19/32", "192.248.1.167/32", "5.78.73.122/32", "217.76.63.67/32", "155.94.155.111/32",
+       "204.194.50.215/32", "204.194.51.216/32", "104.234.172.128/32")
+   OR CIDR_MATCH(source.ip, "159.26.103.4/32", "159.26.119.4/32", "5.253.204.199/32", "27.100.38.10/32", "45.76.69.213/32",
+       "130.94.122.108/32", "149.102.224.170/32", "176.123.21.248/32", "194.127.166.240/32", "79.127.186.240/32")
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), hosts = COUNT_DISTINCT(host.name) BY source.ip, destination.ip, destination.port
+| SORT first_seen ASC

@@ -1,0 +1,20 @@
+// Hunt: Oktos
+// Query: Web servers that dropped the downloaders or agents, and IIS or other web workers spawning LOLBin downloaders.
+// Date: 2026-12-17
+// ATT&CK: T1505.003, T1105, T1059.001, T1218, T1197, T1620, T1562.001, T1027.007, T1071.001, T1001.003, T1090, T1588.002
+// Source: https://socradar.io/blog/oktos-agentic-c2-framework/
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-11-01T00:00:00Z"
+| EVAL ppn = TO_LOWER(process.parent.name), pn = TO_LOWER(process.name), fname = TO_LOWER(file.name)
+| WHERE file.hash.sha256 IN ("cd568d8bca4a2535654489e9ba91c333e27e508d3350beb3a65620437a553ff8", "380f2e28d1c49e514bdf201deeedd4818fe0167c364ea7b83ea974101c057f1a",
+       "e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d", "d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd",
+       "843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4")
+   OR process.hash.sha256 IN ("e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d", "d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd",
+       "843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4")
+   OR (fname IN ("go.aspx", "go3.aspx") AND event.category == "file")
+   OR (ppn == "w3wp.exe" AND pn IN ("certutil.exe", "bitsadmin.exe", "powershell.exe", "curl.exe"))
+| KEEP @timestamp, host.name, event.action, process.parent.name, process.command_line, file.path, file.hash.sha256, process.hash.sha256
+| SORT @timestamp ASC

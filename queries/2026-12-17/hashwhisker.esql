@@ -1,0 +1,18 @@
+// Hunt: HashWhisker
+// Query: The hash, the C2 and open-directory IPs, the config URIs paired with a Linux user agent from Windows hosts, and a settings.exe in Temp making network connections.
+// Date: 2026-12-17
+// ATT&CK: T1106, T1027.007, T1140, T1070.004, T1082, T1016, T1057, T1083, T1018, T1113, T1115, T1056.001, T1005, T1071.001, T1573.001, T1132.001, T1105, T1041
+// Source: https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-11-01T00:00:00Z"
+| EVAL ua = TO_LOWER(user_agent.original), fp = TO_LOWER(process.executable)
+| WHERE file.hash.sha256 == "fd03cd69a821f19b82f76f6f52cc2f3d13ec9714a6cf5699009644e74934c2cc"
+   OR process.hash.sha256 == "fd03cd69a821f19b82f76f6f52cc2f3d13ec9714a6cf5699009644e74934c2cc"
+   OR CIDR_MATCH(destination.ip, "38.60.203.112/32", "207.148.122.97/32")
+   OR (url.path IN ("/api/resource/1", "/api/resource/2/actions") AND ua LIKE "*linux*" AND host.os.type == "windows")
+   OR (fp LIKE "*appdata?local?temp?settings.exe" AND event.category == "network")
+| KEEP @timestamp, host.name, process.executable, process.hash.sha256, destination.ip, destination.port, url.path, user_agent.original
+| SORT @timestamp ASC

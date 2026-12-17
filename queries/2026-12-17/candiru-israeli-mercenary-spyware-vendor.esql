@@ -1,0 +1,14 @@
+// Hunt: Candiru (Israeli mercenary spyware vendor)
+// Query: There are no IOCs, so this is exposure only. Find managed Android devices with WeChat (com.tencent.mm) older than the 8.0.80 family in MDM or app-inventory data shipped to Elastic, and prioritize travelers to the countries above.
+// Date: 2026-12-17
+// ATT&CK: T1658, T1404, T1636, T1437.001
+// Source: https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/
+// Briefing: hunting/2026-12-17.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE package.name == "com.tencent.mm" OR TO_LOWER(package.name) == "wechat"
+| STATS last_seen = MAX(@timestamp) BY host.name, user.name, package.version
+| SORT package.version ASC
+// review anything below the 8.0.80 release family
