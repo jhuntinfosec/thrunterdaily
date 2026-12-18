@@ -1,0 +1,22 @@
+// Hunt: Mooncrack
+// Query: LiteLLM and MCP management or test routes reached from outside, IMDS-pointed connection tests, the listener path and UA, plus shells spawned by the gateway process. api_base may only be visible if you log request bodies.
+// Date: 2026-12-18
+// ATT&CK: T1595.002, T1110.001, T1190, T1552.005, T1059.006, T1552.001, T1528, T1213
+// Source: https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-10-01T00:00:00Z"
+| EVAL p = TO_LOWER(url.path), q = TO_LOWER(url.query), ua = TO_LOWER(user_agent.original), pcmd = TO_LOWER(process.parent.command_line)
+| WHERE CIDR_MATCH(source.ip, "192.255.229.92/32") OR CIDR_MATCH(destination.ip, "192.255.229.92/32")
+   OR ua == "python/3.12 aiohttp/3.14.4"
+   OR p LIKE "*/litellm-rce*"
+   OR (p == "/health/test_connection" AND q LIKE "*169.254.169.254*")
+   OR (p IN ("/mcp/tools/call", "/mcp/tools/test", "/key/list", "/config", "/actuator/env", "/.git/config")
+       AND NOT CIDR_MATCH(source.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
+   OR (event.category == "process" AND event.type == "start" AND pcmd LIKE "*litellm*"
+       AND process.name IN ("sh", "bash", "dash", "curl", "wget"))
+| STATS hits = COUNT(*), paths = VALUES(url.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+        BY source.ip, user_agent.original, host.name
+| SORT first_seen ASC

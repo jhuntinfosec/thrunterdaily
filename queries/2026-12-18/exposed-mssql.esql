@@ -1,0 +1,21 @@
+// Hunt: Exposed MSSQL
+// Query: unusual sqlservr.exe children, MSSQL DATA-folder executables and DLLs, the SQL audit event IDs, and the IOCs.
+// Date: 2026-12-18
+// ATT&CK: T1110.001, T1505.001, T1059.003, T1059.001, T1105, T1053.005, T1036.003, T1046, T1620, T1496, T1070.004
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-17-attack-on-exposed-MSSQL-server.txt
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-11-01T00:00:00Z"
+| EVAL exe = TO_LOWER(process.executable), fp = TO_LOWER(file.path), q = TO_LOWER(dns.question.name)
+| WHERE (event.category == "process" AND process.parent.name == "sqlservr.exe"
+         AND (exe LIKE "*?mssql?data?*" OR process.name IN ("jvk2.exe", "jvld7.exe", "_avp.exe", "curl.exe")))
+   OR (event.category == "file" AND fp LIKE "*?mssql?data?*" AND file.extension IN ("dll", "exe", "bin"))
+   OR (winlog.event_id IN ("2590", "33090", "8128") AND winlog.provider_name LIKE "MSSQL*")
+   OR fp LIKE "c:?users?public?sl?*"
+   OR q LIKE "*hfgjjkrewjk.com" OR CIDR_MATCH(destination.ip, "130.94.16.173/32")
+   OR process.hash.sha256 IN ("a2061c349aab6cc6d48f11548ec78621772420d64959f06040634ff46e2152bd", "4cb0f5f5d1187319da491c4f1efb6b835057c2dda416f033d87d233ab3418383",
+        "aef97304fe4fb1a77861711ea4ad2a869496515820e37e30a886c6edf91e7fdc", "bfdc4f1d759cfed6a234791a254e6233cf1622298f2ec323e8d56525ccc88461")
+| KEEP @timestamp, host.name, event.category, process.parent.name, process.executable, process.command_line, file.path, winlog.event_id, message
+| SORT @timestamp ASC

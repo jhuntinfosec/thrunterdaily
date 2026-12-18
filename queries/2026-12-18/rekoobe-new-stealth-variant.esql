@@ -1,0 +1,23 @@
+// Hunt: Rekoobe, new stealth variant
+// Query: hashes, C2, the source-port iptables trick, inbound connections on the bind ports, and single-argument processes whose argv[0] isn't their real name.
+// Date: 2026-12-18
+// ATT&CK: T1059.004, T1036.011, T1564.011, T1027.013, T1140, T1685, T1690, T1573.001, T1571, T1041
+// Source: https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days AND host.os.type == "linux"
+| EVAL cmd = TO_LOWER(process.command_line), a0 = MV_FIRST(process.args)
+| WHERE process.hash.sha1 IN ("b1862e1f31e79fa2388da314f50146761e3a7b64", "95cac022787ff610c593d4cf5f903e49f3e4d1da", "284e8a0b6b8d5bd7fd657fbe011137914ec1fb61",
+        "517a4f1c197b1c757df23a57b85562dd07e13d4e", "3f6f9c376c6049131374aaaf2518c91db28501a8", "a7a1b6191ca1c39111bc6381e2c9003d38918bcf",
+        "86ac9177d8cd0bd02b4a3b010a528c8f4db9d586", "254fb4f4ebb48d779dad37c672e26a6b9a67bbf8", "ebb9f634ae7fec9b4627b7d33479ea802454e661",
+        "2c659f552f54428dc6bc8c7212741e897344b7a0", "6f01cd49c559ff36f86ddb79d1833f591f81c9ea")
+   OR CIDR_MATCH(destination.ip, "194.233.171.63/32", "172.105.131.142/32", "95.179.148.90/32")
+   OR (process.name IN ("iptables", "iptables-nft", "iptables-legacy") AND cmd LIKE "*--sport 1007:1010*")
+   OR (event.action == "connection_accepted" AND destination.port IN (35895, 8958, 49413, 7110, 4040))
+   OR (event.category == "process" AND event.type == "start" AND process.args_count == 1
+       AND a0 IN ("iscsistatd", "rpcbin", "dmisp", "picl", "nsc", "nscd", "rpcbind", "/sbin/auditd")
+       AND NOT process.executable IN ("/usr/sbin/nscd", "/usr/sbin/rpcbind", "/sbin/rpcbind", "/sbin/auditd", "/usr/sbin/auditd"))
+| KEEP @timestamp, host.name, event.action, process.executable, process.args, process.command_line, destination.ip, destination.port
+| SORT @timestamp DESC

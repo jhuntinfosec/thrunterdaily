@@ -1,0 +1,25 @@
+// Hunt: IOC sweep
+// Query: Hunt (IOC section): one sweep across today's routable network IOCs and domains.
+// Date: 2026-12-18
+// Source: https://1password.com/blog/security-incident-technical-analysis-nov-2026
+// Source: https://www.ic3.gov/PSA/2026/PSA261217
+// Source: https://ti.qianxin.com/blog/articles/lazarus--peration-goldpan-en/
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-17-attack-on-exposed-MSSQL-server.txt
+// Source: https://www.fortinet.com/blog/threat-research/from-edge-device-to-backdoor-inside-multi-architecture-vshell-campaign
+// Source: https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/
+// Source: https://safedep.io/blog/raster-svg-npm-svg-dropper
+// Source: https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-07-01T00:00:00Z"
+| EVAL q = TO_LOWER(dns.question.name)
+| WHERE CIDR_MATCH(destination.ip, "130.94.16.173/32", "5.161.217.124/32", "194.233.171.63/32", "172.105.131.142/32",
+                   "95.179.148.90/32", "192.255.229.92/32", "45.155.39.82/32")
+   OR CIDR_MATCH(source.ip, "192.255.229.92/32", "45.155.39.82/32")
+   OR q LIKE "*hfgjjkrewjk.com" OR q LIKE "*zki.lol" OR q IN ("artxz.lat", "breakingxz.lat")
+   OR q LIKE "*citalab.com" OR q LIKE "*citalab.net"
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), hosts = COUNT_DISTINCT(host.name)
+        BY source.ip, destination.ip, destination.port, dns.question.name
+| SORT first_seen ASC

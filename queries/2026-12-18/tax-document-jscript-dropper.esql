@@ -1,0 +1,21 @@
+// Hunt: Tax-document JScript dropper
+// Query: the whole chain, from wscript out of a ZIP to SchemaSync artifacts, the CurVer hijack and silent hidden MSI installs.
+// Date: 2026-12-18
+// ATT&CK: T1566.001, T1204.002, T1059.007, T1105, T1053.005, T1547.001, T1548.002, T1218.007, T1219, T1036.005
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-17-JScript-dropper-leads-to-RMM-software.txt
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-11-15T00:00:00Z" AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line), fp = TO_LOWER(file.path), rp = TO_LOWER(registry.path)
+| WHERE (process.name == "wscript.exe" AND (cmd LIKE "*.zip?*.js*" OR cmd LIKE "*.zip?*.wsf*" OR cmd LIKE "*componentcache?schemasync*"))
+   OR fp LIKE "*componentcache?schemasync?*"
+   OR rp LIKE "*currentversion?run?workspacecatalogsync_*" OR rp LIKE "*currentversion?run?schemaindexbroker_*"
+   OR rp LIKE "*classes?ms-settings?curver*"
+   OR (process.name == "msiexec.exe" AND cmd LIKE "*arpsystemcomponent=1*")
+   OR file.hash.sha256 IN ("a88d95f92ab0507ff9d83eb12ae8af0fc4d602ce150200d3849f52c55e726fd1", "0fb78a18f750a0c3565f006bea279f0003280ea79f521b5233a866f73ed0a7b8",
+        "1526a6a75493ff5af09be77c2cfa765465a1f2acb4288fb90d53f7eca822d579", "e16dd747d80343519a83d205191c9cb7d7169fb21453bb566981c91efd1d78ed",
+        "82d3718c9afd821aa8202f85ad694f0c008c6dffdb8d5e4bd34c1c2344cee366", "40f55067089a74db73d58d74ca83e29823b2d2ebc5cc8fdc517f88f9d35174ad")
+| KEEP @timestamp, host.name, user.name, event.category, process.name, process.command_line, file.path, registry.path
+| SORT @timestamp ASC

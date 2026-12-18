@@ -1,0 +1,15 @@
+// Hunt: Orlen
+// Query: Hunt (generic, for energy/OT-adjacent IT): mass file deletion or overwrite by one process in a short window, the wiper-behind-ransomware pattern.
+// Date: 2026-12-18
+// ATT&CK: T1485, T1486, T1490, T1070.001
+// Source: https://www.channelnewsasia.com/business/cyberattack-hits-orlen-gas-trading-plus-czech-and-lithuanian-operations-6723206
+// Source: https://polskieradio24.pl/polska/nowe-informacje-ws-cyberataku-na-orlen-trop-prowadzi-do-moskwy
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 7 days AND host.os.type == "windows" AND event.type IN ("deletion", "change")
+| STATS files = COUNT(*), exts = COUNT_DISTINCT(file.extension), dirs = COUNT_DISTINCT(file.directory)
+        BY host.name, process.executable, window = BUCKET(@timestamp, 5 minutes)
+| WHERE files > 2000 AND dirs > 50
+| SORT files DESC

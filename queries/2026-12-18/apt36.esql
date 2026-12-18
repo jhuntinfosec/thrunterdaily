@@ -1,0 +1,20 @@
+// Hunt: APT36
+// Query: the hash, the headless "updater", and unusual processes in user or public folders resolving the GitHub API.
+// Date: 2026-12-18
+// ATT&CK: T1566.001, T1204.002, T1036.001, T1036.004, T1053.005, T1102.002, T1059.003, T1113, T1082, T1016, T1041
+// Source: https://malspark.com/blog/apt36-rust-backdoor-github-c2/
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-10-01T00:00:00Z" AND host.os.type == "windows"
+| EVAL exe = TO_LOWER(process.executable), cmd = TO_LOWER(process.command_line)
+| WHERE process.hash.sha256 == "7734569bf71867af4e4318e95ad28374c00bd753d89f620caa159b2233749d61"
+   OR file.hash.sha256 == "7734569bf71867af4e4318e95ad28374c00bd753d89f620caa159b2233749d61"
+   OR (TO_LOWER(process.name) == "standaloneupdater.exe" AND cmd LIKE "*--headless*")
+   OR (dns.question.name == "api.github.com"
+       AND (exe LIKE "c:?users?*?appdata?*" OR exe LIKE "c:?users?public?*" OR exe LIKE "*?downloads?*")
+       AND NOT TO_LOWER(process.name) IN ("git.exe", "git-remote-https.exe", "code.exe", "githubdesktop.exe", "gh.exe",
+                                "chrome.exe", "msedge.exe", "firefox.exe", "node.exe", "cursor.exe"))
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), cmds = VALUES(process.command_line) BY host.name, process.executable
+| SORT first_seen ASC

@@ -1,0 +1,20 @@
+// Hunt: DPRK fake coding-interview repos
+// Query: GOLDPAN behavior on dev endpoints (expect some noise from legitimate global npm upgrades): npm CLI rewrite, .npm-ws* artifacts, and the detached node -e "global.i=..." stage.
+// Date: 2026-12-18
+// ATT&CK: T1566.003, T1204.002, T1195.001, T1059.007, T1102.001, T1554, T1059.006, T1555.003, T1555.005, T1005, T1041
+// Source: https://www.ic3.gov/PSA/2026/PSA261217
+// Source: https://ti.qianxin.com/blog/articles/lazarus--peration-goldpan-en/
+// Source: https://github.com/RedDrip7/Operation-GOLDPAN
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 120 days
+| EVAL fp = TO_LOWER(file.path), cmd = TO_LOWER(process.command_line), pcmd = TO_LOWER(process.parent.command_line)
+| WHERE (event.category == "file" AND event.type IN ("creation", "change")
+         AND (fp LIKE "*node_modules?npm?lib?cli.js" OR fp LIKE "*npm?bin?npm-cli.js"
+              OR fp LIKE "*.npm-ws.json" OR fp LIKE "*.npm-ws.pid" OR fp LIKE "*.npm-ws-runner.js"))
+   OR (event.category == "process" AND event.type == "start" AND process.name IN ("node", "node.exe")
+       AND (cmd LIKE "*global.i=*" OR (cmd LIKE "* -e *" AND (pcmd LIKE "*vite*" OR pcmd LIKE "*postcss*"))))
+| KEEP @timestamp, host.name, user.name, event.action, file.path, process.command_line, process.parent.command_line
+| SORT @timestamp DESC

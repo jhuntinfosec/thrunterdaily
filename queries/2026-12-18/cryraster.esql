@@ -1,0 +1,21 @@
+// Hunt: CryRaster
+// Query: package installs, C2, the fake advapi32 drop, and Run or logon-script persistence pointing outside System32.
+// Date: 2026-12-18
+// ATT&CK: T1195.002, T1027.003, T1553.002, T1497, T1059.007, T1055, T1574.001, T1547.001, T1037.001, T1555.003, T1539, T1113, T1125, T1123, T1090, T1041
+// Source: https://safedep.io/blog/raster-svg-npm-svg-dropper
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-17T00:00:00Z"
+| EVAL cmd = TO_LOWER(process.command_line), fp = TO_LOWER(file.path), rp = TO_LOWER(registry.path),
+       rd = COALESCE(TO_LOWER(MV_FIRST(registry.data.strings)), ""), q = TO_LOWER(dns.question.name)
+| WHERE q IN ("breakingxz.lat", "artxz.lat") OR user_agent.original == "CryTunnel/1.0"
+   OR cmd LIKE "*raster-svg*" OR cmd LIKE "*raster-decode*" OR cmd LIKE "*raster-run*"
+   OR fp LIKE "*appdata?local?microsoft?windows?caches?advapi32*.dll" OR fp LIKE "*microsoft?crypto?keys?xd.txt"
+   OR (rp LIKE "*currentversion?run?securityhealthsystray" AND NOT rd LIKE "*system32?securityhealthsystray.exe*")
+   OR rp LIKE "*?environment?userinitmprlogonscript"
+   OR file.hash.sha256 IN ("2d453e6bb605a42dd8e96265b57b20033a08f623ae81a0c1ccab0dd973e91b2f", "2d0f3b843af70d8a8e9a52bd6fbc98c25d7a4130702d04974ea85fc501c98dcb",
+        "1ec69ff66addfeea9f59e602e8bd16c90175505996e52e7feebbef9239c5bf82", "9ad082d9e788f6d7870c72f45e64b789a0e44423927ee6a7a04838bc06fec13d")
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, file.path, registry.path, registry.data.strings, dns.question.name
+| SORT @timestamp ASC

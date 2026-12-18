@@ -1,0 +1,24 @@
+// Hunt: DPRK fake coding-interview repos
+// Query: infrastructure, hashes and repo clones going back to July.
+// Date: 2026-12-18
+// ATT&CK: T1566.003, T1204.002, T1195.001, T1059.007, T1102.001, T1554, T1059.006, T1555.003, T1555.005, T1005, T1041
+// Source: https://www.ic3.gov/PSA/2026/PSA261217
+// Source: https://ti.qianxin.com/blog/articles/lazarus--peration-goldpan-en/
+// Source: https://github.com/RedDrip7/Operation-GOLDPAN
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-07-01T00:00:00Z"
+| EVAL cmd = TO_LOWER(process.command_line), q = TO_LOWER(dns.question.name), ud = TO_LOWER(url.domain)
+| WHERE q LIKE "*citalab.com" OR q LIKE "*citalab.net" OR ud LIKE "*citalab.com" OR ud LIKE "*citalab.net"
+   OR q == "ideal-krill-19.clerk.accounts.dev"
+   OR cmd LIKE "*citalab.*" OR cmd LIKE "*aicryptotrader*" OR cmd LIKE "*aicryptotracker*" OR cmd LIKE "*react-svg-helper-fast*"
+   OR file.hash.sha256 IN ("3c9b341d5ce4c6a0ff3e52c108f3d18f14a840a6377b8aafd7417d447c9a38f3", "26f59436d646535ed8910208d9ca4b6feb99ebc0e6ec72df40f598af8b4c64e7",
+        "b76ef23fd565bcb7ccb650333ac6b01907d4e9dea7cc2417683969ceaf077497", "f4b90555a2a83c0bfc04a1bbfffb5a95093c4aec1751d579180e9920bb2e4339",
+        "066c64b5c20fcde63e0acea7b5b0a97b75cf10bae8f19565476d634d4afdd2f9", "f11fb36e4b17567a318fe527c0d8ea0fcea1cfa9a5cd49381bab2abf9913ee81",
+        "31d1661d9633c9bc825c6739814dc568b761e2426e5c5c4154d95bffc28ee6b1", "948f8acaf5783c4ef93c7884d643db248300b05780562a8e0f9668e260bd37b9",
+        "3f6df462b2d0a69d8edce7d2b2d7e41a733b4c1cd7bd1a1aeeb7a082b7b311f3", "d2699a2bfb0ed1bb412d7fd1545924b99eee1efd4abf9fd5a32e94ea741f7ccb",
+        "cfc4c9a9222671481fe84ec1820e753d100bb352d965c59dfa02c3fd801f9ca9", "f4b31f8ad015db7cc14dea088a0b6a910054d0be5f8e883e84c18b1eebeeda7d")
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, dns.question.name, url.domain, file.path, file.hash.sha256
+| SORT @timestamp ASC

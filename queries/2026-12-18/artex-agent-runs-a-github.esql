@@ -1,0 +1,17 @@
+// Hunt: ARTEX agent runs a GitHub Actions supply-chain attack
+// Query: self-hosted runner registrations nobody planned, and new workflow runs from the same identity shortly after. Pair this with a code search for toJSON(secrets), secrets: inherit in new reusable workflows, and runner labels ending in long numbers.
+// Date: 2026-12-18
+// ATT&CK: T1078, T1677, T1552.001, T1528, T1584, T1588.007
+// Source: https://safedep.io/blog/artex-in-the-wild
+// Briefing: hunting/2026-12-18.md
+// Starting point: tune before use.
+
+FROM logs-github.audit-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE event.action IN ("repo.register_self_hosted_runner", "org.register_self_hosted_runner", "workflows.created_workflow_run")
+| EVAL is_reg = CASE(event.action LIKE "*register_self_hosted_runner", 1, 0),
+       is_run = CASE(event.action == "workflows.created_workflow_run", 1, 0)
+| STATS registrations = SUM(is_reg), runs = SUM(is_run), ips = VALUES(source.ip), first_seen = MIN(@timestamp)
+        BY user.name, day = BUCKET(@timestamp, 1 day)
+| WHERE registrations > 0
+| SORT first_seen DESC
