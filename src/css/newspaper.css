@@ -516,6 +516,72 @@ a:hover {
   column-span: all;
 }
 
+.briefing-body .code-block {
+  position: relative;
+  margin: 0 0 1rem;
+  column-span: all;
+}
+
+.briefing-body .code-block pre {
+  margin: 0;
+  padding-right: 3.25rem;
+  column-span: none;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid rgba(17, 17, 17, 0.25);
+  border-radius: 0;
+  background: var(--newsprint);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.code-copy-btn:hover {
+  background: #fff;
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.code-copy-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  color: var(--ink);
+}
+
+.code-copy-btn.is-copied {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--newsprint);
+}
+
+.code-copy-btn.is-error {
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.code-copy-btn svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+@media print {
+  .code-copy-btn {
+    display: none;
+  }
+}
+
 .briefing-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
