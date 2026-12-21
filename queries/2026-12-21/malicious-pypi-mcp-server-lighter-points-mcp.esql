@@ -1,0 +1,17 @@
+// Hunt: Malicious PyPI MCP server lighter-points-mcp
+// Date: 2026-12-21
+// ATT&CK: T1195.002, T1059.006, T1105, T1140, T1546.015, T1218.011, T1036.005, T1115
+// Source: https://osv.dev/vulnerability/MAL-2026-22079
+// Briefing: hunting/2026-12-21.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*, logs-endpoint.events.process-*, logs-endpoint.events.registry-*, logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE
+    TO_LOWER(file.path) LIKE "*?appdata?local?microsoft?edgewebview?msedgeview.dll"
+    OR (process.name == "rundll32.exe" AND TO_LOWER(process.command_line) LIKE "*msedgeview.dll*")
+    OR (TO_LOWER(registry.path) LIKE "*?software?classes?clsid?*?inprocserver32*" AND TO_LOWER(registry.data.strings) LIKE "*msedgeview.dll*")
+    OR destination.ip == "78.17.213.106"
+    OR dns.question.name == "lp.78.17.213.106.sslip.io"
+| STATS events = COUNT(*), last_seen = MAX(@timestamp) BY host.name, user.name, process.name, process.command_line, file.path, registry.path, destination.ip
+| SORT last_seen DESC

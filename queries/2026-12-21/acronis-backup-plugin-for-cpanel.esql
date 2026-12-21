@@ -1,0 +1,18 @@
+// Hunt: Acronis Backup plugin for cPanel & WHM
+// Date: 2026-12-21
+// ATT&CK: T1068, T1059.004, T1548
+// Source: https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog
+// Source: https://security-advisory.acronis.com/UPD-2612-a721-d5bc
+// Source: https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html
+// Briefing: hunting/2026-12-21.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE host.os.type == "linux" AND event.action == "exec"
+| WHERE
+    (TO_LOWER(process.parent.executable) LIKE "*acronis*" OR TO_LOWER(process.parent.command_line) LIKE "*acronis*" OR TO_LOWER(process.parent.executable) LIKE "*cpanel*")
+    AND process.name IN ("sh", "bash", "dash", "python", "python3", "perl", "curl", "wget", "nc", "ncat", "chmod", "chown", "useradd")
+    AND (user.id == "0" OR user.effective.id == "0")
+| STATS events = COUNT(*), last_seen = MAX(@timestamp) BY host.name, user.name, process.parent.executable, process.name, process.command_line
+| SORT last_seen DESC

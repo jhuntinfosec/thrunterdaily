@@ -1,0 +1,22 @@
+// Hunt: Mitel MiCollab & MiVoice Business SVI
+// Date: 2026-12-21
+// ATT&CK: T1190, T1078.001, T1059.004, T1505.003, T1068
+// Source: https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog
+// Source: https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
+// Briefing: hunting/2026-12-21.md
+// Starting point: tune before use.
+
+FROM logs-nginx.access-*, logs-apache.access-*, logs-proxy.*, logs-network_traffic.http-*
+| WHERE @timestamp >= NOW() - 14 days
+| WHERE
+    TO_LOWER(url.path) RLIKE ".*(awc|awv|npm|micollab|ucs|mas|server-manager).*"
+    AND (
+      http.request.method IN ("POST", "PUT")
+      AND (
+        TO_LOWER(url.original) RLIKE """.*(\.\.\/|;\s*(sh|bash|curl|wget|python|perl|id|whoami)|union\s+select|\|\s*(sh|bash)).*"""
+        OR http.response.status_code IN (200, 201, 302)
+      )
+    )
+| STATS reqs = COUNT(*), distinct_paths = COUNT_DISTINCT(url.path), sample_path = VALUES(url.path) BY source.ip, destination.ip, host.name, http.request.method
+| WHERE reqs >= 5 OR TO_LOWER(MV_CONCAT(sample_path, " ")) RLIKE """.*(upload|shell|cmd|\.jsp|\.php|\.cgi).*"""
+| SORT reqs DESC
