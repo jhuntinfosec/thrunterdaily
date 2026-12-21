@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const MarkdownIt = require("markdown-it");
 const selectLatestEdition = require("./lib/latest-edition");
+const wrapCodeBlocks = require("./lib/wrap-code-blocks");
 
 // linkify off: briefings already use explicit markdown links, and bare
 // tokens like ASP.NET must not become http://ASP.NET.
@@ -10,6 +11,7 @@ const md = new MarkdownIt({
   linkify: false,
   typographer: true,
 });
+wrapCodeBlocks(md);
 
 function stripMarkdownInline(text) {
   return text
