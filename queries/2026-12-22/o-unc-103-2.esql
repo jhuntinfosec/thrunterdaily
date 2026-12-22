@@ -1,0 +1,17 @@
+// Hunt: O-UNC-103
+// Date: 2026-12-22
+// ATT&CK: T1589, T1595, T1136.003, T1078.004, T1528, T1556.006, T1098, T1531, T1552
+// Source: https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+// Source: https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-okta.system-*
+| WHERE @timestamp >= NOW() - 45 days AND okta.authentication_context.external_session_id IS NOT NULL
+| STATS os_count = COUNT_DISTINCT(user_agent.os.name), oses = VALUES(user_agent.os.name),
+        users = VALUES(okta.actor.alternate_id), src_ips = VALUES(source.ip),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY okta.authentication_context.external_session_id
+| EVAL span_s = DATE_DIFF("second", first_seen, last_seen)
+| WHERE os_count > 1 AND span_s <= 60
+| SORT first_seen DESC

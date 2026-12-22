@@ -1,0 +1,72 @@
+type,value,context,briefing,source_url
+ip,43[.]129[.]162[.]44,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]132[.]115[.]221,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]132[.]131[.]52,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]132[.]192[.]10,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]132[.]193[.]105,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]132[.]198[.]185,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]135[.]15[.]21,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]135[.]19[.]148,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]135[.]41[.]35,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]135[.]87[.]132,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]154[.]207[.]124,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]159[.]193[.]195,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]162[.]132[.]81,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]162[.]133[.]89,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,43[.]162[.]217[.]241,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,101[.]32[.]72[.]225,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,101[.]32[.]76[.]2,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,101[.]32[.]202[.]214,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,101[.]32[.]207[.]229,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,119[.]28[.]10[.]96,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,124[.]156[.]107[.]54,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,129[.]226[.]67[.]248,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,150[.]109[.]104[.]46,Key,hunting/2026-12-22.md,https://x.com/MsftSecIntel/status/2135135786915807389
+ip,38[.]179[.]74[.]0/24,Key,hunting/2026-12-22.md,https://x.com/HuntressLabs/status/2135095973110235579
+ip,149[.]126[.]93[.]0/24,Key,hunting/2026-12-22.md,https://x.com/HuntressLabs/status/2135095973110235579
+ip,154[.]64[.]155[.]0/24,Key,hunting/2026-12-22.md,https://x.com/HuntressLabs/status/2135095973110235579
+domain,mail[.]tm,O-UNC-103,hunting/2026-12-22.md,https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+url,hxxp://131[.]162[.]125[.]176:8080/collect,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+sha256,4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+sha256,cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+sha256,c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+sha256,cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+sha256,cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+sha1,89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be,pymilvus 3.0.6 supply-chain compromise,hunting/2026-12-22.md,https://github.com/milvus-io/pymilvus/issues/4037
+domain,flicknr4[.]com,InstallFix via Bing SEO poisoning,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,mile9376[.]com,InstallFix via Bing SEO poisoning,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,code-installer[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,claude-setup[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,claude-install[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,codex-console[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,use-gemini[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,gemini-console[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,install-qwen[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,install-opencode[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,setup-hermes[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,codexcli[.]net,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,codexcli[.]us[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,hermesagent-labs[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,claudecode[.]us[.]org,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,claudecode[.]gr[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,geminicli[.]co[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,qwencode[.]co[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,opencode[.]co[.]com,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+url,hxxps://code-installer[.]com/install.ps1,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+url,hxxps://codex-console[.]com/codex,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+ip,5[.]181[.]3[.]142,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+ip,23[.]177[.]185[.]122,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+ip,136[.]0[.]213[.]173,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+ip,222[.]167[.]226[.]31,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+ip,130[.]78[.]13[.]7,Key,hunting/2026-12-22.md,https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+domain,artex[.]lol,ARTEX on the wire,hunting/2026-12-22.md,https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community
+ip,203[.]25[.]119[.]71,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,96[.]44[.]157[.]145,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,130[.]94[.]114[.]30,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,64[.]94[.]85[.]174,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,82[.]26[.]171[.]177,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,185[.]220[.]236[.]52,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,198[.]44[.]51[.]39,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,198[.]44[.]58[.]7,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+ip,128[.]14[.]226[.]191,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+domain,previous-scene[.]metalseed[.]io,Hermes / ARTEX aerospace open directories,hunting/2026-12-22.md,https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers

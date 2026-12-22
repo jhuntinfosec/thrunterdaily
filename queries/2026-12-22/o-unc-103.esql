@@ -1,0 +1,20 @@
+// Hunt: O-UNC-103
+// Date: 2026-12-22
+// ATT&CK: T1589, T1595, T1136.003, T1078.004, T1528, T1556.006, T1098, T1531, T1552
+// Source: https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+// Source: https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-okta.system-*
+| WHERE @timestamp >= NOW() - 45 days
+| WHERE event.action IN ("user.lifecycle.create", "user.account.reset_password", "user.mfa.factor.reset_all",
+                         "user.mfa.factor.deactivate", "app.user_membership.add", "system.api_token.create",
+                         "app.generic.unauth_app_access_attempt", "user.account.privilege.grant")
+    OR event.action LIKE "app.oauth2.client*secret*"
+| STATS events = COUNT(*), distinct_actions = COUNT_DISTINCT(event.action), actions = VALUES(event.action),
+        src_ips = VALUES(source.ip), asns = VALUES(source.as.organization.name),
+        oses = VALUES(user_agent.os.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY okta.actor.alternate_id
+| WHERE distinct_actions >= 3
+| SORT distinct_actions DESC, events DESC

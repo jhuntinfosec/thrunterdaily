@@ -1,0 +1,20 @@
+// Hunt: InstallFix via Bing SEO poisoning
+// Date: 2026-12-22
+// ATT&CK: T1608.006, T1204.004, T1059.001, T1055.012, T1555.003, T1539, T1176.001, T1053.005
+// Source: https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+// Source: https://x.com/Huntio/status/2135046630365696510
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE dns.question.name IN ("flicknr4.com", "mile9376.com", "code-installer.com", "claude-setup.com",
+                              "claude-install.com", "codex-console.com", "use-gemini.com", "gemini-console.com",
+                              "install-qwen.com", "install-opencode.com", "setup-hermes.com", "codexcli.net",
+                              "hermesagent-labs.com")
+    OR (event.category == "file" AND file.name == "Secure Preferences"
+        AND process.name IN ("powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe"))
+    OR (event.category == "process" AND process.name == "schtasks.exe"
+        AND TO_LOWER(process.command_line) LIKE "*/sc minute*" AND TO_LOWER(process.command_line) LIKE "*powershell*")
+| KEEP @timestamp, host.name, user.name, event.category, process.name, process.command_line, dns.question.name, file.path
+| SORT @timestamp DESC

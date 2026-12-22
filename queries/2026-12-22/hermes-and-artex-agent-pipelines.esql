@@ -1,0 +1,28 @@
+// Hunt: Hermes and ARTEX agent pipelines against 130+ US and European aerospace and defense suppliers, from four exposed attacker workspaces
+// Date: 2026-12-22
+// ATT&CK: T1596.003, T1595.002, T1190, T1090.003, T1119, T1526, T1059.004
+// Source: https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+// Source: https://x.com/Huntio/status/2135060556398682334
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-10-01T00:00:00Z"
+| WHERE CIDR_MATCH(source.ip, "203.25.119.71/32", "96.44.157.145/32", "130.94.114.30/32", "64.94.85.174/32",
+                   "82.26.171.177/32", "185.220.236.52/32", "198.44.51.39/32", "198.44.58.7/32", "128.14.226.191/32")
+    OR CIDR_MATCH(destination.ip, "203.25.119.71/32", "96.44.157.145/32", "130.94.114.30/32", "64.94.85.174/32",
+                  "82.26.171.177/32", "185.220.236.52/32", "198.44.51.39/32", "198.44.58.7/32", "128.14.226.191/32")
+    OR url.path LIKE "*/actuator/*" OR url.path LIKE "*/jolokia*"
+    OR url.path LIKE "*/mgmt/tm/util/bash*" OR url.path LIKE "*/artifactory/api/*"
+    OR url.path LIKE "*/xxe_egress*"
+| EVAL ioc_hit = CASE(
+    CIDR_MATCH(source.ip, "203.25.119.71/32", "96.44.157.145/32", "130.94.114.30/32", "64.94.85.174/32",
+               "82.26.171.177/32", "185.220.236.52/32", "198.44.51.39/32", "198.44.58.7/32", "128.14.226.191/32")
+    OR CIDR_MATCH(destination.ip, "203.25.119.71/32", "96.44.157.145/32", "130.94.114.30/32", "64.94.85.174/32",
+                  "82.26.171.177/32", "185.220.236.52/32", "198.44.51.39/32", "198.44.58.7/32", "128.14.226.191/32"),
+    1, 0)
+| STATS hits = COUNT(*), distinct_paths = COUNT_DISTINCT(url.path), ioc = MAX(ioc_hit),
+        dests = VALUES(destination.ip), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip
+| WHERE ioc == 1 OR distinct_paths >= 15
+| SORT ioc DESC, distinct_paths DESC

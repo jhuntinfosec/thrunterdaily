@@ -1,0 +1,17 @@
+// Hunt: ARTEX on the wire
+// Date: 2026-12-22
+// ATT&CK: T1071.001, T1595.002, T1583.001
+// Source: https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL ua = TO_LOWER(user_agent.original)
+| WHERE ua LIKE "*scopeweaver*" OR ua LIKE "*spa-api-recon*" OR ua LIKE "*artexverify/*"
+    OR ua LIKE "*(artex)*" OR ua == "artex"
+    OR dns.question.name == "artex.lol" OR dns.question.name LIKE "*.artex.lol"
+| STATS hits = COUNT(*), uas = VALUES(user_agent.original), domains = VALUES(dns.question.name),
+        dests = VALUES(destination.ip), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip, data_stream.dataset
+| SORT hits DESC

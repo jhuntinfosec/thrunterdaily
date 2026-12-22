@@ -1,0 +1,18 @@
+// Hunt: InstallFix via Bing SEO poisoning
+// Date: 2026-12-22
+// ATT&CK: T1608.006, T1204.004, T1059.001, T1055.012, T1555.003, T1539, T1176.001, T1053.005
+// Source: https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning
+// Source: https://x.com/Huntio/status/2135046630365696510
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE cmd LIKE "*flicknr4.com*" OR cmd LIKE "*mile9376.com*" OR cmd LIKE "*code-installer.com*"
+    OR cmd LIKE "*codex-console.com*" OR cmd LIKE "*use-gemini.com*" OR cmd LIKE "*install-qwen.com*"
+    OR cmd LIKE "*install-opencode.com*" OR cmd LIKE "*setup-hermes.com*"
+    OR (process.name IN ("powershell.exe", "pwsh.exe") AND process.parent.name == "explorer.exe"
+        AND cmd LIKE "*hidden*" AND cmd LIKE "*irm*" AND cmd LIKE "*iex*")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line
+| SORT @timestamp DESC

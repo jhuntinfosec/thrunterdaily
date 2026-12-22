@@ -1,0 +1,22 @@
+// Hunt: Storm-3429
+// Date: 2026-12-22
+// ATT&CK: T1199, T1552, T1078.004, T1087.004, T1114.002, T1098.001
+// Source: https://x.com/MsftSecIntel/status/2135135786915807389
+// Source: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+// Source: https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html
+// Source: https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html
+// Briefing: hunting/2026-12-22.md
+// Starting point: tune before use.
+
+FROM logs-azure.auditlogs-*
+| WHERE @timestamp >= "2026-12-17T00:00:00Z"
+| WHERE azure.auditlogs.operation_name == "Add service principal credentials"
+    OR azure.auditlogs.operation_name LIKE "*Certificates and secrets management*"
+| STATS changes = COUNT(*),
+        ops = VALUES(azure.auditlogs.operation_name),
+        actors_user = VALUES(`azure.auditlogs.properties.initiated_by.user.userPrincipalName`),
+        actors_app = VALUES(`azure.auditlogs.properties.initiated_by.app.displayName`),
+        src_ips = VALUES(source.ip),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY `azure.auditlogs.properties.target_resources.0.display_name`
+| SORT changes DESC
