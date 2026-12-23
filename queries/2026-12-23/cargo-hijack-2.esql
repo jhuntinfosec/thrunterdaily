@@ -1,0 +1,19 @@
+// Hunt: Cargo Hijack
+// Date: 2026-12-23
+// ATT&CK: T1660, T1624.001, T1628.001, T1204.002, T1127.001, T1027, T1566, T1111
+// Source: https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-network_traffic.dns-*, logs-network_traffic.http-*, logs-proxy.*, logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 60 days
+| WHERE dns.question.name LIKE "*cargo-portal-europe.com" OR dns.question.name LIKE "*cargolink-europe.com"
+    OR dns.question.name LIKE "*cargo-linke-urope.com" OR dns.question.name LIKE "*gps-trucking.com"
+    OR dns.question.name LIKE "*carriers-access.com" OR dns.question.name LIKE "*registrations-logistic*.com"
+    OR dns.question.name LIKE "*eurotransportportal.com" OR dns.question.name LIKE "*logistics-carriers.com"
+    OR dns.question.name LIKE "*ceva-access.com"
+    OR destination.ip IN ("13.63.66.26", "69.55.61.82")
+| STATS hits = COUNT(*), domains = VALUES(dns.question.name), dests = VALUES(destination.ip),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip, host.name
+| SORT hits DESC

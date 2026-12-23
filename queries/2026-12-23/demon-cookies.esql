@@ -1,0 +1,20 @@
+// Hunt: Demon Cookies
+// Date: 2026-12-23
+// ATT&CK: T1566.002, T1557, T1539, T1111, T1078.004
+// Source: https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+// Source: https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-network_traffic.dns-*, logs-network_traffic.http-*, logs-proxy.*, logs-endpoint.events.network-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| WHERE dns.question.name == "noacss.pk" OR dns.question.name LIKE "*.noacss.pk"
+    OR dns.question.name LIKE "*f1maimigp.com"
+    OR url.domain == "noacss.pk" OR url.domain LIKE "*f1maimigp.com"
+    OR url.path LIKE "*/esign/secureshare*" OR url.path LIKE "*office_poll.php*"
+    OR destination.ip IN ("94.154.32.198", "94.154.32.108", "31.57.219.136", "217.217.97.251",
+                          "37.120.247.238", "31.57.38.101", "104.239.66.6")
+| STATS hits = COUNT(*), domains = VALUES(dns.question.name), urls = VALUES(url.full),
+        users = VALUES(user.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip, host.name
+| SORT hits DESC

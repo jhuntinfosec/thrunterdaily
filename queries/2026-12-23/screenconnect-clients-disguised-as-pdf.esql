@@ -1,0 +1,23 @@
+// Hunt: ScreenConnect clients disguised as PDF downloads
+// Date: 2026-12-23
+// ATT&CK: T1204.002, T1219, T1036, T1102
+// Source: https://x.com/Malwarehunterr/status/2135483989049872749
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-network_traffic.dns-*, logs-proxy.*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE dns.question.name IN ("pointreader-pdf.online", "vnwcou4.top", "doneduodoc.top",
+                              "viverpddf.cfd", "suvcceepdffiles.cfd", "osmalldocu.top")
+    OR file.hash.sha256 IN ("19a31c88d56fdf7a136222f1577eb0307641af0d9049581e28753678f2498f05",
+                            "d9ab68eb8629b7bad9f57aa35a802ae28529d3a7e69a352df65f10776a02e5e6",
+                            "1ab9040185b068d0eecd75e1110ee593c61fead7e7864fc5db056a144f23edcc",
+                            "9a923afb1c2c75a81df3608df5c7e63a2315b2abe522ab5c4a411a0c4b4adad9",
+                            "02aadb1769b9fc64fffcd5c068a3bc2f5f331f4e9d4bb412be7065afdc3dda4f")
+    OR (TO_LOWER(file.name) LIKE "screenconnect.clientsetup*.exe"
+        AND TO_LOWER(process.name) IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe"))
+    OR (TO_LOWER(process.name) LIKE "screenconnect.clientsetup*.exe"
+        AND TO_LOWER(process.parent.name) IN ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe"))
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name,
+       process.command_line, file.name, file.hash.sha256, dns.question.name
+| SORT @timestamp DESC

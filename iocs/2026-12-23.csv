@@ -1,0 +1,106 @@
+type,value,context,briefing,source_url
+ip,129[.]226[.]120[.]225,Storm-3429 (Ivanti Cloud ITSM credential theft),hunting/2026-12-23.md,https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+domain,debugfix[.]onl,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+url,hxxps://m1xed[.]onl/m,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,m1xed[.]onl,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,fl4vour[.]onl,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,fruit9[.]wiki,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,syslog[.]sbs,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,syslab[.]sbs,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,syscore[.]sbs,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,winsys[.]sbs,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,wincache[.]sbs,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,syscache[.]sbs,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+ip,135[.]126[.]63[.]96,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+url,hxxp://135[.]126[.]63[.]96/storage/id,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+ip,217[.]60[.]183[.]125,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+url,hxxp://217[.]60[.]183[.]125/bin/u,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,lemon8[.]tattoo,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,cherry7[.]tattoo,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,s0ap[.]wiki,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,bew0lkt[.]wiki,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,lloomify[.]com,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,licrafta[.]com,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+sha256,3013374cc1982154ac1b14355a89042c977ca5a19e95bd4f91e039950192a3e5,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+sha256,d549cac843e8a41c4496d58846a7ce9b9e037685e6e23d5cf377896f34f2b6d6,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+sha256,29790535109ccfe6aab8d2cd233ca812b2099dfcfa2be478afebafa5ecc35fd1,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+sha256,3e9a2adb6396f8bcb1798a5effe78be0b9f66672fe79db1fad126059ddb084fe,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+sha256,a42c8377b8f534d3bae3abb67ad306eb35adb2459d3dc08b6d15c6ef6f0beeb9,RemusStealer,hunting/2026-12-23.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+domain,noacss[.]pk,Demon Cookies,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,98oiukjq[.]f1maimigp[.]com,Demon Cookies,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,av[.]f1maimigp[.]com,Demon Cookies,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,94[.]154[.]32[.]198,Demon Cookies,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+url,hxxps://noacss[.]pk/dev/assets/hgh/esign,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+url,hxxps://noacss[.]pk/dev/assets/hgh/esign/secureshare.html,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+sha256,5d458ce6c1bb54d4fea00641225726a680273d578e561d6cf1f5d14a04bfb0ca,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+sha256,20b0b0c3e13f6807414372286e662b5fc0f72a222d182f0c514f54f30c457f53,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+sha256,4795cd1745272f428b342210562532a9a6e46b61fbeea5cfb4d7731677f43171,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,94[.]154[.]32[.]108,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,31[.]57[.]219[.]136,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,217[.]217[.]97[.]251,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,37[.]120[.]247[.]238,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,31[.]57[.]38[.]101,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+ip,104[.]239[.]66[.]6,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,idxaccesauthenskjdf23409872314[.]dpdns[.]org,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,authuserdjry7832365971j2ycloud365[.]com,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,viewmylogs[.]vip,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,dem0npanelauth754u5gt87f8yh4u5[.]dpdns[.]org,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,viewmylogs[.]top,Key,hunting/2026-12-23.md,https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+domain,login[.]thegov[.]win,Key,hunting/2026-12-23.md,https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit
+sha256,1c0ccb671a230c92477a3966cdf739dce0b199ad57db2a645bfee46664cf3b60,Key,hunting/2026-12-23.md,https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit
+sha256,498a9361152752f2a77881b0b7cb7c4c559df007bbc5814e30df43826e7683c2,Key,hunting/2026-12-23.md,https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit
+sha256,501c8e0d52e2f03d8fd0ce1458e376d432f126ec96dfa4070ccfbd820c799042,Key,hunting/2026-12-23.md,https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit
+domain,cargo-portal-europe[.]com,Cargo Hijack,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+ip,69[.]55[.]61[.]82:3456,Cargo Hijack,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+ip,13[.]63[.]66[.]26,Cargo Hijack,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,gps-trucking[.]com,Cargo Hijack,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+ip,69[.]55[.]61[.]82,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,cargo-linke-urope[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,cargolink-europe[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,playgoogle[.]cargolink-europe[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,ceva-access[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,app[.]gps-trucking[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,carriers-access[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,registrations-logistics[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,registrations-logistic[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,eurotransportportal[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,logistics-carriers[.]com,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+sha256,f86aaa903207427491c4c728049befce7f2dca88824032d42fb983eb286a5ec8,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+sha256,da35c8ebc3ff6670b24aba1e04206a01a3ea17c6b045f8fc15f5c37cabfeef7c,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+sha256,e1931b65c2701c6ef4169b80fd9657c3121db261eafcf9401fe64fb07aeec39c,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+sha256,22d19be14c05688b4bb1bc695798ca0e0905390acb13f4c70c0b78b7a0aa744e,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+sha256,1b9ca1627746a2530c25d02623c33e61892e9adb3639d1609a3b5dcea5da8a9f,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+sha256,9ecd2289aad1a8ee6cdd18e0b6b9ae84a9eac46984470d7be183c69abe933cb1,Key,hunting/2026-12-23.md,https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+domain,pointreader-pdf[.]online,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+domain,vnwcou4[.]top,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+domain,doneduodoc[.]top,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+domain,viverpddf[.]cfd,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+domain,suvcceepdffiles[.]cfd,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+domain,osmalldocu[.]top,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+sha256,19a31c88d56fdf7a136222f1577eb0307641af0d9049581e28753678f2498f05,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+sha256,d9ab68eb8629b7bad9f57aa35a802ae28529d3a7e69a352df65f10776a02e5e6,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+sha256,1ab9040185b068d0eecd75e1110ee593c61fead7e7864fc5db056a144f23edcc,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+sha256,9a923afb1c2c75a81df3608df5c7e63a2315b2abe522ab5c4a411a0c4b4adad9,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+sha256,02aadb1769b9fc64fffcd5c068a3bc2f5f331f4e9d4bb412be7065afdc3dda4f,Key,hunting/2026-12-23.md,https://x.com/Malwarehunterr/status/2135483989049872749
+ip,14[.]128[.]50[.]213,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+ip,14[.]128[.]50[.]149,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+ip,14[.]128[.]50[.]253,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,ts5025[.]cc,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,beta666888[.]cc,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,ios[.]ts5025[.]cc,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,dingxin8[.]cc,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,gaccode[.]com,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,admins[.]xiongmaodaxia[.]top,AI assistants as operators' labor,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,admin[.]ios[.]ts5025[.]cc,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,land[.]ios[.]ts5025[.]cc,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,c2[.]ios[.]ts5025[.]cc,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,xiongmaodaxia[.]top,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,88tb[.]vip,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,admin[.]88tb[.]vip,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,i[.]131422[.]com,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+domain,tps[.]yuecha[.]cc,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+ip,189[.]24[.]81[.]57,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+ip,192[.]3[.]31[.]148,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+sha256,9f02339d503f26714a8e4435af832bc72c7583062edbf0360df8a9d372c9fcfe,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+sha256,9225b951d676ab066bcbc24dcdbaecb0a52244b43ed33f2c7eee4f1e38789534,Key,hunting/2026-12-23.md,https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+ip,136[.]0[.]57[.]36:55650,MOTT.ADB botnet,hunting/2026-12-23.md,https://www.cloudsek.com/jp/blog/mott-adb-botnet-android-devices-ddos-attacks

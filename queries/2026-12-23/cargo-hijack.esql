@@ -1,0 +1,20 @@
+// Hunt: Cargo Hijack
+// Date: 2026-12-23
+// ATT&CK: T1660, T1624.001, T1628.001, T1204.002, T1127.001, T1027, T1566, T1111
+// Source: https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*
+| WHERE @timestamp >= NOW() - 60 days AND host.os.type == "windows"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE (event.category == "process" AND event.type == "start"
+         AND (TO_LOWER(process.name) LIKE "gps-trucking*"
+              OR cmd LIKE "*gps-trucking.csproj*"
+              OR (TO_LOWER(process.name) != "msbuild.exe" AND TO_LOWER(process.pe.original_file_name) == "msbuild.exe")))
+    OR file.hash.sha256 IN ("e1931b65c2701c6ef4169b80fd9657c3121db261eafcf9401fe64fb07aeec39c",  // PhoneNumbers.dll
+                            "22d19be14c05688b4bb1bc695798ca0e0905390acb13f4c70c0b78b7a0aa744e",  // GPS-Trucking.csproj
+                            "da35c8ebc3ff6670b24aba1e04206a01a3ea17c6b045f8fc15f5c37cabfeef7c")  // GPS-Trucking.zip
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name,
+       process.pe.original_file_name, process.command_line, file.name, file.path, file.hash.sha256
+| SORT @timestamp DESC

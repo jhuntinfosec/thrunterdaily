@@ -1,0 +1,19 @@
+// Hunt: Nu HTML Checker RCE (GHSA-h42g-x9f9-rgvr)
+// Date: 2026-12-23
+// ATT&CK: T1190, T1059, T1005, T1552.001, T1552.004, T1021.004, T1114.002
+// Source: https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr
+// Source: https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/
+// Source: https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-nginx.access-*, logs-apache.access-*, logs-traefik.access-*, logs-haproxy.log-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL u = TO_LOWER(url.original)
+| WHERE (u LIKE "*schema=*" OR u LIKE "*preset=*")
+    AND (u LIKE "*data%3a*" OR u LIKE "*data:*" OR u LIKE "*schematron*" OR u LIKE "*.sch*"
+         OR u LIKE "*runtime*" OR u LIKE "*unparsed-text*" OR u LIKE "*saxon*")
+| STATS hits = COUNT(*), paths = VALUES(url.original), statuses = VALUES(http.response.status_code),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip, url.domain
+| SORT hits DESC

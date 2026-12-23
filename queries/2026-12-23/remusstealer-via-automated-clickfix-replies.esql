@@ -1,0 +1,19 @@
+// Hunt: RemusStealer via automated ClickFix replies on public code repos
+// Date: 2026-12-23
+// ATT&CK: T1204.004, T1059.001, T1027, T1105, T1140, T1036.005, T1176.001, T1114
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt
+// Source: https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z" AND event.type == "start"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE (TO_LOWER(process.name) IN ("powershell.exe", "pwsh.exe")
+         AND cmd LIKE "*iex*" AND cmd LIKE "*irm*" AND cmd LIKE "*-f *" AND cmd LIKE "*{0}*")
+    OR cmd LIKE "*syslog.sbs*" OR cmd LIKE "*syslab.sbs*" OR cmd LIKE "*syscore.sbs*"
+    OR cmd LIKE "*winsys.sbs*" OR cmd LIKE "*wincache.sbs*" OR cmd LIKE "*syscache.sbs*"
+    OR cmd LIKE "*extracttodirectory*"
+    OR cmd LIKE "*?windows?caches?*"
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line
+| SORT @timestamp DESC

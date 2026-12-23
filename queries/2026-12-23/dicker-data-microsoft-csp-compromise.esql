@@ -1,0 +1,21 @@
+// Hunt: Dicker Data Microsoft CSP compromise
+// Date: 2026-12-23
+// ATT&CK: T1078.004, T1556, T1199, T1136.003, T1098.003, T1098.001, T1531
+// Source: https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/
+// Source: https://www.dickerdata.com.au/blog/cyber-security-incident-update
+// Source: https://hol.org/blog/dicker-data-gdap-compromise
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-azure.auditlogs-*
+| WHERE @timestamp >= "2026-12-15T00:00:00Z"
+| EVAL target = TO_LOWER(`azure.auditlogs.properties.target_resources.0.user_principal_name`)
+| EVAL tname = TO_LOWER(`azure.auditlogs.properties.target_resources.0.display_name`)
+| WHERE target RLIKE "(zz|zed|gdapops)[a-z]*[0-9]{4,5}.*"
+    OR tname RLIKE "(zz|zed|gdapops)[a-z]*[0-9]{4,5}.*"
+| KEEP @timestamp, azure.auditlogs.operation_name, azure.auditlogs.result,
+       `azure.auditlogs.properties.target_resources.0.user_principal_name`,
+       `azure.auditlogs.properties.target_resources.0.display_name`,
+       `azure.auditlogs.properties.initiated_by.user.userPrincipalName`,
+       `azure.auditlogs.properties.initiated_by.app.displayName`, source.ip
+| SORT @timestamp ASC

@@ -1,0 +1,13 @@
+// Hunt: Linux "Phantom Dropper" second wave
+// Date: 2026-12-23
+// ATT&CK: T1199, T1105, T1027.002, T1620, T1036.004, T1070.006, T1055, T1556.003, T1574.006, T1543
+// Source: https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*, logs-endpoint.events.network-*, logs-network_traffic.dns-*
+| WHERE @timestamp >= NOW() - 30 days
+| WHERE file.path IN ("/etc/ld.so.preload", "/usr/local/lib/libaudit.so")
+    OR dns.question.name == "login.thegov.win" OR dns.question.name LIKE "*.thegov.win"
+| KEEP @timestamp, host.name, user.name, event.action, process.name, process.command_line, file.path, dns.question.name
+| SORT @timestamp DESC

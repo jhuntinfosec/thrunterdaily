@@ -1,0 +1,20 @@
+// Hunt: Dicker Data Microsoft CSP compromise
+// Date: 2026-12-23
+// ATT&CK: T1078.004, T1556, T1199, T1136.003, T1098.003, T1098.001, T1531
+// Source: https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/
+// Source: https://www.dickerdata.com.au/blog/cyber-security-incident-update
+// Source: https://hol.org/blog/dicker-data-gdap-compromise
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-azure.signinlogs-*
+| WHERE @timestamp >= "2026-12-15T00:00:00Z"
+| WHERE azure.signinlogs.properties.app_id == "04b07795-8ddb-461a-bbee-02f9e1bf7b46"
+    OR user_agent.original IN ("curl/7.88.1", "curl/8.21.0",
+                               "Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0")
+| STATS sign_ins = COUNT(*), users = VALUES(user.name), src_ips = VALUES(source.ip),
+        countries = VALUES(source.geo.country_iso_code), uas = VALUES(user_agent.original),
+        results = VALUES(azure.signinlogs.properties.status.error_code),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY azure.signinlogs.properties.app_display_name
+| SORT sign_ins DESC

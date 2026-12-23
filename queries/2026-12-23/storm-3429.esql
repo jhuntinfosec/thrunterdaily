@@ -1,0 +1,22 @@
+// Hunt: Storm-3429 (Ivanti Cloud ITSM credential theft)
+// Date: 2026-12-23
+// ATT&CK: T1199, T1078.004, T1098.001, T1552.008, T1555.006, T1087.004, T1069.003, T1580, T1114.002, T1119
+// Source: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+// Source: https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html
+// Source: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-azure.activitylogs-*
+| WHERE @timestamp >= "2026-12-17T00:00:00Z"
+| EVAL op = TO_LOWER(event.action)
+| WHERE op LIKE "*storageaccounts/listkeys*"
+    OR op LIKE "*listclusteradmincredential*"
+    OR op LIKE "*microsoft.keyvault/vaults/*"
+    OR op LIKE "*virtualmachines/runcommand*"
+    OR op LIKE "*storageaccounts/listaccountsas*"
+| STATS ops_count = COUNT(*), ops = VALUES(event.action),
+        src_ips = VALUES(source.ip), resources = VALUES(azure.activitylogs.resource_id),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY azure.activitylogs.subscription_id
+| SORT ops_count DESC

@@ -1,0 +1,21 @@
+// Hunt: Linux "Phantom Dropper" second wave
+// Date: 2026-12-23
+// ATT&CK: T1199, T1105, T1027.002, T1620, T1036.004, T1070.006, T1055, T1556.003, T1574.006, T1543
+// Source: https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start" AND host.os.type == "linux"
+| EVAL cmd = TO_LOWER(process.command_line)
+| WHERE (process.name == "gdb" AND cmd LIKE "*sshd*")
+    OR (process.name == "touch" AND cmd LIKE "*-acmr /bin/*")
+    OR cmd LIKE "*libaudit.so*" OR cmd LIKE "*libaudit.cpp*"
+    OR cmd LIKE "*ld.so.preload*"
+    OR (process.name == "perl" AND cmd LIKE "*memfd*")
+    OR cmd LIKE "*python3 -q*"
+    OR process.hash.sha256 IN ("1c0ccb671a230c92477a3966cdf739dce0b199ad57db2a645bfee46664cf3b60",
+                               "498a9361152752f2a77881b0b7cb7c4c559df007bbc5814e30df43826e7683c2",
+                               "501c8e0d52e2f03d8fd0ce1458e376d432f126ec96dfa4070ccfbd820c799042")
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line
+| SORT @timestamp DESC

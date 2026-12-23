@@ -1,0 +1,16 @@
+// Hunt: Nu HTML Checker RCE (GHSA-h42g-x9f9-rgvr)
+// Date: 2026-12-23
+// ATT&CK: T1190, T1059, T1005, T1552.001, T1552.004, T1021.004, T1114.002
+// Source: https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr
+// Source: https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/
+// Source: https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z" AND event.type == "start"
+| WHERE TO_LOWER(process.parent.command_line) LIKE "*vnu*"
+    OR TO_LOWER(process.parent.command_line) LIKE "*nu.validator*"
+| WHERE TO_LOWER(process.name) IN ("sh", "bash", "dash", "curl", "wget", "python3", "perl", "nc", "ssh", "scp")
+| KEEP @timestamp, host.name, user.name, process.parent.command_line, process.name, process.command_line
+| SORT @timestamp DESC

@@ -1,0 +1,19 @@
+// Hunt: AI assistants as operators' labor
+// Date: 2026-12-23
+// ATT&CK: T1588.005, T1189, T1203, T1587.001, T1071
+// Source: https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-network_traffic.dns-*, logs-network_traffic.http-*, logs-proxy.*, logs-endpoint.events.network-*
+| WHERE @timestamp >= "2026-09-21T00:00:00Z"
+| WHERE dns.question.name LIKE "*ts5025.cc" OR dns.question.name == "dingxin8.cc"
+    OR dns.question.name == "beta666888.cc" OR dns.question.name LIKE "*xiongmaodaxia.top"
+    OR dns.question.name LIKE "*88tb.vip" OR dns.question.name == "i.131422.com"
+    OR dns.question.name == "tps.yuecha.cc"
+    OR destination.ip IN ("14.128.50.213", "14.128.50.149", "14.128.50.253", "189.24.81.57", "192.3.31.148")
+    OR url.path LIKE "*/js/lp-router.js*"
+| STATS hits = COUNT(*), domains = VALUES(dns.question.name), dests = VALUES(destination.ip),
+        first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY source.ip, host.name
+| SORT hits DESC

@@ -1,0 +1,16 @@
+// Hunt: Demon Cookies
+// Date: 2026-12-23
+// ATT&CK: T1566.002, T1557, T1539, T1111, T1078.004
+// Source: https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+// Source: https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+// Briefing: hunting/2026-12-23.md
+// Starting point: tune before use.
+
+FROM logs-azure.signinlogs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| WHERE source.ip IN ("94.154.32.198", "94.154.32.108", "31.57.219.136", "217.217.97.251",
+                      "37.120.247.238", "31.57.38.101", "104.239.66.6")
+| KEEP @timestamp, user.name, source.ip, source.geo.country_iso_code, azure.signinlogs.category,
+       azure.signinlogs.properties.app_display_name, user_agent.original,
+       azure.signinlogs.properties.status.error_code
+| SORT @timestamp ASC
