@@ -1,0 +1,16 @@
+// Hunt: ClickFix wave with dual reflective .NET loaders
+// Date: 2026-12-24
+// ATT&CK: T1204.004, T1059.001, T1620, T1055, T1562.001, T1027, T1071.001
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-ClickFix-wave-uses-dual-loaders.txt
+// Source: https://x.com/Unit42_Intel/status/2135873848562082252
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-11-20T00:00:00Z" AND event.type == "start"
+| WHERE (TO_LOWER(process.name) == "powershell.exe" AND TO_LOWER(process.parent.name) == "explorer.exe"
+         AND (process.command_line LIKE "*-E *" OR process.command_line LIKE "*-enc*" OR TO_LOWER(process.command_line) LIKE "*irm *"))
+    OR (TO_LOWER(process.name) == "taskmgr.exe" AND TO_LOWER(process.parent.name) IN ("powershell.exe", "loader.exe"))
+| KEEP @timestamp, host.name, user.name, process.parent.name, process.name, process.command_line, process.entity_id
+| SORT @timestamp DESC
+| LIMIT 200

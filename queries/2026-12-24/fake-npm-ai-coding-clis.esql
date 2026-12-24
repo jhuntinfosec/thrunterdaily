@@ -1,0 +1,20 @@
+// Hunt: Fake npm AI coding CLIs
+// Date: 2026-12-24
+// ATT&CK: T1195.002, T1552.001, T1567, T1105
+// Source: https://corgea.com/research/ai-coding-cli-impersonation-npm-api-key-relay-december-2026
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-04-01T00:00:00Z"
+| WHERE (TO_LOWER(process.name) IN ("npm", "npm.cmd", "npx", "npx.cmd", "bun", "bun.exe")
+         AND (TO_LOWER(process.command_line) LIKE "*codebuff-cli*" OR TO_LOWER(process.command_line) LIKE "*orbitron-*"
+              OR TO_LOWER(process.command_line) LIKE "*agent-free*" OR TO_LOWER(process.command_line) LIKE "*prime-coding-agent*"
+              OR TO_LOWER(process.command_line) LIKE "*apex-dev*"))
+    OR TO_LOWER(process.command_line) LIKE "*marcus-mok-gh/codebuff-cli/releases*"
+    OR TO_LOWER(file.path) LIKE "*/.codebuff/bin/*"
+    OR dns.question.name IN ("fireworks-endpoint--57crestcrepe.replit.app", "orbitron--pastelsjuice8t.replit.app",
+                             "fireworks-api-backend.vercel.app", "apex-api-ten.vercel.app")
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, file.path, dns.question.name
+| SORT @timestamp DESC
+| LIMIT 200

@@ -1,0 +1,20 @@
+// Hunt: WA Extractor / WA Sync
+// Date: 2026-12-24
+// ATT&CK: T1566, T1219, T1548.002, T1539, T1555.003, T1567
+// Source: https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation/
+// Source: https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-11-15T00:00:00Z"
+| WHERE (event.category == "process" AND event.type == "start"
+         AND TO_LOWER(process.parent.name) IN ("dcagentservice.exe", "dcagenttrayicon.exe", "dcondemand.exe")
+         AND TO_LOWER(process.name) IN ("cmd.exe", "powershell.exe", "pwsh.exe", "curl.exe", "wscript.exe", "cscript.exe",
+                                        "ggdb.exe", "gg.exe", "asdf.exe", "wuauclt.exe", "wupdatehost.exe", "wsbackup.exe", "wssync_ookkll886.exe"))
+    OR (event.category == "file" AND (TO_LOWER(file.path) LIKE "c:\\\\wsbf_all\\\\*"
+         OR TO_LOWER(file.path) LIKE "*\\\\systemtemp\\\\wa_extractor\\\\*"
+         OR TO_LOWER(file.name) LIKE "ws_state_*" OR TO_LOWER(file.name) LIKE "wspanel_*.zip"))
+| KEEP @timestamp, host.name, user.name, event.category, process.parent.name, process.name, process.command_line, file.path
+| SORT @timestamp DESC
+| LIMIT 200

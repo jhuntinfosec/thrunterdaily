@@ -1,0 +1,18 @@
+// Hunt: Coordinated fake-software download campaign swaps infostealers behind one release URL
+// Date: 2026-12-24
+// ATT&CK: T1204.002, T1036, T1027, T1547.001, T1071
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-Campaign-switches-from-SalatStealer-to-Remus.txt
+// Source: https://x.com/Unit42_Intel/status/2135855726085968294
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-10-20T00:00:00Z"
+| WHERE (event.category == "process" AND TO_LOWER(process.name) == "setup.exe"
+         AND (TO_LOWER(process.executable) LIKE "*\\\\downloads\\\\*" OR TO_LOWER(process.executable) LIKE "*\\\\temp\\\\*"))
+    OR (event.category == "file" AND TO_LOWER(file.path) LIKE "*\\\\start menu\\\\programs\\\\startup\\\\javaupdate.lnk")
+    OR (event.category == "file" AND TO_LOWER(file.name) IN ("jucheck.exe", "javaupdate.vbs") AND TO_LOWER(file.path) LIKE "*\\\\appdata\\\\local\\\\*")
+    OR (event.category == "network" AND destination.port == 30 AND NOT CIDR_MATCH(TO_STRING(destination.ip), "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8"))
+| KEEP @timestamp, host.name, user.name, event.category, event.action, process.name, process.executable, process.command_line, file.path, destination.ip, destination.port
+| SORT @timestamp DESC
+| LIMIT 200

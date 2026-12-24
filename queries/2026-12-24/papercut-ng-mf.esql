@@ -1,0 +1,18 @@
+// Hunt: PaperCut NG/MF
+// Date: 2026-12-24
+// ATT&CK: T1190, T1136, T1098, T1505.003, T1070, T1071
+// Source: https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/
+// Source: https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z" AND event.type == "start"
+| WHERE TO_LOWER(process.parent.name) IN ("pc-app.exe", "pc-app", "java", "java.exe")
+    AND (TO_LOWER(process.parent.command_line) LIKE "*papercut*" OR TO_LOWER(process.parent.executable) LIKE "*papercut*")
+| WHERE TO_LOWER(process.name) IN ("cmd.exe", "powershell.exe", "pwsh.exe", "sh", "bash", "dash",
+                                   "curl", "curl.exe", "wget", "wget.exe", "certutil.exe", "bitsadmin.exe",
+                                   "python", "python3", "nc", "ncat", "whoami", "whoami.exe", "net.exe", "net1.exe")
+| KEEP @timestamp, host.name, process.parent.name, process.parent.command_line, process.name, process.command_line, process.executable, user.name
+| SORT @timestamp DESC
+| LIMIT 200

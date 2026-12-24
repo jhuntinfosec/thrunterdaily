@@ -1,0 +1,15 @@
+// Hunt: PaperCut NG/MF
+// Date: 2026-12-24
+// ATT&CK: T1190, T1136, T1098, T1505.003, T1070, T1071
+// Source: https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/
+// Source: https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.file-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| WHERE (TO_LOWER(file.path) LIKE "*papercut*lib-ext*" AND event.action IN ("creation", "modification", "rename"))
+    OR (TO_LOWER(file.path) LIKE "*papercut*server*logs*server.log*" AND event.action IN ("deletion", "modification"))
+| KEEP @timestamp, host.name, event.action, file.path, file.name, file.hash.sha256, process.name, process.executable, user.name
+| SORT @timestamp DESC
+| LIMIT 200

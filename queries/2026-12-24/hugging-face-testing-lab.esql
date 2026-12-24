@@ -1,0 +1,19 @@
+// Hunt: Hugging Face "testing lab"
+// Date: 2026-12-24
+// ATT&CK: T1195.002, T1059.006, T1552.005, T1046, T1071.001
+// Source: https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab
+// Source: https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html
+// Briefing: hunting/2026-12-24.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-15T00:00:00Z"
+| WHERE destination.ip == "169.254.169.254"
+    OR dns.question.name IN ("metadata.google.internal", "webhook.site")
+    OR TO_LOWER(url.domain) == "webhook.site"
+    OR (event.category == "process" AND event.type == "start"
+        AND TO_LOWER(process.parent.name) IN ("python", "python3", "python3.11", "python3.12")
+        AND TO_LOWER(process.name) IN ("sh", "bash", "curl", "wget", "env", "id", "whoami"))
+| KEEP @timestamp, host.name, process.name, process.command_line, process.parent.name, destination.ip, destination.port, dns.question.name, url.domain
+| SORT @timestamp DESC
+| LIMIT 200
