@@ -1,0 +1,20 @@
+// Hunt: Eclipse Adoptium CI compromise
+// Date: 2026-12-25
+// ATT&CK: T1195.002, T1552.001, T1078.004, T1552.005, T1102
+// Source: https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+// Source: https://safedep.io/blog/adoptium-ci-secrets
+// Source: https://github.com/adoptium/infrastructure/issues/4634
+// Source: https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html
+// Briefing: hunting/2026-12-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= "2026-12-24T12:49:00Z" AND event.type == "start"
+| WHERE TO_LOWER(process.command_line) LIKE "*packages.adoptium.net*"
+    OR TO_LOWER(process.command_line) LIKE "*api.adoptium.net*"
+    OR TO_LOWER(process.command_line) LIKE "*adoptopenjdk/*"
+    OR (TO_LOWER(process.name) IN ("apt", "apt-get", "dpkg", "dnf", "yum", "zypper", "apk")
+        AND (TO_LOWER(process.command_line) LIKE "*temurin-*" OR TO_LOWER(process.command_line) LIKE "*adoptium-*"))
+| KEEP @timestamp, host.name, user.name, process.name, process.command_line, process.parent.name
+| SORT @timestamp DESC
+| LIMIT 200

@@ -1,0 +1,34 @@
+// Hunt: Lazarus (aka Hidden Cobra)
+// Date: 2026-12-25
+// ATT&CK: T1543.003, T1547.002, T1574.001, T1055, T1059.003, T1134, T1056.001, T1115, T1555.003, T1071.001, T1027
+// Source: https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+// Source: https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html
+// Briefing: hunting/2026-12-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= "2026-09-01T00:00:00Z"
+| WHERE TO_LOWER(file.path) LIKE "*\\\\appdata\\\\local\\\\openai\\\\wininet.dll"
+    OR TO_LOWER(file.path) LIKE "*\\\\appdata\\\\local\\\\dnscache\\\\sspicli.dll"
+    OR TO_LOWER(file.path) LIKE "*\\\\appdata\\\\local\\\\line\\\\sspicli.dll"
+    OR TO_LOWER(file.path) LIKE "*\\\\appdata\\\\local\\\\intel\\\\npu.dll"
+    OR TO_LOWER(file.path) LIKE "*\\\\appdata\\\\local\\\\intel\\\\npu\\\\mscoree.dll"
+    OR TO_LOWER(file.path) LIKE "*\\\\appdata\\\\roaming\\\\ngroks\\\\wtsapi32.dll"
+    OR TO_LOWER(file.path) LIKE "*\\\\windows\\\\system32\\\\c_270*"
+    OR TO_LOWER(file.path) LIKE "*\\\\windows\\\\system32\\\\c_2710*"
+    OR TO_LOWER(process.command_line) LIKE "*wmdmpmsp*"
+    OR file.hash.sha256 IN ("b0589ba662ed62472e8f27a72ee2b7ef0ec093a484b389687f14bf314a6227b4",
+        "34817cd16f40fa603353445b1fcf0ad38349d6eba67305e6b657da60becb2393",
+        "6153ee1f6687b88f40d6b41e6885588662f1444360abd3b9f49bf769b2b63d4f",
+        "ad3e15a6ecd1a8170351c160782ebba27be91b5ea7b321ab36eb50210e8ba6dc",
+        "3af5231517cab5da9930b0cf5b78c834e7fe854310b1d7fd2609a776abc0d474",
+        "b05b306636b59a8e6b615b2c33e420b024f6ed470b02840aa73903e3f409c564",
+        "5b2657c7274f5dd9713dc00bda902bfa81b55496c28f800034ee000d102df5f3",
+        "22b5650755037e9b1432e7fdf02eb68b0898796f6b092db9b9e33cb0427cea61",
+        "8e666f2a65191c4fe1edd378657022d80992398d4ccdb058bb41499299163d24",
+        "bc183e2088c4a3874c4048463dc5f6bda91399a6ad958eea3de5ccff49a9541a",
+        "65d9bad2a743038bf27ed8afde624a5de13cdf8e25fb4539e80e9b98e6aab1d3")
+    OR dns.question.name IN ("coolinfo.online", "directormanage.site")
+| KEEP @timestamp, host.name, event.category, file.path, process.name, process.command_line, process.parent.name, file.hash.sha256, dns.question.name, registry.path
+| SORT @timestamp DESC
+| LIMIT 200

@@ -1,0 +1,45 @@
+type,value,context,briefing,source_url
+domain,93ymtz[.]dnslog[.]cn,Eclipse Adoptium CI compromise,hunting/2026-12-25.md,
+url,hxxp://93ymtz[.]dnslog[.]cn/probe957-cc47de5a0092/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz,Eclipse Adoptium CI compromise,hunting/2026-12-25.md,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+domain,dnslog[.]cn,Eclipse Adoptium CI compromise,hunting/2026-12-25.md,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+sha256,d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d,anacron supply-chain backdoor CVE-2026-159651,hunting/2026-12-25.md,https://www.openwall.com/lists/oss-security/2026/12/24/12
+url,hxxps://coolinfo[.]online/main[.]php,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+url,hxxps://directormanage[.]site/main[.]php,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,b0589ba662ed62472e8f27a72ee2b7ef0ec093a484b389687f14bf314a6227b4,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,34817cd16f40fa603353445b1fcf0ad38349d6eba67305e6b657da60becb2393,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,6153ee1f6687b88f40d6b41e6885588662f1444360abd3b9f49bf769b2b63d4f,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,ad3e15a6ecd1a8170351c160782ebba27be91b5ea7b321ab36eb50210e8ba6dc,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,3af5231517cab5da9930b0cf5b78c834e7fe854310b1d7fd2609a776abc0d474,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,b05b306636b59a8e6b615b2c33e420b024f6ed470b02840aa73903e3f409c564,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,5b2657c7274f5dd9713dc00bda902bfa81b55496c28f800034ee000d102df5f3,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,22b5650755037e9b1432e7fdf02eb68b0898796f6b092db9b9e33cb0427cea61,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,8e666f2a65191c4fe1edd378657022d80992398d4ccdb058bb41499299163d24,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,bc183e2088c4a3874c4048463dc5f6bda91399a6ad958eea3de5ccff49a9541a,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+sha256,65d9bad2a743038bf27ed8afde624a5de13cdf8e25fb4539e80e9b98e6aab1d3,Lazarus (aka Hidden Cobra),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+domain,duckdns[.]org,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+domain,handsomegay[.]cv,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+domain,imstraight[.]cv,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+domain,votefortrump[.]info,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+sha256,246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+sha256,989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+sha256,8eee440dbe1302a2a2d1e6abde9dcbbe755c9e44e4fe1fdf37cc94221c72e694,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+sha256,7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+domain,mopsteam[.]cc,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+domain,mopsikimilie[.]cc,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+ip,196[.]251[.]122[.]57,Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's,hunting/2026-12-25.md,https://www.air.security/blog-posts/skillroulette
+url,sdk[.]51[.]la/js-sdk-pro.min.js,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+url,cdn[.]data-2935[.]com/app.vue.js,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+url,www[.]edgecdnstatic[.]com/start-view.html,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+url,www[.]cdnjsver[.]com/dist/decoy-entry.html,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+url,www[.]cdnjsver[.]com/dist/frame.html,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+ip,166[.]117[.]1[.]203:8888,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+ip,76[.]223[.]29[.]222,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+sha256,bb49445b85e4b240779d178d33f34752ab1ae43675979e95e6afab09bfa117b6,DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK,hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+domain,*.dnslog[.]cn,Adoptium CI compromise (StepSecurity),hunting/2026-12-25.md,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+domain,coolinfo[.]online,Lazarus BLINDINGCAN (Gen Digital),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+domain,directormanage[.]site,Lazarus BLINDINGCAN (Gen Digital),hunting/2026-12-25.md,https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain
+domain,sdk[.]51[.]la,DarkSword via 51LA SDK (MalwareHunter),hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+domain,cdn[.]data-2935[.]com,DarkSword via 51LA SDK (MalwareHunter),hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+domain,www[.]edgecdnstatic[.]com,DarkSword via 51LA SDK (MalwareHunter),hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+domain,www[.]cdnjsver[.]com,DarkSword via 51LA SDK (MalwareHunter),hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106
+ip,166[.]117[.]1[.]203,DarkSword via 51LA SDK (MalwareHunter),hunting/2026-12-25.md,https://x.com/Malwarehunterr/status/2136216983649780106

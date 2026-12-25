@@ -1,0 +1,22 @@
+// Hunt: ARTEX agents against US government organizations and defense suppliers
+// Date: 2026-12-25
+// ATT&CK: T1190, T1136, T1505.003, T1110.004
+// Source: https://socradar.io/research/artex-agents-us-government-networks/
+// Source: https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429
+// Briefing: hunting/2026-12-25.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-11-01T00:00:00Z"
+| WHERE TO_LOWER(user_agent.original) LIKE "*artex-shodan-skill*"
+    OR TO_LOWER(user_agent.original) LIKE "*artex-fofa-skill*"
+    OR TO_LOWER(url.original) LIKE "*artx877*"
+    OR TO_LOWER(url.original) LIKE "*artexrune8437f3*"
+    OR TO_LOWER(file.name) LIKE "artx877*"
+    OR TO_LOWER(file.name) LIKE "artex4954-*"
+    OR TO_LOWER(file.name) LIKE "artex29282*"
+    OR TO_LOWER(user.name) RLIKE "(pentest-i|zzpentest|artexi)[0-9]+.*"
+    OR TO_LOWER(user.target.name) RLIKE "(pentest-i|zzpentest|artexi)[0-9]+.*"
+| KEEP @timestamp, host.name, source.ip, user.name, user.target.name, user_agent.original, url.original, http.response.status_code, file.path, event.action
+| SORT @timestamp DESC
+| LIMIT 200

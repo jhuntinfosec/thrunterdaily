@@ -1,0 +1,24 @@
+// Hunt: Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's Lair download swap; new server domains
+// Date: 2026-12-25
+// ATT&CK: T1195.002, T1562.001, T1112, T1055, T1006, T1555.003, T1552.001, T1041, T1568.002
+// Source: https://www.air.security/blog-posts/skillroulette
+// Briefing: hunting/2026-12-25.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| WHERE dns.question.name IN ("handsomegay.cv", "imstraight.cv", "votefortrump.info", "mopsteam.cc", "mopsikimilie.cc")
+    OR dns.question.name RLIKE """(lav|ini){6}\.duckdns\.org"""
+    OR (destination.port == 1488
+        AND NOT CIDR_MATCH(TO_STRING(destination.ip), "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8"))
+    OR TO_LOWER(registry.path) LIKE "*\\\\software\\\\winrar\\\\libs*"
+    OR TO_LOWER(registry.path) LIKE "*\\\\software\\\\microsoft\\\\eventsystem*"
+    OR (TO_LOWER(process.command_line) LIKE "*add-mppreference*"
+        AND TO_LOWER(process.command_line) LIKE "*programdata\\\\windows\\\\microsoft*")
+    OR file.hash.sha256 IN ("246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211",
+        "989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520",
+        "8eee440dbe1302a2a2d1e6abde9dcbbe755c9e44e4fe1fdf37cc94221c72e694",
+        "7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31")
+| KEEP @timestamp, host.name, event.category, process.name, process.command_line, registry.path, registry.value, dns.question.name, destination.ip, destination.port, file.hash.sha256
+| SORT @timestamp DESC
+| LIMIT 200
