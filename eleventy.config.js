@@ -3,6 +3,7 @@ const path = require("node:path");
 const MarkdownIt = require("markdown-it");
 const selectLatestEdition = require("./lib/latest-edition");
 const wrapCodeBlocks = require("./lib/wrap-code-blocks");
+const { addHeadingAnchors } = require("./lib/heading-anchors");
 
 // linkify off: briefings already use explicit markdown links, and bare
 // tokens like ASP.NET must not become http://ASP.NET.
@@ -52,7 +53,7 @@ function loadBriefings(section) {
         date,
         title: extractTitle(raw),
         topline: extractTopline(raw),
-        content: md.render(raw),
+        content: section === "hunting" ? addHeadingAnchors(md.render(raw), raw) : md.render(raw),
         url: `/${section}/${date}/`,
       };
     })
@@ -77,7 +78,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
 
   eleventyConfig.addFilter("editionDate", formatEditionDate);
-  eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
+  eleventyConfig.addFilter("json", (value) => JSON.stringify(value).replace(/</g, "\\u003c"));
 
   eleventyConfig.addGlobalData("huntingBriefings", () => loadBriefings("hunting"));
   eleventyConfig.addGlobalData("intelBriefings", () => loadBriefings("intel"));

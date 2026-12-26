@@ -1,0 +1,182 @@
+---
+layout: layouts/base.njk
+title: ATT&CK Heatmap
+nav: attack
+permalink: /attack/
+description: MITRE ATT&CK heatmap and emerging TTPs from daily hunting briefings.
+eleventyComputed:
+  editionDate: "{{ attackHeatmap.asOf }}"
+---
+{% set heatmap = attackHeatmap.windows["7"] %}
+{% set emerging = attackHeatmap.emerging %}
+
+<section class="attack-page" data-attack-page data-pagefind-ignore>
+  <header class="archive-header">
+    <h1>ATT&amp;CK</h1>
+    <p>
+      Technique density from hunting briefings
+      {% if attackHeatmap.asOf %}
+      through {{ attackHeatmap.asOf | editionDate }}.
+      {% else %}
+      .
+      {% endif %}
+      Cells shade by citation frequency in the selected window.
+    </p>
+  </header>
+
+  <section class="emerging" aria-labelledby="emerging-heading">
+    <div class="attack-section-head">
+      <h2 id="emerging-heading">Emerging TTPs</h2>
+      {% if emerging.currentWindow %}
+      <p>
+        Latest 7 days ({{ emerging.currentWindow.start }} to {{ emerging.currentWindow.end }})
+        versus the previous 7 days ({{ emerging.previousWindow.start }} to {{ emerging.previousWindow.end }}).
+        <strong>NEW</strong> marks techniques with no earlier appearance in the hunting archive.
+      </p>
+      {% endif %}
+    </div>
+
+    {% if emerging.techniques.length %}
+    <ol class="emerging-list">
+      {% for technique in emerging.techniques %}
+      {% if loop.index <= 12 %}
+      <li class="emerging-card{% if technique.isNew %} emerging-card--new{% endif %}">
+        <div class="emerging-card-top">
+          <button type="button" class="technique-link" data-technique-id="{{ technique.id }}">
+            <span class="technique-id">{{ technique.id }}</span>
+            <span class="technique-name">{{ technique.name }}</span>
+          </button>
+          {% if technique.isNew %}
+          <span class="emerging-badge emerging-badge--new">NEW</span>
+          {% else %}
+          <span class="emerging-badge emerging-badge--up">+{{ technique.delta }} WoW</span>
+          {% endif %}
+        </div>
+        <p class="emerging-counts">
+          {{ technique.currentCount }} this week
+          <span aria-hidden="true">·</span>
+          {{ technique.previousCount }} prior week
+          {% if technique.parent %}
+          <span aria-hidden="true">·</span>
+          {{ technique.parent }} {{ technique.parentName }}
+          {% endif %}
+        </p>
+        <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }}">
+          {% for value in technique.sparkline %}
+          <span class="sparkline-bar" style="--spark: {{ value / technique.sparkMax }}" title="{{ value }}"></span>
+          {% endfor %}
+        </div>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ol>
+    {% if emerging.techniques.length > 12 %}
+    <details class="emerging-more">
+      <summary data-emerging-more-label data-closed-label="Show {{ emerging.techniques.length - 12 }} more emerging techniques" data-open-label="Hide extra emerging techniques">Show {{ emerging.techniques.length - 12 }} more emerging techniques</summary>
+      <ol class="emerging-list">
+        {% for technique in emerging.techniques %}
+        {% if loop.index > 12 %}
+        <li class="emerging-card{% if technique.isNew %} emerging-card--new{% endif %}">
+          <div class="emerging-card-top">
+            <button type="button" class="technique-link" data-technique-id="{{ technique.id }}">
+              <span class="technique-id">{{ technique.id }}</span>
+              <span class="technique-name">{{ technique.name }}</span>
+            </button>
+            {% if technique.isNew %}
+            <span class="emerging-badge emerging-badge--new">NEW</span>
+            {% else %}
+            <span class="emerging-badge emerging-badge--up">+{{ technique.delta }} WoW</span>
+            {% endif %}
+          </div>
+          <p class="emerging-counts">
+            {{ technique.currentCount }} this week
+            <span aria-hidden="true">·</span>
+            {{ technique.previousCount }} prior week
+            {% if technique.parent %}
+            <span aria-hidden="true">·</span>
+            {{ technique.parent }} {{ technique.parentName }}
+            {% endif %}
+          </p>
+          <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }}">
+            {% for value in technique.sparkline %}
+            <span class="sparkline-bar" style="--spark: {{ value / technique.sparkMax }}" title="{{ value }}"></span>
+            {% endfor %}
+          </div>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ol>
+    </details>
+    {% endif %}
+    {% else %}
+    <p class="attack-empty">No rising or new techniques in the latest 7-day window.</p>
+    {% endif %}
+  </section>
+
+  <section class="heatmap-panel" aria-labelledby="heatmap-heading">
+    <div class="attack-section-head">
+      <h2 id="heatmap-heading">Technique heatmap</h2>
+      <div class="window-toggle" role="group" aria-label="Time window">
+        <button type="button" data-window="7" aria-pressed="true">Last 7 days</button>
+        <button type="button" data-window="30" aria-pressed="false">Last 30 days</button>
+        <button type="button" data-window="all" aria-pressed="false">All time</button>
+      </div>
+    </div>
+    <p class="heatmap-meta" data-heatmap-meta>
+      {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} citations
+    </p>
+
+    <aside class="technique-detail" data-technique-detail hidden>
+      <h2 data-detail-title>Technique details</h2>
+      <p data-detail-meta></p>
+      <p><a data-detail-mitre href="https://attack.mitre.org/" rel="noopener noreferrer">MITRE ATT&amp;CK</a></p>
+      <ol class="detail-citations" data-detail-citations></ol>
+    </aside>
+
+    <div class="heatmap" data-heatmap>
+      {% for tactic in heatmap.tactics %}
+      {% if tactic.techniques.length %}
+      <section class="heatmap-tactic">
+        <h3>{{ tactic.name }}</h3>
+        <div class="heatmap-cells">
+          {% for technique in tactic.techniques %}
+          <button
+            type="button"
+            class="heatmap-cell heatmap-cell--{{ technique.level }}"
+            data-technique-id="{{ technique.id }}"
+            title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}"
+          >
+            <span class="technique-id">{{ technique.id }}</span>
+            <span class="technique-name">{{ technique.name }}</span>
+            <span class="heatmap-count">{{ technique.count }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% endfor %}
+
+      {% for group in heatmap.other %}
+      <section class="heatmap-tactic heatmap-tactic--other">
+        <h3>{{ group.name }}</h3>
+        <div class="heatmap-cells">
+          {% for technique in group.techniques %}
+          <button
+            type="button"
+            class="heatmap-cell heatmap-cell--{{ technique.level }}"
+            data-technique-id="{{ technique.id }}"
+            title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}"
+          >
+            <span class="technique-id">{{ technique.id }}</span>
+            <span class="technique-name">{{ technique.name }}</span>
+            <span class="heatmap-count">{{ technique.count }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+
+</section>
+<script src="/js/attack.js" defer></script>
