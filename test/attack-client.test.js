@@ -193,12 +193,14 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
     tactics: [
       { id: "TA0002", name: "Execution", techniques: [powershell] },
       { id: "TA0003", name: "Persistence", techniques: [powershell] },
+      { id: "TA0004", name: "Privilege Escalation", techniques: [] },
     ],
-    other: [{ matrix: "mobile", name: "Mobile", techniques: [mobile] }],
+    other: [{ matrix: "mobile", name: "Mobile", techniques: [mobile] },
+      { matrix: "ics", name: "ICS", techniques: [] }],
   };
   const longerTechnique = { ...powershell, count: 4 };
   const long = { ...short, start: "2026-09-28", citationCount: 5, techniques: [longerTechnique, mobile],
-    tactics: short.tactics.map((tactic) => ({ ...tactic, techniques: [longerTechnique] })) };
+    tactics: short.tactics.map((tactic) => ({ ...tactic, techniques: tactic.techniques.length ? [longerTechnique] : [] })) };
   const payload = { asOf: "2026-12-26", windows: { "7": short, "90": long } };
   const requests = [];
   runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
@@ -236,6 +238,11 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   assert.match(nodes["window-range"].textContent, /2026-09-28 to 2026-12-26/);
   // Two tactic placements, one logical technique and four citations.
   assert.equal((html().match(/data-technique-id="T1059.001"/g) || []).length, 2);
+  assert.match(html(), /class="heatmap-enterprise"/);
+  assert.match(html(), /<details class="heatmap-tactic" data-heatmap-group="TA0004" open>/);
+  assert.match(html(), /No archive citations/);
+  assert.match(html(), /No matching techniques/);
+  assert.match(html(), /Other matrices and unmapped techniques/);
 
   select("attack-tactic", "TA0002");
   await flush();
@@ -254,6 +261,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   await flush();
   assert.match(html(), /T1404/);
   assert.doesNotMatch(html(), /T1059/);
+  assert.doesNotMatch(html(), /class="heatmap-enterprise"/);
   assert.equal(meta.textContent, "1 of 2 techniques · 1 of 5 citations");
   nodes["attack-reset"].events.click();
   search("t1059.001");

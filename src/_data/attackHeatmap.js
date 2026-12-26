@@ -1,6 +1,6 @@
 const path = require("node:path");
 const { loadAttackCitations, listBriefingFiles } = require("../../lib/attack-extract");
-const { buildAttackView, buildClientPayload } = require("../../lib/attack-heatmap");
+const { buildAttackView, buildClientPayload, HEAT_BANDS } = require("../../lib/attack-heatmap");
 
 module.exports = function attackHeatmap() {
   const rootDir = path.join(__dirname, "../..");
@@ -10,6 +10,7 @@ module.exports = function attackHeatmap() {
   });
   const firstBriefing = listBriefingFiles(path.join(rootDir, "hunting"))[0];
   const view = buildAttackView(citations, { archiveStart: firstBriefing?.slice(0, -3) });
+  view.heatBands = HEAT_BANDS;
   view.clientPayload = buildClientPayload(view);
   view.editionDate = view.asOf;
   return view;

@@ -255,3 +255,27 @@ test("90-day and all-time payloads expose inclusive UTC bounds", () => {
   assert.equal(data.windows.all.end, "2026-12-26");
   assert.equal(data.windows.all.citationCount, 3);
 });
+
+test("heatmap bands are absolute, including when window maxima change", () => {
+  const { heatLevel } = require("../lib/attack-heatmap");
+  assert.deepEqual([0, 1, 2, 3, 4, 7, 8, 15, 16, 100].map(heatLevel),
+    [0, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+
+  const rows = [
+    { ...meta, date: "2026-12-25", id: "T1059", context: "Recent interpreter" },
+    ...Array.from({ length: 20 }, (_, i) => ({
+      ...meta, date: "2026-11-30", id: "T1190", context: "Older citation " + i,
+    })),
+  ];
+  const week = buildHeatmap(rows, { asOf: "2026-12-25", days: 7 });
+  const month = buildHeatmap(rows, { asOf: "2026-12-25", days: 30 });
+  assert.equal(week.maxCount, 1);
+  assert.equal(month.maxCount, 20);
+  assert.equal(week.techniques.find((t) => t.id === "T1059").level, 1);
+  assert.equal(month.techniques.find((t) => t.id === "T1059").level, 1);
+  assert.equal(month.techniques.find((t) => t.id === "T1190").level, 5);
+  assert.deepEqual(week.tactics.map((tactic) => tactic.id), month.tactics.map((tactic) => tactic.id));
+  assert.ok(week.tactics.some((tactic) => !tactic.techniques.length));
+  assert.deepEqual(week.other.map((group) => group.matrix), ["mobile", "ics", "unmapped"]);
+  assert.ok(week.other.every((group) => !group.techniques.length));
+});

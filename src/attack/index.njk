@@ -20,7 +20,7 @@ eleventyComputed:
       {% else %}
       .
       {% endif %}
-      Cells shade by citation frequency in the selected window.
+      Cells shade by absolute citation counts in the selected window, not estimated adversary prevalence.
     </p>
   </header>
 
@@ -132,48 +132,50 @@ eleventyComputed:
       <ol class="detail-citations" data-detail-citations></ol>
     </aside>
 
-    <div class="heatmap" data-heatmap>
-      {% for tactic in heatmap.tactics %}
-      {% if tactic.techniques.length %}
-      <section class="heatmap-tactic">
-        <h3>{{ tactic.name }}</h3>
-        <div class="heatmap-cells">
-          {% for technique in tactic.techniques %}
-          <button
-            type="button"
-            class="heatmap-cell heatmap-cell--{{ technique.level }}"
-            data-technique-id="{{ technique.id }}"
-            title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}"
-          >
-            <span class="technique-id">{{ technique.id }}</span>
-            <span class="technique-name">{{ technique.name }}</span>
-            <span class="heatmap-count">{{ technique.count }}</span>
-          </button>
-          {% endfor %}
-        </div>
-      </section>
-      {% endif %}
+    <div class="heatmap-legend" aria-label="Citation count legend">
+      <strong>Citations per technique</strong>
+      {% for band in attackHeatmap.heatBands %}
+      <span class="heatmap-legend-swatch heatmap-cell--{{ band.level }}">{{ band.label }}</span>
       {% endfor %}
+      <span class="heatmap-legend-empty">No archive citations</span>
+    </div>
+    <p class="heatmap-note">Enterprise techniques can appear under more than one tactic; totals count each technique once. Empty columns mean no citations in this archive window, not an absence of attacker activity. Scroll the matrix horizontally on desktop, or expand and collapse tactics on mobile.</p>
 
-      {% for group in heatmap.other %}
-      <section class="heatmap-tactic heatmap-tactic--other">
-        <h3>{{ group.name }}</h3>
+    {% macro groupColumn(group, other=false) %}
+      <details class="heatmap-tactic{% if other %} heatmap-tactic--other{% endif %}" data-heatmap-group="{{ group.id }}" open>
+        <summary class="heatmap-tactic-heading">
+          <span>{{ group.name }}</span>
+          <span class="heatmap-tactic-count">{{ group.techniques.length }} techniques</span>
+        </summary>
         <div class="heatmap-cells">
           {% for technique in group.techniques %}
-          <button
-            type="button"
-            class="heatmap-cell heatmap-cell--{{ technique.level }}"
+          <button type="button" class="heatmap-cell heatmap-cell--{{ technique.level }}"
             data-technique-id="{{ technique.id }}"
-            title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}"
-          >
+            title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}">
             <span class="technique-id">{{ technique.id }}</span>
             <span class="technique-name">{{ technique.name }}</span>
-            <span class="heatmap-count">{{ technique.count }}</span>
+            <span class="heatmap-count" aria-label="{{ technique.count }} citations">{{ technique.count }}</span>
           </button>
+          {% else %}
+          <p class="heatmap-empty-cell">{% if heatmap.asOf %}No archive citations{% else %}No dated citation data{% endif %}</p>
           {% endfor %}
         </div>
-      </section>
-      {% endfor %}
+      </details>
+    {% endmacro %}
+    <div class="heatmap" data-heatmap>
+      {% if not heatmap.asOf %}<p class="attack-empty">No dated citation data is available.</p>{% endif %}
+      <h3 class="heatmap-matrix-title">Enterprise ATT&amp;CK</h3>
+      <div class="heatmap-enterprise" role="region" aria-label="Enterprise ATT&CK tactic matrix" tabindex="0">
+        {% for tactic in heatmap.tactics %}
+          {{ groupColumn(tactic) }}
+        {% endfor %}
+      </div>
+      <h3 class="heatmap-matrix-title">Other matrices and unmapped techniques</h3>
+      <div class="heatmap-other">
+        {% for group in heatmap.other %}
+          {{ groupColumn(group, true) }}
+        {% endfor %}
+      </div>
     </div>
   </section>
 

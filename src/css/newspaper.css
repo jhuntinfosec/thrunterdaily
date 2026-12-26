@@ -889,39 +889,125 @@ a:hover {
 
 .sparkline-bar--zero { height: 1px; opacity: 0.2; }
 
-.heatmap {
-  display: grid;
-  gap: 1rem;
+.heatmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-meta);
+  font-size: 0.76rem;
+  margin-bottom: 0.35rem;
 }
 
-@media (min-width: 980px) {
-  .heatmap {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.heatmap-legend-swatch,
+.heatmap-legend-empty {
+  border: 1px solid var(--rule);
+  min-width: 2.2rem;
+  text-align: center;
+  padding: 0.16rem 0.4rem;
+}
+
+.heatmap-legend-empty { border-style: dashed; }
+.heatmap-note { color: var(--ink-soft); font-size: 0.85rem; margin: 0.25rem 0 1rem; }
+.heatmap { min-width: 0; }
+.heatmap-matrix-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 1rem 0 0.55rem;
+}
+
+.heatmap-enterprise,
+.heatmap-other {
+  display: grid;
+  scroll-margin-top: 12rem;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
 .heatmap-tactic {
-  border-top: 2px solid var(--rule);
-  padding-top: 0.55rem;
+  min-width: 0;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-.heatmap-tactic h3 {
-  margin: 0 0 0.55rem;
+.heatmap-tactic-heading {
+  padding: 0.5rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--newsprint-deep);
   font-family: var(--font-meta);
+  font-weight: 700;
   font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.heatmap-tactic-count {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  margin-top: 0.15rem;
 }
 
 .heatmap-cells {
   display: grid;
   gap: 0.35rem;
+  padding: 0.4rem;
+}
+
+.heatmap-empty-cell {
+  margin: 0;
+  padding: 0.45rem;
+  border: 1px dashed rgba(17, 17, 17, 0.4);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.heatmap-enterprise:focus-visible,
+.heatmap-tactic-heading:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+@media (min-width: 760px) {
+  .heatmap-enterprise {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(12.5rem, 1fr);
+    overflow: auto;
+    max-height: min(65vh, 42rem);
+    border: 1px solid var(--rule);
+    padding: 0.45rem;
+    align-items: stretch;
+    scrollbar-color: var(--ink-soft) var(--newsprint-deep);
+  }
+
+  .heatmap-enterprise .heatmap-tactic-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 3.6rem;
+  }
+
+  .heatmap-other {
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  }
+}
+
+@media (max-width: 759px) {
+  .heatmap-enterprise,
+  .heatmap-other,
+  .heatmap-tactic { scroll-margin-top: 20rem; }
+  .attack-filter-bar .heatmap-meta { font-size: 0.8rem; }
+}
+
+@media (max-height: 550px) {
+  .heatmap-enterprise,
+  .heatmap-other,
+  .heatmap-tactic { scroll-margin-top: 1rem; }
 }
 
 .heatmap-cell {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.45rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.4rem;
   align-items: baseline;
   width: 100%;
   padding: 0.4rem 0.5rem;
@@ -933,21 +1019,28 @@ a:hover {
   font: inherit;
 }
 
+.heatmap-cell .technique-id { grid-column: 1; }
 .heatmap-cell .technique-name {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  overflow-wrap: anywhere;
   font-size: 0.92rem;
   font-weight: 600;
 }
 
 .heatmap-count {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-meta);
   font-size: 0.78rem;
 }
 
-.heatmap-cell--1 { background: rgba(17, 17, 17, 0.08); }
-.heatmap-cell--2 { background: rgba(17, 17, 17, 0.16); }
-.heatmap-cell--3 { background: rgba(17, 17, 17, 0.28); }
-.heatmap-cell--4 { background: rgba(17, 17, 17, 0.42); color: #f7f4ee; }
-.heatmap-cell--5 { background: rgba(17, 17, 17, 0.62); color: #f7f4ee; }
+.heatmap-cell--1 { background: #e6eef1; color: #111; }
+.heatmap-cell--2 { background: #c4dbe3; color: #111; }
+.heatmap-cell--3 { background: #8fb8c9; color: #111; }
+.heatmap-cell--4 { background: #376d84; color: #fff; }
+.heatmap-cell--5 { background: #16465a; color: #fff; }
 
 .heatmap-cell:hover,
 .heatmap-cell:focus-visible,
@@ -1015,11 +1108,18 @@ a:hover {
   }
 
   .heatmap-cell .heatmap-count {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
     grid-column: 2;
     grid-row: 1;
   }
 
-  .heatmap-cell .technique-name {
+  .heatmap-cell .technique-id { grid-column: 1; }
+.heatmap-cell .technique-name {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  overflow-wrap: anywhere;
     grid-column: 1 / -1;
     grid-row: 2;
     font-size: 0.88rem;
