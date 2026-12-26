@@ -239,3 +239,19 @@ test("catalog follows revoked replacement chains for uncited legacy IDs", () => 
   assert.equal(loginItem.mappedId, "T1647");
   assert.equal(legacySideload.mappedId, "T1574.001");
 });
+
+test("90-day and all-time payloads expose inclusive UTC bounds", () => {
+  const { buildAttackView, buildClientPayload } = require("../lib/attack-heatmap");
+  const citations = ["2026-09-27", "2026-09-28", "2026-12-26", "2026-12-27"].map((date) => ({
+    ...meta, id: "T1059", date, context: "Example " + date,
+  }));
+  const data = buildClientPayload(buildAttackView(citations, {
+    asOf: "2026-12-26", archiveStart: "2026-09-01",
+  }));
+  assert.equal(data.windows[90].start, "2026-09-28");
+  assert.equal(data.windows[90].end, "2026-12-26");
+  assert.equal(data.windows[90].citationCount, 2);
+  assert.equal(data.windows.all.start, "2026-09-01");
+  assert.equal(data.windows.all.end, "2026-12-26");
+  assert.equal(data.windows.all.citationCount, 3);
+});
