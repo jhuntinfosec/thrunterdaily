@@ -4,6 +4,8 @@ title: ATT&CK Heatmap
 nav: attack
 permalink: /attack/
 description: MITRE ATT&CK heatmap and emerging TTPs from daily hunting briefings.
+eleventyComputed:
+  editionDate: "{{ attackHeatmap.asOf }}"
 ---
 {% set heatmap = attackHeatmap.windows["7"] %}
 {% set emerging = attackHeatmap.emerging %}
@@ -70,7 +72,7 @@ description: MITRE ATT&CK heatmap and emerging TTPs from daily hunting briefings
     </ol>
     {% if emerging.techniques.length > 12 %}
     <details class="emerging-more">
-      <summary data-emerging-more-label data-closed-label="Show {{ emerging.techniques.length - 12 }} more rising techniques" data-open-label="Hide extra rising techniques">Show {{ emerging.techniques.length - 12 }} more rising techniques</summary>
+      <summary data-emerging-more-label data-closed-label="Show {{ emerging.techniques.length - 12 }} more emerging techniques" data-open-label="Hide extra emerging techniques">Show {{ emerging.techniques.length - 12 }} more emerging techniques</summary>
       <ol class="emerging-list">
         {% for technique in emerging.techniques %}
         {% if loop.index > 12 %}
@@ -90,6 +92,10 @@ description: MITRE ATT&CK heatmap and emerging TTPs from daily hunting briefings
             {{ technique.currentCount }} this week
             <span aria-hidden="true">·</span>
             {{ technique.previousCount }} prior week
+            {% if technique.parent %}
+            <span aria-hidden="true">·</span>
+            {{ technique.parent }} {{ technique.parentName }}
+            {% endif %}
           </p>
           <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }}">
             {% for value in technique.sparkline %}
@@ -172,6 +178,5 @@ description: MITRE ATT&CK heatmap and emerging TTPs from daily hunting briefings
     </div>
   </section>
 
-  <script type="application/json" id="attack-heatmap-data">{{ attackHeatmap.clientPayload | json | safe }}</script>
 </section>
 <script src="/js/attack.js" defer></script>

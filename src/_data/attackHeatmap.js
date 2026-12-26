@@ -9,5 +9,6 @@ module.exports = function attackHeatmap() {
   });
   const view = buildAttackView(citations);
   view.clientPayload = buildClientPayload(view);
+  view.editionDate = view.asOf;
   return view;
 };

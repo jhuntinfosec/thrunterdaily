@@ -2,6 +2,8 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { extractCitationsFromMarkdown, extractTechniqueIds, loadAttackCitations } = require("../lib/attack-extract");
+const { addHeadingAnchors } = require("../lib/heading-anchors");
+const MarkdownIt = require("markdown-it");
 const { resolveTechnique } = require("../lib/attack-catalog");
 const {
   addDays,
@@ -56,8 +58,44 @@ test("extracts technique IDs from ATT&CK label variants used in hunting briefing
 
   const powershell = citations.find((citation) => citation.id === "T1059.001");
   assert.equal(powershell.context, "1. Example hunt: poisoned updater");
-  assert.equal(powershell.url, "/hunting/2026-12-17/");
+  assert.equal(powershell.url, "/hunting/2026-12-17/#1-example-hunt-poisoned-updater");
   assert.equal(powershell.date, "2026-12-17");
+  assert.equal(citations.find((citation) => citation.id === "T1190" && citation.mapping === "our mapping").mapping, "our mapping");
+  assert.equal(citations.find((citation) => citation.id === "T1133").mapping, "SOCRadar mapping");
+});
+
+test("heading anchors skip topline paragraphs and land on the hunt title", () => {
+  const raw = [
+    "**Threat Hunting Briefing: December 25, 2026**",
+    "",
+    "**Top line:** Hunt the **Eclipse Adoptium CI compromise** first.",
+    "",
+    "**1. Named threat actors**",
+    "",
+    "**1. Eclipse Adoptium CI compromise**",
+    "- **ATT&CK:** T1195.002",
+  ].join("\n");
+  const md = new MarkdownIt({ html: false, linkify: false, typographer: true });
+  const html = addHeadingAnchors(md.render(raw), raw);
+  assert.match(html, /<p id="1-eclipse-adoptium-ci-compromise"><strong>1\. Eclipse Adoptium CI compromise<\/strong><\/p>/);
+  assert.doesNotMatch(html, /<p id="1-eclipse-adoptium-ci-compromise"><strong>Top line:/);
+  const citations = extractCitationsFromMarkdown(raw, meta);
+  assert.equal(citations[0].url, "/hunting/2026-12-17/#1-eclipse-adoptium-ci-compromise");
+});
+
+test("numbered New Detections headings do not become citation context", () => {
+  const raw = [
+    "**5. New Detections**",
+    "**NetScaler Superuser Binding Followed by Authentication Control Removal**",
+    "- **ATT&CK:** T1098 (Account Manipulation), T1556.004 (Modify Authentication Process: Network Device Authentication)",
+  ].join("\n");
+  const citations = extractCitationsFromMarkdown(raw, {
+    ...meta,
+    date: "2026-11-25",
+    url: "/hunting/2026-11-25/",
+  });
+  assert.equal(citations[0].context, "NetScaler Superuser Binding Followed by Authentication Control Removal");
+  assert.match(citations[0].url, /#netscaler-superuser-binding-followed-by-authentication-control-removal$/);
 });
 
 test("maps Enterprise techniques, sub-techniques, and revoked IDs onto official tactics", () => {
@@ -139,6 +177,38 @@ test("emerging TTPs compare the latest week with the prior week and flag NEW tec
   assert.ok(powershell.sparkline.length >= 4);
 });
 
+test("consolidates revoked ATT&CK IDs before heatmap counts and emerging TTP windows", () => {
+  const citations = [
+    { id: "T1574.002", date: "2026-12-14", title: "Prev", context: "Prior sideload A", url: "/hunting/2026-12-14/", section: "hunting" },
+    { id: "T1574.002", date: "2026-12-15", title: "Prev", context: "Prior sideload B", url: "/hunting/2026-12-15/", section: "hunting" },
+    { id: "T1574.001", date: "2026-12-16", title: "Prev", context: "Prior DLL", url: "/hunting/2026-12-16/", section: "hunting" },
+    { id: "T1574.001", date: "2026-12-21", title: "Now", context: "Current DLL A", url: "/hunting/2026-12-21/", section: "hunting" },
+    { id: "T1574.002", date: "2026-12-22", title: "Now", context: "Current sideload", url: "/hunting/2026-12-22/", section: "hunting" },
+    { id: "T1562.001", date: "2026-12-10", title: "Old", context: "Older impair", url: "/hunting/2026-12-10/", section: "hunting" },
+    { id: "T1685", date: "2026-12-24", title: "Now", context: "Current disable tools", url: "/hunting/2026-12-24/", section: "hunting" },
+  ];
+
+  const heatmap = buildHeatmap(citations, { asOf: "2026-12-25", days: null });
+  const dll = heatmap.techniques.find((technique) => technique.id === "T1574.001");
+  const revokedSideload = heatmap.techniques.find((technique) => technique.id === "T1574.002");
+  const disableTools = heatmap.techniques.find((technique) => technique.id === "T1685");
+  const revokedImpair = heatmap.techniques.find((technique) => technique.id === "T1562.001");
+
+  assert.equal(dll.count, 5);
+  assert.equal(revokedSideload, undefined);
+  assert.equal(disableTools.count, 2);
+  assert.equal(revokedImpair, undefined);
+  assert.ok(dll.citations.some((citation) => citation.citedIds.includes("T1574.002")));
+
+  const emerging = buildEmergingTtps(citations, { asOf: "2026-12-25" });
+  const dllTrend = emerging.techniques.find((technique) => technique.id === "T1574.001");
+  const disableToolsTrend = emerging.techniques.find((technique) => technique.id === "T1685");
+  assert.equal(dllTrend, undefined, "folded revoked citations show a week-over-week drop, not a rise");
+  assert.equal(disableToolsTrend.isNew, false, "T1685 is not NEW when T1562.001 already appeared");
+  assert.equal(disableToolsTrend.currentCount, 1);
+  assert.equal(disableToolsTrend.previousCount, 0);
+});
+
 test("loads ATT&CK citations from the hunting archive and stays extensible to other sections", () => {
   const hunting = loadAttackCitations({
     rootDir: path.join(__dirname, ".."),
@@ -154,5 +224,18 @@ test("loads ATT&CK citations from the hunting archive and stays extensible to ot
   assert.ok(hunting.some((citation) => citation.id === "T1190"));
   assert.ok(hunting.some((citation) => citation.id === "T1059.001"));
   assert.ok(hunting.some((citation) => citation.context));
+  assert.equal(
+    hunting.filter((citation) => /new detections/i.test(citation.context)).length,
+    0
+  );
   assert.deepEqual(intel, []);
+});
+
+test("catalog follows revoked replacement chains for uncited legacy IDs", () => {
+  const plist = resolveTechnique("T1150");
+  const loginItem = resolveTechnique("T1162");
+  const legacySideload = resolveTechnique("T1073");
+  assert.equal(plist.mappedId, "T1647");
+  assert.equal(loginItem.mappedId, "T1647");
+  assert.equal(legacySideload.mappedId, "T1574.001");
 });

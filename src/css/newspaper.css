@@ -885,11 +885,16 @@ a:hover {
 }
 
 .detail-citations time,
-.detail-briefing {
+.detail-briefing,
+.detail-mapping {
   display: block;
   font-family: var(--font-meta);
   font-size: 0.78rem;
   color: var(--ink-soft);
+}
+
+.briefing-body p[id] {
+  scroll-margin-top: 1rem;
 }
 
 .detail-citations a {

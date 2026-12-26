@@ -1,14 +1,6 @@
 (function () {
   const root = document.querySelector("[data-attack-page]");
-  const dataNode = document.getElementById("attack-heatmap-data");
-  if (!root || !dataNode) return;
-
-  let payload;
-  try {
-    payload = JSON.parse(dataNode.textContent);
-  } catch (error) {
-    return;
-  }
+  if (!root) return;
 
   const heatmapEl = root.querySelector("[data-heatmap]");
   const metaEl = root.querySelector("[data-heatmap-meta]");
@@ -19,6 +11,9 @@
   const detailCitations = root.querySelector("[data-detail-citations]");
   const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
   let currentWindow = "7";
+  let payload = null;
+  let payloadPromise = null;
+  let pendingTechniqueId = null;
 
   function escapeHtml(value) {
     return String(value)
@@ -28,12 +23,29 @@
       .replace(/"/g, "&quot;");
   }
 
+  function loadPayload() {
+    if (payload) return Promise.resolve(payload);
+    if (!payloadPromise) {
+      payloadPromise = fetch("/attack/data.json")
+        .then((response) => {
+          if (!response.ok) throw new Error("ATT&CK data request failed");
+          return response.json();
+        })
+        .then((data) => {
+          payload = data;
+          return data;
+        });
+    }
+    return payloadPromise;
+  }
+
   function currentHeatmap() {
-    return payload.windows[currentWindow] || payload.windows["7"];
+    return (payload && (payload.windows[currentWindow] || payload.windows["7"])) || null;
   }
 
   function windowCitations() {
     const heatmap = currentHeatmap();
+    if (!heatmap) return [];
     const days = heatmap.days;
     return (payload.citations || []).filter((citation) => {
       if (!payload.asOf) return true;
@@ -52,6 +64,7 @@
 
   function findTechnique(id) {
     const heatmap = currentHeatmap();
+    if (!heatmap) return null;
     const technique = (heatmap.techniques || []).find((item) => item.id === id) || null;
     if (!technique) return null;
     return {
@@ -76,6 +89,7 @@
 
   function renderHeatmap() {
     const heatmap = currentHeatmap();
+    if (!heatmap || !heatmapEl) return;
     const sections = [];
 
     (heatmap.tactics || []).forEach((tactic) => {
@@ -99,6 +113,17 @@
     }
   }
 
+  function citationNotes(citation, techniqueId) {
+    const notes = [];
+    const cited = (citation.citedIds && citation.citedIds.length ? citation.citedIds : [citation.citedId])
+      .filter(Boolean)
+      .filter((id, index, list) => list.indexOf(id) === index);
+    const revokedCited = cited.filter((id) => id !== techniqueId);
+    if (revokedCited.length) notes.push(`cited as ${revokedCited.join(", ")}`);
+    if (citation.mapping) notes.push(citation.mapping);
+    return notes.join(" · ");
+  }
+
   function renderDetail(id) {
     const technique = findTechnique(id);
     if (!technique || !detailEl) return;
@@ -106,29 +131,44 @@
     const parent = technique.parent
       ? ` · sub-technique of ${technique.parent}${technique.parentName ? " " + technique.parentName : ""}`
       : "";
-    const mapped =
-      technique.revoked && technique.mappedId && technique.mappedId !== technique.id
-        ? ` · revoked, now ${technique.mappedId} ${technique.mappedName}`
-        : "";
 
     detailTitle.textContent = `${technique.id} ${technique.name}`;
-    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} in this window${parent}${mapped}`;
+    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} in this window${parent}`;
     if (detailMitre) {
       detailMitre.href = technique.url;
       detailMitre.textContent = `MITRE ATT&CK: ${technique.id}`;
     }
 
     detailCitations.innerHTML = (technique.citations || [])
-      .map(
-        (citation) =>
+      .map((citation) => {
+        const notes = citationNotes(citation, technique.id);
+        return (
           `<li><time datetime="${escapeHtml(citation.date)}">${escapeHtml(citation.date)}</time>` +
           `<a href="${escapeHtml(citation.url)}">${escapeHtml(citation.context || citation.title)}</a>` +
-          `<span class="detail-briefing">${escapeHtml(citation.title)}</span></li>`
-      )
+          `<span class="detail-briefing">${escapeHtml(citation.title)}</span>` +
+          (notes ? `<span class="detail-mapping">${escapeHtml(notes)}</span>` : "") +
+          `</li>`
+        );
+      })
       .join("");
 
     detailEl.hidden = false;
     detailEl.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function requestDetail(id) {
+    pendingTechniqueId = id;
+    loadPayload()
+      .then(() => {
+        if (pendingTechniqueId) renderDetail(pendingTechniqueId);
+      })
+      .catch(() => {
+        if (detailEl) {
+          detailEl.hidden = false;
+          detailTitle.textContent = "Technique details";
+          detailMeta.textContent = "Citation details could not be loaded.";
+        }
+      });
   }
 
   const more = root.querySelector(".emerging-more");
@@ -147,18 +187,23 @@
       windowButtons.forEach((other) => {
         other.setAttribute("aria-pressed", other === button ? "true" : "false");
       });
-      renderHeatmap();
-      if (detailEl && !detailEl.hidden) {
-        const selected = detailTitle.textContent.split(" ")[0];
-        if (findTechnique(selected)) renderDetail(selected);
-        else detailEl.hidden = true;
-      }
+      loadPayload()
+        .then(() => {
+          renderHeatmap();
+          if (detailEl && !detailEl.hidden && pendingTechniqueId) {
+            if (findTechnique(pendingTechniqueId)) renderDetail(pendingTechniqueId);
+            else detailEl.hidden = true;
+          }
+        })
+        .catch(() => {});
     });
   });
 
   root.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-technique-id]");
     if (!trigger || !root.contains(trigger)) return;
-    renderDetail(trigger.getAttribute("data-technique-id"));
+    requestDetail(trigger.getAttribute("data-technique-id"));
   });
+
+  loadPayload().catch(() => {});
 })();
