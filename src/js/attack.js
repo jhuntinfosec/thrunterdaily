@@ -1,0 +1,164 @@
+(function () {
+  const root = document.querySelector("[data-attack-page]");
+  const dataNode = document.getElementById("attack-heatmap-data");
+  if (!root || !dataNode) return;
+
+  let payload;
+  try {
+    payload = JSON.parse(dataNode.textContent);
+  } catch (error) {
+    return;
+  }
+
+  const heatmapEl = root.querySelector("[data-heatmap]");
+  const metaEl = root.querySelector("[data-heatmap-meta]");
+  const detailEl = root.querySelector("[data-technique-detail]");
+  const detailTitle = root.querySelector("[data-detail-title]");
+  const detailMeta = root.querySelector("[data-detail-meta]");
+  const detailMitre = root.querySelector("[data-detail-mitre]");
+  const detailCitations = root.querySelector("[data-detail-citations]");
+  const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
+  let currentWindow = "7";
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function currentHeatmap() {
+    return payload.windows[currentWindow] || payload.windows["7"];
+  }
+
+  function windowCitations() {
+    const heatmap = currentHeatmap();
+    const days = heatmap.days;
+    return (payload.citations || []).filter((citation) => {
+      if (!payload.asOf) return true;
+      if (citation.date > payload.asOf) return false;
+      if (days === "all" || days == null) return true;
+      const start = shiftDate(payload.asOf, -(Number(days) - 1));
+      return citation.date >= start;
+    });
+  }
+
+  function shiftDate(isoDate, delta) {
+    const [year, month, day] = isoDate.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day + delta));
+    return date.toISOString().slice(0, 10);
+  }
+
+  function findTechnique(id) {
+    const heatmap = currentHeatmap();
+    const technique = (heatmap.techniques || []).find((item) => item.id === id) || null;
+    if (!technique) return null;
+    return {
+      ...technique,
+      citations: windowCitations()
+        .filter((citation) => citation.id === id)
+        .sort((a, b) => b.date.localeCompare(a.date) || a.context.localeCompare(b.context)),
+    };
+  }
+
+  function renderCell(technique) {
+    return (
+      `<button type="button" class="heatmap-cell heatmap-cell--${technique.level}" ` +
+      `data-technique-id="${escapeHtml(technique.id)}" ` +
+      `title="${escapeHtml(technique.id + " " + technique.name + " · " + technique.count)}">` +
+      `<span class="technique-id">${escapeHtml(technique.id)}</span>` +
+      `<span class="technique-name">${escapeHtml(technique.name)}</span>` +
+      `<span class="heatmap-count">${technique.count}</span>` +
+      `</button>`
+    );
+  }
+
+  function renderHeatmap() {
+    const heatmap = currentHeatmap();
+    const sections = [];
+
+    (heatmap.tactics || []).forEach((tactic) => {
+      if (!tactic.techniques.length) return;
+      sections.push(
+        `<section class="heatmap-tactic"><h3>${escapeHtml(tactic.name)}</h3>` +
+          `<div class="heatmap-cells">${tactic.techniques.map(renderCell).join("")}</div></section>`
+      );
+    });
+
+    (heatmap.other || []).forEach((group) => {
+      sections.push(
+        `<section class="heatmap-tactic heatmap-tactic--other"><h3>${escapeHtml(group.name)}</h3>` +
+          `<div class="heatmap-cells">${group.techniques.map(renderCell).join("")}</div></section>`
+      );
+    });
+
+    heatmapEl.innerHTML = sections.join("") || `<p class="attack-empty">No techniques cited in this window.</p>`;
+    if (metaEl) {
+      metaEl.textContent = `${heatmap.techniqueCount} techniques · ${heatmap.citationCount} citations`;
+    }
+  }
+
+  function renderDetail(id) {
+    const technique = findTechnique(id);
+    if (!technique || !detailEl) return;
+
+    const parent = technique.parent
+      ? ` · sub-technique of ${technique.parent}${technique.parentName ? " " + technique.parentName : ""}`
+      : "";
+    const mapped =
+      technique.revoked && technique.mappedId && technique.mappedId !== technique.id
+        ? ` · revoked, now ${technique.mappedId} ${technique.mappedName}`
+        : "";
+
+    detailTitle.textContent = `${technique.id} ${technique.name}`;
+    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} in this window${parent}${mapped}`;
+    if (detailMitre) {
+      detailMitre.href = technique.url;
+      detailMitre.textContent = `MITRE ATT&CK: ${technique.id}`;
+    }
+
+    detailCitations.innerHTML = (technique.citations || [])
+      .map(
+        (citation) =>
+          `<li><time datetime="${escapeHtml(citation.date)}">${escapeHtml(citation.date)}</time>` +
+          `<a href="${escapeHtml(citation.url)}">${escapeHtml(citation.context || citation.title)}</a>` +
+          `<span class="detail-briefing">${escapeHtml(citation.title)}</span></li>`
+      )
+      .join("");
+
+    detailEl.hidden = false;
+    detailEl.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  const more = root.querySelector(".emerging-more");
+  const moreLabel = root.querySelector("[data-emerging-more-label]");
+  if (more && moreLabel) {
+    more.addEventListener("toggle", () => {
+      moreLabel.textContent = more.open
+        ? moreLabel.getAttribute("data-open-label")
+        : moreLabel.getAttribute("data-closed-label");
+    });
+  }
+
+  windowButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      currentWindow = button.getAttribute("data-window") || "7";
+      windowButtons.forEach((other) => {
+        other.setAttribute("aria-pressed", other === button ? "true" : "false");
+      });
+      renderHeatmap();
+      if (detailEl && !detailEl.hidden) {
+        const selected = detailTitle.textContent.split(" ")[0];
+        if (findTechnique(selected)) renderDetail(selected);
+        else detailEl.hidden = true;
+      }
+    });
+  });
+
+  root.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-technique-id]");
+    if (!trigger || !root.contains(trigger)) return;
+    renderDetail(trigger.getAttribute("data-technique-id"));
+  });
+})();
