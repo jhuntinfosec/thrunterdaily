@@ -716,6 +716,25 @@ a:hover {
   .attack-filter-bar { position: static; }
 }
 
+.attack-window-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.attack-view-toggle {
+  border-left: 1px solid var(--rule);
+  padding-left: 0.65rem;
+}
+
+@media (max-width: 640px) {
+  .attack-window-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .attack-window-row .window-toggle button { font-size: 0.72rem; letter-spacing: 0.04em; padding-inline: 0.45rem; }
+  .attack-window-row .attack-view-toggle { display: grid; grid-template-columns: 1fr; border-left: 0; padding-left: 0; }
+}
+
 .window-toggle {
   display: flex;
   flex-wrap: wrap;
@@ -1050,6 +1069,77 @@ a:hover {
   .heatmap-enterprise,
   .heatmap-other,
   .heatmap-tactic { scroll-margin-top: 1rem; }
+}
+
+.technique-list-wrap {
+  overflow-x: auto;
+  scroll-margin-top: 12rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.technique-list {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.technique-list-note { margin: 0.35rem 0 0.6rem; color: var(--ink-soft); font-size: 0.82rem; }
+
+.technique-list th,
+.technique-list td {
+  padding: 0.5rem 0.6rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.2);
+  vertical-align: middle;
+}
+
+.technique-list thead th {
+  font-family: var(--font-meta);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  border-block: 1px solid var(--rule);
+}
+
+.technique-list tbody th { font-weight: normal; width: 38%; }
+.technique-list tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.35); }
+.technique-list [data-list-sort] {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+.technique-list [data-list-sort]::after { content: " ↕"; }
+.technique-list [aria-sort="ascending"] button::after { content: " ↑"; }
+.technique-list [aria-sort="descending"] button::after { content: " ↓"; }
+.technique-list [data-list-sort]:disabled { color: var(--ink-soft); cursor: default; }
+.technique-list [data-list-sort]:disabled::after { content: ""; }
+.technique-list-wrap:focus-visible,
+.technique-list [data-list-sort]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.technique-list-matrix,
+.technique-list-tactics,
+.technique-list-prior { display: block; font-size: 0.75rem; color: var(--ink-soft); }
+.technique-list-matrix { font-weight: 700; }
+.technique-list-number { white-space: nowrap; text-align: center; font-family: var(--font-meta); }
+.technique-list-badge {
+  display: inline-block;
+  min-width: 2.1rem;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+}
+
+@media (max-width: 640px) {
+  .technique-list-wrap { scroll-margin-top: 20rem; }
+}
+@media (max-height: 550px) {
+  .technique-list-wrap { scroll-margin-top: 1rem; }
 }
 
 .heatmap-cell {
