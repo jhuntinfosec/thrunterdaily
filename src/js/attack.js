@@ -16,6 +16,7 @@
   let payload = null;
   let payloadPromise = null;
   let pendingTechniqueId = null;
+  let pendingTechniqueWindow = null;
 
   function escapeHtml(value) {
     return String(value)
@@ -46,12 +47,12 @@
     return payloadPromise;
   }
 
-  function currentHeatmap() {
-    return (payload && (payload.windows[currentWindow] || payload.windows["7"])) || null;
+  function currentHeatmap(window = currentWindow) {
+    return (payload && (payload.windows[window] || payload.windows["7"])) || null;
   }
 
-  function windowCitations() {
-    const heatmap = currentHeatmap();
+  function windowCitations(window) {
+    const heatmap = currentHeatmap(window);
     if (!heatmap) return [];
     const days = heatmap.days;
     return (payload.citations || []).filter((citation) => {
@@ -69,14 +70,14 @@
     return date.toISOString().slice(0, 10);
   }
 
-  function findTechnique(id) {
-    const heatmap = currentHeatmap();
+  function findTechnique(id, window) {
+    const heatmap = currentHeatmap(window);
     if (!heatmap) return null;
     const technique = (heatmap.techniques || []).find((item) => item.id === id) || null;
     if (!technique) return null;
     return {
       ...technique,
-      citations: windowCitations()
+      citations: windowCitations(window)
         .filter((citation) => citation.id === id)
         .sort((a, b) => b.date.localeCompare(a.date) || a.context.localeCompare(b.context)),
     };
@@ -131,8 +132,8 @@
     return notes.join(" · ");
   }
 
-  function renderDetail(id) {
-    const technique = findTechnique(id);
+  function renderDetail(id, window = null) {
+    const technique = findTechnique(id, window || currentWindow);
     if (!technique || !detailEl) return;
 
     const parent = technique.parent
@@ -140,7 +141,8 @@
       : "";
 
     detailTitle.textContent = `${technique.id} ${technique.name}`;
-    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} in this window${parent}`;
+    const scope = window === "7" ? "in the latest 7 days (Emerging TTPs)" : "in this window";
+    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} ${scope}${parent}`;
     if (detailMitre) {
       detailMitre.href = technique.url;
       detailMitre.textContent = `MITRE ATT&CK: ${technique.id}`;
@@ -163,11 +165,12 @@
     detailEl.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
-  function requestDetail(id) {
+  function requestDetail(id, window) {
     pendingTechniqueId = id;
+    pendingTechniqueWindow = window;
     loadPayload()
       .then(() => {
-        if (pendingTechniqueId) renderDetail(pendingTechniqueId);
+        if (pendingTechniqueId) renderDetail(pendingTechniqueId, pendingTechniqueWindow);
       })
       .catch(() => {
         if (detailEl) {
@@ -178,13 +181,25 @@
       });
   }
 
-  const more = root.querySelector(".emerging-more");
-  const moreLabel = root.querySelector("[data-emerging-more-label]");
-  if (more && moreLabel) {
-    more.addEventListener("toggle", () => {
-      moreLabel.textContent = more.open
-        ? moreLabel.getAttribute("data-open-label")
-        : moreLabel.getAttribute("data-closed-label");
+  const emergingTable = root.querySelector("[data-emerging-table]");
+  if (emergingTable) {
+    const body = emergingTable.querySelector("tbody");
+    const rows = Array.from(body.querySelectorAll("tr"));
+    const controls = Array.from(emergingTable.querySelectorAll("[data-emerging-sort]"));
+    controls.forEach((control) => {
+      control.addEventListener("click", () => {
+        const key = control.getAttribute("data-emerging-sort");
+        const direction = control.parentElement.getAttribute("aria-sort") === "descending"
+          ? "ascending" : "descending";
+        controls.forEach((other) => {
+          other.parentElement.setAttribute("aria-sort", other === control ? direction : "none");
+        });
+        const sign = direction === "ascending" ? 1 : -1;
+        // Sort a copy of the initial rank; ties preserve server-rendered order.
+        [...rows].sort((a, b) => sign * (
+          Number(a.getAttribute("data-" + key)) - Number(b.getAttribute("data-" + key))
+        )).forEach((row) => body.appendChild(row));
+      });
     });
   }
 
@@ -202,7 +217,7 @@
             other.setAttribute("aria-pressed", other === button ? "true" : "false");
           });
           if (windowError) windowError.hidden = true;
-          if (detailEl && !detailEl.hidden && pendingTechniqueId) {
+          if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
             if (findTechnique(pendingTechniqueId)) renderDetail(pendingTechniqueId);
             else detailEl.hidden = true;
           }
@@ -216,7 +231,7 @@
   root.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-technique-id]");
     if (!trigger || !root.contains(trigger)) return;
-    requestDetail(trigger.getAttribute("data-technique-id"));
+    requestDetail(trigger.getAttribute("data-technique-id"), trigger.getAttribute("data-technique-window"));
   });
 
   loadPayload().catch(() => {});
