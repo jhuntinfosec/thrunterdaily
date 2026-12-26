@@ -91,11 +91,17 @@ eleventyComputed:
       <h2 id="heatmap-heading">Technique heatmap</h2>
     </div>
     <div class="attack-filter-bar">
+      <div class="attack-window-row">
       <div class="window-toggle" role="group" aria-label="Time window">
         <button type="button" data-window="7" aria-pressed="true">Last 7 days</button>
         <button type="button" data-window="30" aria-pressed="false">Last 30 days</button>
         <button type="button" data-window="90" aria-pressed="false">Last 90 days</button>
         <button type="button" data-window="all" aria-pressed="false">All time</button>
+      </div>
+      <div class="window-toggle attack-view-toggle" role="group" aria-label="Technique view">
+        <button type="button" data-view="matrix" aria-pressed="true">Matrix</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
       </div>
       <div class="attack-filters">
         <label>Technique search <input type="search" data-attack-search placeholder="ID or name"></label>
@@ -122,7 +128,7 @@ eleventyComputed:
       <p class="heatmap-meta" data-heatmap-meta role="status">
         {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} citations
       </p>
-      <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window or filter.</p>
+      <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window, filter, or view.</p>
     </div>
 
     <section class="attack-summary" aria-label="Selected-window summary">
@@ -162,7 +168,7 @@ eleventyComputed:
       {% endfor %}
       <span class="heatmap-legend-empty">No archive citations</span>
     </div>
-    <p class="heatmap-note">Enterprise techniques can appear under more than one tactic; totals count each technique once. Empty columns mean no citations in this archive window, not an absence of attacker activity. Scroll the matrix horizontally on desktop, or expand and collapse tactics on mobile.</p>
+    <p class="heatmap-note">Enterprise techniques can appear under more than one tactic; totals count each technique once. Empty columns mean no citations in this archive window, not an absence of attacker activity. The matrix scrolls horizontally on desktop and has collapsible tactics on mobile. The sortable list shows each technique once.</p>
 
     {% macro groupColumn(group, other=false) %}
       <details class="heatmap-tactic{% if other %} heatmap-tactic--other{% endif %}" data-heatmap-group="{{ group.id }}" open>

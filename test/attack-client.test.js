@@ -374,3 +374,110 @@ test("technique drawer closes, restores focus, ignores closed requests and scope
   await flush();
   assert.match(nodes["detail-query-note"].textContent, /metadata is unavailable/);
 });
+
+test("matrix/list switching shares filters, unique rows, sort state, and the detail drawer", async () => {
+  function element(attributes = {}) {
+    return {
+      attributes, value: "", events: {}, hidden: true, textContent: "", innerHTML: "",
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(type, fn) { this.events[type] = fn; },
+      focus() {},
+    };
+  }
+  const nodes = Object.fromEntries([
+    "heatmap", "heatmap-meta", "window-error", "attack-search", "attack-reset",
+    "technique-detail", "detail-title", "detail-meta", "detail-mitre", "detail-citations",
+  ].map((name) => [name, element()]));
+  const windows = ["7", "all"].map((key) => element({
+    "data-window": key, "aria-pressed": String(key === "7"),
+  }));
+  const modes = ["matrix", "list"].map((key) => element({
+    "data-view": key, "aria-pressed": String(key === "matrix"),
+  }));
+  const cell = element({ "data-technique-id": "T1059" });
+  const sorts = ["count", "name", "delta", "briefingCount"].map((key) => element({ "data-list-sort": key }));
+  const root = {
+    events: {},
+    querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
+    querySelectorAll: (selector) => selector === "[data-window]" ? windows :
+      selector === "[data-view]" ? modes : selector === "[data-technique-id]" ? [cell] : [],
+    contains: (target) => [cell, ...sorts].includes(target),
+    addEventListener(type, fn) { this.events[type] = fn; },
+  };
+  const techniques = [
+    { id: "T1059", name: "Command and Scripting Interpreter", count: 10, briefingCount: 3,
+      previousCount: 15, delta: -5, matrix: "enterprise", tactics: ["TA0002", "TA0003"], level: 4 },
+    { id: "T1078", name: "Valid Accounts", count: 2, briefingCount: 2,
+      previousCount: 0, delta: 2, matrix: "enterprise", tactics: ["TA0003"], level: 2 },
+    { id: "T1404", name: "Exploitation for Privilege Escalation", count: 1, briefingCount: null,
+      previousCount: 1, delta: 0, matrix: "mobile", tactics: [], level: 1 },
+  ];
+  const week = {
+    start: "2026-12-19", end: "2026-12-25", days: 7, techniqueCount: 3, citationCount: 13,
+    techniques, comparison: { available: true, start: "2026-12-12", end: "2026-12-18" },
+    tactics: [{ id: "TA0002", name: "Execution", techniques: [techniques[0]] },
+      { id: "TA0003", name: "Persistence", techniques: techniques.slice(0, 2) }],
+    other: [{ id: "mobile", matrix: "mobile", name: "Mobile", techniques: [techniques[2]] }],
+  };
+  const all = { ...week, start: "2026-11-24", days: "all", comparison: { available: false },
+    techniques: techniques.map((t) => ({ ...t, delta: null, previousCount: null })) };
+  const requests = [];
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: { querySelector: () => root },
+    fetch: () => new Promise((resolve) => requests.push(resolve)),
+  });
+  const order = () => [...nodes.heatmap.innerHTML.matchAll(/data-list-technique="([^"]+)"/g)].map((m) => m[1]);
+  const click = (target) => root.events.click({ target: { closest: (selector) =>
+    selector === "[data-list-sort]" ? (sorts.includes(target) ? target : null) :
+      (target === cell ? target : null) } });
+  nodes.heatmap.innerHTML = "server-rendered matrix";
+  modes[1].events.click();
+  requests[0]({ ok: false });
+  await flush();
+  assert.equal(modes[0].getAttribute("aria-pressed"), "true");
+  assert.equal(nodes.heatmap.innerHTML, "server-rendered matrix");
+
+  modes[1].events.click();
+  nodes["attack-search"].value = "T10";
+  nodes["attack-search"].events.input();
+  requests[1]({ ok: true, json: async () => ({ asOf: "2026-12-25", windows: { "7": week, all }, citations: [] }) });
+  await flush();
+  assert.equal(modes[1].getAttribute("aria-pressed"), "true");
+  assert.deepEqual(order(), ["T1059", "T1078"]);
+  assert.equal(nodes["heatmap-meta"].textContent, "2 of 3 techniques · 12 of 13 citations");
+  assert.match(nodes.heatmap.innerHTML, /2026-12-12 to 2026-12-18/);
+  click(sorts[0]);
+  assert.deepEqual(order(), ["T1078", "T1059"]);
+  click(sorts[1]);
+  assert.deepEqual(order(), ["T1059", "T1078"]);
+  click(sorts[2]);
+  assert.deepEqual(order(), ["T1078", "T1059"]);
+  click(sorts[2]);
+  assert.deepEqual(order(), ["T1059", "T1078"]);
+
+  modes[0].events.click();
+  await flush();
+  assert.equal((nodes.heatmap.innerHTML.match(/data-technique-id="T1059"/g) || []).length, 2);
+  assert.equal(nodes["attack-search"].value, "T10");
+  modes[1].events.click();
+  await flush();
+  assert.deepEqual(order(), ["T1059", "T1078"]); // ascending change persists
+  nodes["attack-reset"].events.click();
+  await flush();
+  assert.deepEqual(order(), ["T1059", "T1404", "T1078"]);
+  click(sorts[3]);
+  assert.deepEqual(order(), ["T1059", "T1078", "T1404"]);
+  click(sorts[3]);
+  assert.deepEqual(order(), ["T1078", "T1059", "T1404"]); // unknown stays last
+  windows[1].events.click();
+  await flush();
+  assert.match(nodes.heatmap.innerHTML, /Change unavailable/);
+  assert.match(nodes.heatmap.innerHTML, /data-list-sort="delta" disabled/);
+  click(cell);
+  await flush();
+  assert.equal(nodes["technique-detail"].hidden, false);
+  assert.match(nodes["detail-title"].textContent, /T1059/);
+  assert.equal(cell.getAttribute("aria-expanded"), "true");
+  assert.equal(requests.length, 2);
+});

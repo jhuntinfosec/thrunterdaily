@@ -20,8 +20,16 @@
   const detailQueryNote = root.querySelector("[data-detail-query-note]");
   const detailQueries = root.querySelector("[data-detail-queries]");
   const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
+  const modeButtons = Array.from(root.querySelectorAll("[data-view]"))
+    .filter((button) => button.getAttribute("data-view"));
   let currentWindow = "7";
   let requestedWindow = currentWindow;
+  let currentMode = "matrix";
+  let requestedMode = currentMode;
+  let listSort = { key: "count", direction: "descending" };
+  let matrixScroll = 0;
+  let listScroll = 0;
+  const groupStates = new Map();
   let viewRequest = 0;
   const emptyFilters = () => ({ search: "", matrix: "", tactic: "" });
   let activeFilters = emptyFilters();
@@ -158,21 +166,82 @@
     metric("first-seen", firstSeen, heatmap.firstSeenCount);
   }
 
+  function effectiveSort(heatmap) {
+    return listSort.key === "delta" && !heatmap.comparison?.available
+      ? { key: "count", direction: "descending" } : listSort;
+  }
+
+  function renderTechniqueList(heatmap, matched, filtered) {
+    const comparison = heatmap.comparison;
+    const sort = effectiveSort(heatmap);
+    const sign = sort.direction === "ascending" ? 1 : -1;
+    const sorted = [...matched].sort((a, b) => {
+      const av = a[sort.key];
+      const bv = b[sort.key];
+      let order = 0;
+      if (sort.key === "name") order = sign * String(av).localeCompare(String(bv), "en", { sensitivity: "base" });
+      else if (!Number.isFinite(av) || !Number.isFinite(bv)) {
+        // Unknown numeric values sort last in both directions.
+        order = Number(Number.isFinite(bv)) - Number(Number.isFinite(av));
+      } else order = sign * (av - bv);
+      return order || a.id.localeCompare(b.id);
+    });
+    const header = (key, label) => `<th scope="col" aria-sort="${sort.key === key ? sort.direction : "none"}">` +
+      `<button type="button" data-list-sort="${key}"${key === "delta" && !comparison?.available ? " disabled" : ""}>${label}</button></th>`;
+    const format = (value) => Number.isFinite(value) ? value.toLocaleString("en-US") : "—";
+    const matrixName = { enterprise: "Enterprise", mobile: "Mobile", ics: "ICS", unmapped: "Unmapped" };
+    const note = comparison?.available
+      ? `Change compares dated citation counts with the preceding equal-length window (${comparison.start} to ${comparison.end} UTC), not adversary activity.`
+      : comparison?.start
+        ? `Change unavailable: preceding window (${comparison.start} to ${comparison.end} UTC) begins before archive coverage.`
+        : "Change unavailable for all time or when dated comparison data is missing.";
+    const rows = sorted.map((technique) => {
+      const tactics = (technique.tactics || []).map((id, i) =>
+        heatmap.tactics?.find((tactic) => tactic.id === id)?.name ||
+        technique.tacticShortnames?.[i]?.replace(/-/g, " ") || id);
+      const delta = comparison?.available && Number.isFinite(technique.delta) ? technique.delta : null;
+      const change = delta > 0 ? "+" + format(delta) : format(delta);
+      return `<tr data-list-technique="${escapeHtml(technique.id)}">` +
+        `<th scope="row"><button type="button" class="technique-link" data-technique-id="${escapeHtml(technique.id)}" aria-controls="technique-detail" aria-expanded="false">` +
+        `<span class="technique-id">${escapeHtml(technique.id)}</span><span class="technique-name">${escapeHtml(technique.name)}</span></button></th>` +
+        `<td class="technique-list-number"><span class="technique-list-badge heatmap-cell--${technique.level}">${format(technique.count)}</span></td>` +
+        `<td class="technique-list-number">${format(technique.briefingCount)}</td>` +
+        `<td class="technique-list-number">${change}${delta != null ? `<span class="technique-list-prior">vs ${format(technique.previousCount)}</span>` : ""}</td>` +
+        `<td><span class="technique-list-matrix">${escapeHtml(matrixName[technique.matrix] || "Unknown")}</span>` +
+        `<span class="technique-list-tactics">${escapeHtml(tactics.join(", ") || "Tactics unavailable")}</span></td></tr>`;
+    }).join("");
+    const empty = !payload.asOf ? "No dated citation data is available." :
+      filtered ? "No techniques match these filters." : "No techniques cited in this window.";
+    return '<h3 class="heatmap-matrix-title">Technique list</h3>' +
+      '<p class="technique-list-note" id="technique-list-description">One row per canonical technique cited in this window. ' +
+      escapeHtml(note) + ' A dash indicates unavailable data.</p>' +
+      '<div class="technique-list-wrap" role="region" aria-label="Sortable technique list" tabindex="0">' +
+      '<table class="technique-list" data-technique-list aria-describedby="technique-list-description">' +
+      '<caption class="visually-hidden">Sortable techniques</caption><thead><tr>' + header("name", "Technique") +
+      header("count", "Citations") + header("briefingCount", "Cited briefings") +
+      header("delta", "Change") + '<th scope="col">Matrix / tactics</th>' +
+      '</tr></thead><tbody>' + (rows || `<tr><td colspan="5" class="attack-empty">${empty}</td></tr>`) +
+      '</tbody></table></div>';
+  }
+
   function renderHeatmap() {
     const heatmap = currentHeatmap();
     if (!heatmap || !heatmapEl) return;
     const matched = (heatmap.techniques || []).filter((technique) => matchesFilters(technique));
     const ids = new Set(matched.map((technique) => technique.id));
     const filtered = Boolean(activeFilters.search.trim() || activeFilters.matrix || activeFilters.tactic);
-    const oldGroups = new Map(Array.from(heatmapEl.querySelectorAll?.("[data-heatmap-group]") || [],
-      (group) => [group.getAttribute("data-heatmap-group"), group.open]));
+    for (const group of heatmapEl.querySelectorAll?.("[data-heatmap-group]") || []) {
+      groupStates.set(group.getAttribute("data-heatmap-group"), group.open);
+    }
     const oldMatrix = heatmapEl.querySelector?.(".heatmap-enterprise");
-    const matrixScroll = oldMatrix?.scrollLeft || 0;
+    if (oldMatrix) matrixScroll = oldMatrix.scrollLeft;
+    const oldList = heatmapEl.querySelector?.(".technique-list-wrap");
+    if (oldList) listScroll = oldList.scrollLeft;
 
     function renderGroup(group, other = false) {
       const cells = group.techniques.filter((technique) => ids.has(technique.id));
       const key = group.id || group.matrix;
-      const oldOpen = oldGroups.get(key);
+      const oldOpen = groupStates.get(key);
       // A matching search result should not be hidden under a collapsed heading.
       const open = filtered && cells.length ? true : oldOpen !== false;
       const empty = !payload.asOf ? "No dated citation data"
@@ -205,9 +274,11 @@
       sections.push('<h3 class="heatmap-matrix-title">Other matrices and unmapped techniques</h3>' +
         '<div class="heatmap-other">' + other.map((group) => renderGroup(group, true)).join("") + '</div>');
     }
-    heatmapEl.innerHTML = sections.join("");
+    heatmapEl.innerHTML = currentMode === "list" ? renderTechniqueList(heatmap, matched, filtered) : sections.join("");
     const matrix = heatmapEl.querySelector?.(".heatmap-enterprise");
     if (matrix) matrix.scrollLeft = matrixScroll;
+    const list = heatmapEl.querySelector?.(".technique-list-wrap");
+    if (list) list.scrollLeft = listScroll;
     if (metaEl) {
       const citations = matched.reduce((count, technique) => count + technique.count, 0);
       metaEl.textContent = filtered
@@ -420,8 +491,9 @@
     });
   }
 
-  function requestView(window = requestedWindow) {
+  function requestView(window = requestedWindow, mode = requestedMode) {
     requestedWindow = window;
+    requestedMode = mode;
     const filters = readFilters();
     const request = ++viewRequest;
     loadPayload()
@@ -429,10 +501,14 @@
         if (request !== viewRequest) return;
         if (!payload.windows[window]) throw new Error("Window data unavailable");
         currentWindow = window;
+        currentMode = mode;
         activeFilters = filters;
         renderHeatmap();
         windowButtons.forEach((button) => {
           button.setAttribute("aria-pressed", button.getAttribute("data-window") === window ? "true" : "false");
+        });
+        modeButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-view") === mode));
         });
         if (windowError) windowError.hidden = true;
         if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
@@ -445,6 +521,7 @@
       .catch(() => {
         if (request !== viewRequest) return;
         requestedWindow = currentWindow;
+        requestedMode = currentMode;
         writeFilters(activeFilters);
         if (windowError) windowError.hidden = false;
       });
@@ -452,6 +529,9 @@
 
   windowButtons.forEach((button) => {
     button.addEventListener("click", () => requestView(button.getAttribute("data-window") || "7"));
+  });
+  modeButtons.forEach((button) => {
+    button.addEventListener("click", () => requestView(requestedWindow, button.getAttribute("data-view")));
   });
   searchEl?.addEventListener("input", () => requestView());
   matrixEl?.addEventListener("change", () => requestView());
@@ -462,6 +542,19 @@
   });
 
   root.addEventListener("click", (event) => {
+    const sortButton = event.target.closest("[data-list-sort]");
+    const key = sortButton?.getAttribute("data-list-sort");
+    if (currentMode === "list" && root.contains(sortButton) &&
+        ["name", "count", "briefingCount", "delta"].includes(key) && !sortButton.disabled) {
+      const current = effectiveSort(currentHeatmap());
+      listSort = { key, direction: current.key === key
+        ? (current.direction === "ascending" ? "descending" : "ascending")
+        : (key === "name" ? "ascending" : "descending") };
+      renderHeatmap();
+      markSelected();
+      heatmapEl.querySelector?.(`[data-list-sort="${key}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     const trigger = event.target.closest("[data-technique-id]");
     if (!trigger || !root.contains(trigger)) return;
     requestDetail(trigger.getAttribute("data-technique-id"), trigger.getAttribute("data-technique-window"), trigger);

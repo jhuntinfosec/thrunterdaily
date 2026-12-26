@@ -329,3 +329,27 @@ test("empty and undated archives report zero dated counts; unknown briefing iden
   assert.equal(unclear.windows[7].techniqueCount, 1);
   assert.equal(unclear.windows[7].briefingCount, null);
 });
+
+test("technique list compares only a supported preceding equal-length window", () => {
+  const { buildAttackView, buildClientPayload } = require("../lib/attack-heatmap");
+  const records = [
+    { ...meta, id: "T1059", date: "2026-12-11", context: "before comparison" },
+    { ...meta, id: "T1059", date: "2026-12-12", context: "prior start" },
+    { ...meta, id: "T1059", date: "2026-12-18", context: "prior end" },
+    { ...meta, id: "T1059", date: "2026-12-19", context: "current start" },
+    { ...meta, id: "T1078", date: "2026-12-25", context: "first current" },
+  ];
+  const view = buildClientPayload(buildAttackView(records, { archiveStart: "2026-11-24", asOf: "2026-12-25" }));
+  assert.deepEqual(view.windows[7].comparison, { start: "2026-12-12", end: "2026-12-18", available: true });
+  const interpreter = view.windows[7].techniques.find((t) => t.id === "T1059");
+  assert.equal(interpreter.count, 1);
+  assert.equal(interpreter.previousCount, 2);
+  assert.equal(interpreter.delta, -1);
+  const account = view.windows[7].techniques.find((t) => t.id === "T1078");
+  assert.equal(account.previousCount, 0);
+  assert.equal(account.delta, 1);
+  for (const key of ["30", "90", "all"]) {
+    assert.equal(view.windows[key].comparison.available, false);
+    assert.ok(view.windows[key].techniques.every((t) => t.previousCount === null && t.delta === null));
+  }
+});
