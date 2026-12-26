@@ -15,6 +15,10 @@
   const detailMeta = root.querySelector("[data-detail-meta]");
   const detailMitre = root.querySelector("[data-detail-mitre]");
   const detailCitations = root.querySelector("[data-detail-citations]");
+  const detailClose = root.querySelector("[data-detail-close]");
+  const detailContext = root.querySelector("[data-detail-context]");
+  const detailQueryNote = root.querySelector("[data-detail-query-note]");
+  const detailQueries = root.querySelector("[data-detail-queries]");
   const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
   let currentWindow = "7";
   let requestedWindow = currentWindow;
@@ -25,6 +29,8 @@
   let payloadPromise = null;
   let pendingTechniqueId = null;
   let pendingTechniqueWindow = null;
+  let detailRequest = 0;
+  let detailOpener = null;
 
   function escapeHtml(value) {
     return String(value)
@@ -94,7 +100,7 @@
   function renderCell(technique) {
     return (
       `<button type="button" class="heatmap-cell heatmap-cell--${technique.level}" ` +
-      `data-technique-id="${escapeHtml(technique.id)}" ` +
+      `data-technique-id="${escapeHtml(technique.id)}" aria-controls="technique-detail" aria-expanded="false" ` +
       `title="${escapeHtml(technique.id + " " + technique.name + " · " + technique.count)}">` +
       `<span class="technique-id">${escapeHtml(technique.id)}</span>` +
       `<span class="technique-name">${escapeHtml(technique.name)}</span>` +
@@ -200,18 +206,103 @@
     return notes.join(" · ");
   }
 
+  function techniqueButtons() {
+    return Array.from(root.querySelectorAll("[data-technique-id]")).filter(
+      (button) => button.getAttribute("data-technique-id")
+    );
+  }
+
+  function matchesSelection(button) {
+    return button.getAttribute("data-technique-id") === pendingTechniqueId &&
+      (button.getAttribute("data-technique-window") || null) === pendingTechniqueWindow;
+  }
+
+  function markSelected() {
+    techniqueButtons().forEach((button) => {
+      button.setAttribute("aria-expanded", String(Boolean(detailEl && !detailEl.hidden && matchesSelection(button))));
+    });
+  }
+
+  function clearDetail() {
+    if (detailContext) detailContext.textContent = "";
+    if (detailCitations) detailCitations.innerHTML = "";
+    if (detailQueryNote) detailQueryNote.textContent = "";
+    if (detailQueries) detailQueries.innerHTML = "";
+    if (detailMitre) {
+      detailMitre.hidden = true;
+      detailMitre.href = "https://attack.mitre.org/";
+    }
+  }
+
+  function closeDetail(restoreFocus = true) {
+    if (!detailEl || detailEl.hidden) return;
+    const visible = (button) => !button.getClientRects || button.getClientRects().length;
+    const target = detailOpener && root.contains(detailOpener) && visible(detailOpener) ? detailOpener :
+      techniqueButtons().find((button) => matchesSelection(button) && visible(button));
+    ++detailRequest;
+    pendingTechniqueId = null;
+    pendingTechniqueWindow = null;
+    detailOpener = null;
+    detailEl.hidden = true;
+    clearDetail();
+    markSelected();
+    if (restoreFocus) (target || searchEl || windowButtons.find((button) =>
+      button.getAttribute("aria-pressed") === "true"))?.focus?.({ preventScroll: true });
+  }
+
+  function renderQueries(technique, heatmap) {
+    if (!detailQueryNote || !detailQueries) return;
+    const index = payload.queryIndex;
+    detailQueries.innerHTML = "";
+    if (!index?.available || !heatmap?.start || !heatmap.end) {
+      detailQueryNote.textContent = "Query association metadata is unavailable for this view.";
+      return;
+    }
+    const inWindow = (row) => row.date >= heatmap.start && row.date <= heatmap.end;
+    const records = (index.records || []).filter((row) => inWindow(row) &&
+      row.techniques.some((item) => item.id === technique.id))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.file.localeCompare(b.file));
+    const unavailable = (index.unavailable || []).filter(inWindow)
+      .reduce((count, row) => count + row.count, 0);
+    detailQueryNote.textContent = (records.length
+      ? `${records.length} query file${records.length === 1 ? "" : "s"} explicitly tagged with this technique in query metadata. This is an association, not proof the query detects the technique.`
+      : "No query files explicitly tagged with this technique in this window.") +
+      (unavailable ? ` ${unavailable} query file${unavailable === 1 ? " lacks" : "s lack"} usable association metadata in this window.` : "");
+    detailQueries.innerHTML = records.map((row) => {
+      const mapped = row.techniques.filter((item) => item.id === technique.id && item.citedId !== technique.id)
+        .map((item) => item.citedId);
+      return `<li><time datetime="${escapeHtml(row.date)}">${escapeHtml(row.date)}</time>` +
+        `<a href="${escapeHtml(row.url)}">${escapeHtml(row.title)} · ${escapeHtml(row.file)}</a>` +
+        `<span class="detail-briefing"><a href="${escapeHtml(row.briefingUrl)}">Referenced briefing</a></span>` +
+        (mapped.length ? `<span class="detail-mapping">Query metadata cited as ${escapeHtml(mapped.join(", "))}</span>` : "") +
+        '</li>';
+    }).join("");
+  }
+
   function renderDetail(id, window = null) {
     const technique = findTechnique(id, window || currentWindow);
     if (!technique || !detailEl) return;
-
+    const heatmap = currentHeatmap(window || currentWindow);
     const parent = technique.parent
       ? ` · sub-technique of ${technique.parent}${technique.parentName ? " " + technique.parentName : ""}`
       : "";
 
     detailTitle.textContent = `${technique.id} ${technique.name}`;
     const scope = window === "7" ? "in the latest 7 days (Emerging TTPs)" : "in this window";
-    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} ${scope}${parent}`;
+    const dates = heatmap.start && heatmap.end ? ` · ${heatmap.start} to ${heatmap.end} UTC` : "";
+    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} ${scope}${dates}${parent}`;
+    if (detailContext) {
+      const matrix = { enterprise: "Enterprise", mobile: "Mobile", ics: "ICS", unmapped: "Unmapped" }[technique.matrix] || "Unknown matrix";
+      const names = (technique.tactics || []).map((id, i) => {
+        const label = heatmap.tactics?.find((tactic) => tactic.id === id)?.name;
+        return label || technique.tacticShortnames?.[i]?.replace(/-/g, " ") || id;
+      });
+      const children = (heatmap.techniques || []).filter((cell) => cell.parent === technique.id).map((cell) => cell.id);
+      detailContext.textContent = matrix + (names.length ? " · Tactics: " + names.join(", ") : " · Tactics unavailable") +
+        (children.length ? " · Cited sub-techniques: " + children.join(", ") : "");
+    }
     if (detailMitre) {
+      detailMitre.hidden = false;
       detailMitre.href = technique.url;
       detailMitre.textContent = `MITRE ATT&CK: ${technique.id}`;
     }
@@ -227,32 +318,58 @@
           `</li>`
         );
       })
-      .join("");
-
+      .join("") || "<li>No briefing citations are available in this window.</li>";
+    renderQueries(technique, heatmap);
     detailEl.hidden = false;
-    detailEl.scrollIntoView({ block: "start", behavior: "smooth" });
+    markSelected();
   }
 
-  function requestDetail(id, window) {
+  function requestDetail(id, window, trigger) {
     pendingTechniqueId = id;
-    pendingTechniqueWindow = window;
+    pendingTechniqueWindow = window || null;
+    detailOpener = trigger;
+    const request = ++detailRequest;
+    if (detailEl) {
+      clearDetail();
+      detailTitle.textContent = id;
+      detailMeta.textContent = "Loading technique details…";
+      detailEl.hidden = false;
+      detailEl.scrollTop = 0;
+      markSelected();
+      detailClose?.focus?.({ preventScroll: true });
+    }
     loadPayload()
       .then(() => {
-        if (pendingTechniqueId) {
-          const technique = findTechnique(pendingTechniqueId, pendingTechniqueWindow || currentWindow);
-          if (technique && (pendingTechniqueWindow || matchesFilters(technique))) {
-            renderDetail(pendingTechniqueId, pendingTechniqueWindow);
-          }
-        }
+        if (request !== detailRequest) return;
+        const technique = findTechnique(id, window || currentWindow);
+        if (technique && (window || matchesFilters(technique))) renderDetail(id, window);
+        else closeDetail(false);
       })
       .catch(() => {
-        if (detailEl) {
-          detailEl.hidden = false;
-          detailTitle.textContent = "Technique details";
-          detailMeta.textContent = "Citation details could not be loaded. Select a technique to retry.";
-        }
+        if (request !== detailRequest || !detailEl) return;
+        clearDetail();
+        detailTitle.textContent = id;
+        detailMeta.textContent = "Citation details could not be loaded. Select a technique to retry.";
       });
   }
+
+  detailClose?.addEventListener("click", () => closeDetail());
+  detailEl?.querySelectorAll?.("[data-detail-jump]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const section = button.getAttribute("data-detail-jump");
+      const target = detailEl.querySelector(`[data-detail-section="${section}"]`);
+      if (!target) return;
+      const headerHeight = detailEl.querySelector(".technique-detail-head")?.offsetHeight || 0;
+      detailEl.scrollTop += target.getBoundingClientRect().top - detailEl.getBoundingClientRect().top - headerHeight;
+      target.focus({ preventScroll: true });
+    });
+  });
+  document.addEventListener?.("keydown", (event) => {
+    if (event.key === "Escape" && detailEl && !detailEl.hidden) {
+      event.preventDefault();
+      closeDetail();
+    }
+  });
 
   const emergingTable = root.querySelector("[data-emerging-table]");
   if (emergingTable) {
@@ -294,8 +411,9 @@
         if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
           const technique = findTechnique(pendingTechniqueId);
           if (technique && matchesFilters(technique)) renderDetail(pendingTechniqueId);
-          else detailEl.hidden = true;
+          else closeDetail(false);
         }
+        markSelected();
       })
       .catch(() => {
         if (request !== viewRequest) return;
@@ -319,7 +437,7 @@
   root.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-technique-id]");
     if (!trigger || !root.contains(trigger)) return;
-    requestDetail(trigger.getAttribute("data-technique-id"), trigger.getAttribute("data-technique-window"));
+    requestDetail(trigger.getAttribute("data-technique-id"), trigger.getAttribute("data-technique-window"), trigger);
   });
 
   loadPayload().catch(() => {});

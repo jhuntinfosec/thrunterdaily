@@ -53,7 +53,7 @@ eleventyComputed:
           {% for technique in emerging.techniques %}
           <tr data-current="{{ technique.currentCount }}" data-previous="{{ technique.previousCount }}" data-delta="{{ technique.delta }}">
             <th scope="row">
-              <button type="button" class="technique-link" data-technique-id="{{ technique.id }}" data-technique-window="7">
+              <button type="button" class="technique-link" data-technique-id="{{ technique.id }}" data-technique-window="7" aria-controls="technique-detail" aria-expanded="false">
                 <span class="technique-id">{{ technique.id }}</span>
                 <span class="technique-name">{{ technique.name }}</span>
               </button>
@@ -125,11 +125,23 @@ eleventyComputed:
       <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window or filter.</p>
     </div>
 
-    <aside class="technique-detail" data-technique-detail hidden>
-      <h2 data-detail-title>Technique details</h2>
-      <p data-detail-meta></p>
+    <aside id="technique-detail" class="technique-detail" data-technique-detail aria-labelledby="technique-detail-title" hidden>
+      <div class="technique-detail-head">
+        <h2 id="technique-detail-title" data-detail-title>Technique details</h2>
+        <button type="button" class="detail-close" data-detail-close aria-label="Close technique details">Close ×</button>
+      </div>
+      <p data-detail-meta role="status"></p>
+      <p data-detail-context></p>
       <p><a data-detail-mitre href="https://attack.mitre.org/" rel="noopener noreferrer">MITRE ATT&amp;CK</a></p>
+      <nav class="detail-section-nav" aria-label="Technique detail sections">
+        <button type="button" data-detail-jump="citations">Briefing citations</button>
+        <button type="button" data-detail-jump="queries">Hunt queries</button>
+      </nav>
+      <h3 data-detail-section="citations" tabindex="-1">Briefing citations</h3>
       <ol class="detail-citations" data-detail-citations></ol>
+      <h3 data-detail-section="queries" tabindex="-1">Associated hunt queries</h3>
+      <p data-detail-query-note></p>
+      <ol class="detail-citations" data-detail-queries></ol>
     </aside>
 
     <div class="heatmap-legend" aria-label="Citation count legend">
@@ -150,7 +162,7 @@ eleventyComputed:
         <div class="heatmap-cells">
           {% for technique in group.techniques %}
           <button type="button" class="heatmap-cell heatmap-cell--{{ technique.level }}"
-            data-technique-id="{{ technique.id }}"
+            data-technique-id="{{ technique.id }}" aria-controls="technique-detail" aria-expanded="false"
             title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}">
             <span class="technique-id">{{ technique.id }}</span>
             <span class="technique-name">{{ technique.name }}</span>

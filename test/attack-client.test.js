@@ -271,3 +271,89 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   assert.equal(nodes["attack-search"].value, "t1059.001");
   assert.equal(requests.length, 2);
 });
+
+test("technique drawer closes, restores focus, ignores closed requests and scopes query metadata", async () => {
+  let focused = null;
+  function element(attributes = {}) {
+    return {
+      attributes, events: {}, hidden: true, textContent: "", innerHTML: "",
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(type, callback) { this.events[type] = callback; },
+      focus() { focused = this; },
+    };
+  }
+  const nodes = Object.fromEntries([
+    "technique-detail", "detail-title", "detail-meta", "detail-mitre", "detail-context",
+    "detail-citations", "detail-close", "detail-query-note", "detail-queries",
+  ].map((name) => [name, element()]));
+  const cell = element({ "data-technique-id": "T1059.001" });
+  const root = {
+    events: {}, querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
+    querySelectorAll: (selector) => selector === "[data-technique-id]" ? [cell] : [],
+    contains: (node) => node === cell,
+    addEventListener(type, fn) { this.events[type] = fn; },
+  };
+  const doc = { events: {}, querySelector: () => root,
+    addEventListener(type, callback) { this.events[type] = callback; } };
+  const technique = { id: "T1059.001", name: "PowerShell", matrix: "enterprise",
+    tactics: ["TA0002"], count: 1, url: "https://attack.mitre.org/techniques/T1059/001/" };
+  const record = (date, id, file) => ({
+    date, title: "Example", file, url: "https://example.test/" + file,
+    briefingUrl: "/hunting/" + date + "/", techniques: [{ id, citedId: id }],
+  });
+  const data = {
+    asOf: "2026-12-25",
+    windows: { "7": { start: "2026-12-19", end: "2026-12-25", days: 7, techniques: [technique],
+      tactics: [{ id: "TA0002", name: "Execution", techniques: [technique] }] } },
+    citations: [{ id: technique.id, date: "2026-12-25", title: "Briefing", context: "Hunt A",
+      url: "/hunting/2026-12-25/#hunt-a" }],
+    queryIndex: { available: true, records: [
+      record("2026-12-25", technique.id, "matched.esql"),
+      record("2026-12-18", technique.id, "old.esql"),
+      record("2026-12-25", "T1059", "parent.esql"),
+    ], unavailable: [{ date: "2026-12-25", count: 1 }, { date: "2026-12-18", count: 2 }] },
+  };
+  let calls = [];
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: doc, fetch: () => new Promise((resolve) => calls.push(resolve)),
+  });
+  const click = () => root.events.click({ target: { closest: () => cell } });
+  click();
+  assert.equal(focused, nodes["detail-close"]);
+  assert.equal(cell.getAttribute("aria-expanded"), "true");
+  nodes["detail-close"].events.click();
+  assert.equal(focused, cell);
+  assert.equal(cell.getAttribute("aria-expanded"), "false");
+  calls[0]({ ok: false });
+  await flush();
+  assert.equal(nodes["technique-detail"].hidden, true);
+
+  click();
+  calls[1]({ ok: false });
+  await flush();
+  assert.match(nodes["detail-meta"].textContent, /could not be loaded/);
+  assert.equal(nodes["detail-citations"].innerHTML, "");
+  click();
+  calls[2]({ ok: true, json: async () => data });
+  await flush();
+  assert.match(nodes["detail-context"].textContent, /Execution/);
+  assert.match(nodes["detail-citations"].innerHTML, /#hunt-a/);
+  assert.match(nodes["detail-queries"].innerHTML, /matched.esql/);
+  assert.doesNotMatch(nodes["detail-queries"].innerHTML, /old.esql|parent.esql/);
+  assert.match(nodes["detail-query-note"].textContent, /1 query file lacks usable/);
+  doc.events.keydown({ key: "Escape", preventDefault() {} });
+  assert.equal(nodes["technique-detail"].hidden, true);
+  assert.equal(focused, cell);
+  assert.equal(cell.getAttribute("aria-expanded"), "false");
+
+  // Same cached payload, but the exact technique has no available mapped records.
+  data.queryIndex.records = [];
+  click();
+  await flush();
+  assert.match(nodes["detail-query-note"].textContent, /No query files explicitly tagged/);
+  data.queryIndex.available = false;
+  click();
+  await flush();
+  assert.match(nodes["detail-query-note"].textContent, /metadata is unavailable/);
+});
