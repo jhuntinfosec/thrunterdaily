@@ -1,6 +1,9 @@
 (function () {
   const root = document.querySelector("[data-attack-page]");
   if (!root) return;
+  const expectedVersion = root.getAttribute("data-attack-version");
+  const dataUrl = /^[a-f0-9]{64}$/.test(expectedVersion || "")
+    ? `/attack/data-${expectedVersion}.json` : null;
 
   const heatmapEl = root.querySelector("[data-heatmap]");
   const metaEl = root.querySelector("[data-heatmap-meta]");
@@ -35,6 +38,7 @@
   let activeFilters = emptyFilters();
   let payload = null;
   let payloadPromise = null;
+  let reloadPayload = false;
   let pendingTechniqueId = null;
   let pendingTechniqueWindow = null;
   let detailRequest = 0;
@@ -50,19 +54,29 @@
 
   function loadPayload() {
     if (payload) return Promise.resolve(payload);
+    if (!dataUrl) return Promise.reject(new Error("Page data version unavailable; refresh the page"));
     if (!payloadPromise) {
-      payloadPromise = fetch("/attack/data.json")
+      payloadPromise = fetch(dataUrl, { cache: reloadPayload ? "reload" : "default" })
         .then((response) => {
           if (!response.ok) throw new Error("ATT&CK data request failed");
           return response.json();
         })
         .then((data) => {
+          // A successful HTTP response is not necessarily from this page's build.
+          const validWindow = (window) => window && Array.isArray(window.techniques) &&
+            Array.isArray(window.tactics) && Array.isArray(window.other);
+          if (!data || data.dataVersion !== expectedVersion || !Array.isArray(data.citations) ||
+              !["7", "30", "90", "all"].every((key) => validWindow(data.windows?.[key]))) {
+            throw new Error("ATT&CK data does not match this page version");
+          }
           payload = data;
+          reloadPayload = false;
           return data;
         })
         .catch((error) => {
-          // Share an in-flight request, but let a later click retry a failure.
+          // Share an in-flight request, but never cache failed or incompatible data.
           payloadPromise = null;
+          reloadPayload = true;
           throw error;
         });
     }
@@ -70,7 +84,7 @@
   }
 
   function currentHeatmap(window = currentWindow) {
-    return (payload && (payload.windows[window] || payload.windows["7"])) || null;
+    return payload?.windows?.[window] || null;
   }
 
   function windowCitations(window) {
@@ -447,7 +461,7 @@
         if (request !== detailRequest || !detailEl) return;
         clearDetail();
         detailTitle.textContent = id;
-        detailMeta.textContent = "Citation details could not be loaded. Select a technique to retry.";
+        detailMeta.textContent = "Citation details could not be loaded. Select a technique to retry, or refresh the page.";
       });
   }
 
@@ -523,7 +537,10 @@
         requestedWindow = currentWindow;
         requestedMode = currentMode;
         writeFilters(activeFilters);
-        if (windowError) windowError.hidden = false;
+        if (windowError) {
+          if (!dataUrl) windowError.textContent = "This cached page has no matching data version. Refresh this page.";
+          windowError.hidden = false;
+        }
       });
   }
 

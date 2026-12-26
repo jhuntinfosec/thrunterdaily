@@ -10,7 +10,7 @@ eleventyComputed:
 {% set heatmap = attackHeatmap.windows["7"] %}
 {% set emerging = attackHeatmap.emerging %}
 
-<section class="attack-page" data-attack-page data-pagefind-ignore>
+<section class="attack-page" data-attack-page data-attack-version="{{ attackHeatmap.dataVersion }}" data-pagefind-ignore>
   <header class="archive-header">
     <h1>ATT&amp;CK</h1>
     <p>
@@ -128,7 +128,7 @@ eleventyComputed:
       <p class="heatmap-meta" data-heatmap-meta role="status">
         {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} citations
       </p>
-      <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window, filter, or view.</p>
+      <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window, filter, or view. If the error persists, refresh this page.</p>
     </div>
 
     <section class="attack-summary" aria-label="Selected-window summary">
@@ -209,4 +209,4 @@ eleventyComputed:
   </section>
 
 </section>
-<script src="/js/attack.js" defer></script>
+<script src="/attack/client-{{ attackHeatmap.clientVersion }}.js" defer></script>

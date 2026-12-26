@@ -5,6 +5,19 @@ const { setImmediate: flush } = require("node:timers/promises");
 const test = require("node:test");
 const { runInNewContext } = require("node:vm");
 
+const PAGE_VERSION = "a".repeat(64);
+const DATA_URL = `/attack/data-${PAGE_VERSION}.json`;
+const versionAttribute = (name) => name === "data-attack-version" ? PAGE_VERSION : null;
+
+// Minimal complete versioned payload for event-handler fixtures.
+function matchingPayload(data = {}) {
+  const windows = Object.fromEntries(["7", "30", "90", "all"].map((key) => [
+    key, { techniques: [], tactics: [], other: [], ...data.windows?.[key] },
+  ]));
+  return { citations: [], ...data, dataVersion: PAGE_VERSION, windows };
+}
+
+
 test("ATT&CK window and citation details recover from a failed shared request", async () => {
   function element(attributes = {}) {
     return {
@@ -29,6 +42,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   const cell = element({ "data-technique-id": "T1059" });
   const emerging = element({ "data-technique-id": "T1059", "data-technique-window": "7" });
   const root = {
+    getAttribute: versionAttribute,
     events: {},
     querySelector(selector) { return nodes[selector] || null; },
     querySelectorAll() { return buttons; },
@@ -59,7 +73,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   runInNewContext(source, {
     document: { querySelector: () => root },
     fetch(url) {
-      assert.equal(url, "/attack/data.json");
+      assert.equal(url, DATA_URL);
       return new Promise((resolve) => requests.push(resolve));
     },
   });
@@ -82,7 +96,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   select30();
   assert.equal(requests.length, 2);
   assert.deepEqual(pressed(), ["true", "false", "false"]);
-  requests[1]({ ok: true, json: async () => data });
+  requests[1]({ ok: true, json: async () => matchingPayload(data) });
   await flush();
   assert.deepEqual(pressed(), ["false", "true", "false"]);
   assert.equal(meta.textContent, "1 techniques · 2 citations");
@@ -136,13 +150,14 @@ test("Emerging TTPs table sorts numeric counts and preserves initial rank on tie
   }));
   const table = { querySelector: () => body, querySelectorAll: () => controls };
   const root = {
+    getAttribute: versionAttribute,
     querySelector: (selector) => selector === "[data-emerging-table]" ? table : null,
     querySelectorAll: () => [],
     addEventListener() {},
   };
   runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
     document: { querySelector: () => root },
-    fetch: async () => ({ ok: true, json: async () => ({}) }),
+    fetch: async () => ({ ok: true, json: async () => matchingPayload() }),
   });
   const order = () => ordered.map((row) => row.id);
   assert.deepEqual(order(), ["first", "second", "third"]);
@@ -179,6 +194,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
     "data-window": key, "aria-pressed": String(key === "7"),
   }));
   const root = {
+    getAttribute: versionAttribute,
     querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
     querySelectorAll: () => windows,
     addEventListener() {},
@@ -244,7 +260,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   windows[2].events.click();
   search("SCRIPTING INTERPRETER");
   assert.equal(requests.length, 2);
-  requests[1]({ ok: true, json: async () => payload });
+  requests[1]({ ok: true, json: async () => matchingPayload(payload) });
   await flush();
   assert.equal(windows[2].getAttribute("aria-pressed"), "true");
   assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 citations");
@@ -306,6 +322,7 @@ test("technique drawer closes, restores focus, ignores closed requests and scope
   ].map((name) => [name, element()]));
   const cell = element({ "data-technique-id": "T1059.001" });
   const root = {
+    getAttribute: versionAttribute,
     events: {}, querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
     querySelectorAll: (selector) => selector === "[data-technique-id]" ? [cell] : [],
     contains: (node) => node === cell,
@@ -352,7 +369,7 @@ test("technique drawer closes, restores focus, ignores closed requests and scope
   assert.match(nodes["detail-meta"].textContent, /could not be loaded/);
   assert.equal(nodes["detail-citations"].innerHTML, "");
   click();
-  calls[2]({ ok: true, json: async () => data });
+  calls[2]({ ok: true, json: async () => matchingPayload(data) });
   await flush();
   assert.match(nodes["detail-context"].textContent, /Execution/);
   assert.match(nodes["detail-citations"].innerHTML, /#hunt-a/);
@@ -398,6 +415,7 @@ test("matrix/list switching shares filters, unique rows, sort state, and the det
   const cell = element({ "data-technique-id": "T1059" });
   const sorts = ["count", "name", "delta", "briefingCount"].map((key) => element({ "data-list-sort": key }));
   const root = {
+    getAttribute: versionAttribute,
     events: {},
     querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
     querySelectorAll: (selector) => selector === "[data-window]" ? windows :
@@ -441,7 +459,7 @@ test("matrix/list switching shares filters, unique rows, sort state, and the det
   modes[1].events.click();
   nodes["attack-search"].value = "T10";
   nodes["attack-search"].events.input();
-  requests[1]({ ok: true, json: async () => ({ asOf: "2026-12-25", windows: { "7": week, all }, citations: [] }) });
+  requests[1]({ ok: true, json: async () => matchingPayload({ asOf: "2026-12-25", windows: { "7": week, all }, citations: [] }) });
   await flush();
   assert.equal(modes[1].getAttribute("aria-pressed"), "true");
   assert.deepEqual(order(), ["T1059", "T1078"]);
@@ -480,4 +498,110 @@ test("matrix/list switching shares filters, unique rows, sort state, and the det
   assert.match(nodes["detail-title"].textContent, /T1059/);
   assert.equal(cell.getAttribute("aria-expanded"), "true");
   assert.equal(requests.length, 2);
+});
+
+test("successful HTTP responses with old schema or wrong page version are retryable and never render", async () => {
+  function element(attributes = {}) {
+    return {
+      attributes, events: {}, hidden: true, textContent: "", innerHTML: "",
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(type, fn) { this.events[type] = fn; },
+    };
+  }
+  const nodes = Object.fromEntries(["heatmap", "heatmap-meta", "window-range", "window-error"]
+    .map((name) => [name, element()]));
+  const windows = ["7", "90"].map((key) => element({
+    "data-window": key, "aria-pressed": String(key === "7"),
+  }));
+  const modes = ["matrix", "list"].map((key) => element({
+    "data-view": key, "aria-pressed": String(key === "matrix"),
+  }));
+  const root = {
+    getAttribute: versionAttribute, querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
+    querySelectorAll: (selector) => selector === "[data-window]" ? windows :
+      selector === "[data-view]" ? modes : [], addEventListener() {},
+  };
+  nodes.heatmap.innerHTML = "server-rendered current page";
+  nodes["heatmap-meta"].textContent = "1 techniques · 1 citations";
+  nodes["window-range"].textContent = "2026-12-19 to 2026-12-25 (UTC, inclusive)";
+  const requests = [];
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: { querySelector: () => root },
+    fetch(url, options) {
+      assert.equal(url, DATA_URL);
+      return new Promise((resolve) => requests.push({ resolve, cache: options.cache }));
+    },
+  });
+  const data = matchingPayload({
+    asOf: "2026-12-25",
+    windows: { "90": { start: "2026-09-27", end: "2026-12-25", days: 90,
+      techniqueCount: 2, citationCount: 5 } },
+  });
+  const oldSchema = { ...data, windows: { ...data.windows } };
+  delete oldSchema.dataVersion;
+  delete oldSchema.windows["90"];
+  const priorDate = { ...data, dataVersion: "b".repeat(64), asOf: "2026-12-24" };
+  const sameDateRevision = { ...data, dataVersion: "c".repeat(64) };
+  const incompleteMatchingTag = { ...data, windows: { ...data.windows } };
+  delete incompleteMatchingTag.windows["90"];
+
+  // Every response is HTTP 200, including the stale versions. Neither window nor list
+  // is allowed to commit, even when the response has a valid shape and identical date.
+  const rejected = [oldSchema, priorDate, sameDateRevision, incompleteMatchingTag];
+  for (let i = 0; i < rejected.length; i++) {
+    windows[1].events.click();
+    modes[1].events.click();
+    assert.equal(requests.length, i + 1);
+    assert.equal(requests[i].cache, i === 0 ? "default" : "reload");
+    requests[i].resolve({ ok: true, json: async () => rejected[i] });
+    await flush();
+    assert.equal(windows[0].getAttribute("aria-pressed"), "true");
+    assert.equal(modes[0].getAttribute("aria-pressed"), "true");
+    assert.equal(nodes.heatmap.innerHTML, "server-rendered current page");
+    assert.equal(nodes["heatmap-meta"].textContent, "1 techniques · 1 citations");
+    assert.match(nodes["window-range"].textContent, /2026-12-25/);
+    assert.equal(nodes["window-error"].hidden, false);
+  }
+  windows[1].events.click();
+  modes[1].events.click();
+  assert.equal(requests.length, 5);
+  assert.equal(requests[4].cache, "reload");
+  requests[4].resolve({ ok: true, json: async () => data });
+  await flush();
+  assert.equal(windows[1].getAttribute("aria-pressed"), "true");
+  assert.equal(modes[1].getAttribute("aria-pressed"), "true");
+  assert.equal(nodes["heatmap-meta"].textContent, "2 techniques · 5 citations");
+  assert.match(nodes["window-range"].textContent, /2026-09-27 to 2026-12-25/);
+  assert.equal(nodes["window-error"].hidden, true);
+  modes[0].events.click();
+  await flush();
+  assert.equal(requests.length, 5); // Matching payload remains cached.
+});
+
+test("unversioned cached HTML keeps its static view and asks for refresh, without fetching latest data", async () => {
+  const error = { hidden: true };
+  const heatmap = { innerHTML: "original markup" };
+  let click;
+  const button = {
+    getAttribute: () => "90",
+    addEventListener(type, fn) { click = fn; },
+  };
+  const root = {
+    getAttribute: () => null,
+    querySelector: (selector) => selector === "[data-window-error]" ? error :
+      selector === "[data-heatmap]" ? heatmap : null,
+    querySelectorAll: (selector) => selector === "[data-window]" ? [button] : [],
+    addEventListener() {},
+  };
+  let requests = 0;
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: { querySelector: () => root }, fetch: () => { requests++; },
+  });
+  click();
+  await flush();
+  assert.equal(requests, 0);
+  assert.equal(heatmap.innerHTML, "original markup");
+  assert.equal(error.hidden, false);
+  assert.match(error.textContent, /Refresh this page/);
 });
