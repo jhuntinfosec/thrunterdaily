@@ -98,7 +98,7 @@
       `title="${escapeHtml(technique.id + " " + technique.name + " · " + technique.count)}">` +
       `<span class="technique-id">${escapeHtml(technique.id)}</span>` +
       `<span class="technique-name">${escapeHtml(technique.name)}</span>` +
-      `<span class="heatmap-count">${technique.count}</span>` +
+      `<span class="heatmap-count" aria-label="${technique.count} citations">${technique.count}</span>` +
       `</button>`
     );
   }
@@ -129,33 +129,53 @@
   function renderHeatmap() {
     const heatmap = currentHeatmap();
     if (!heatmap || !heatmapEl) return;
-    const sections = [];
     const matched = (heatmap.techniques || []).filter((technique) => matchesFilters(technique));
     const ids = new Set(matched.map((technique) => technique.id));
     const filtered = Boolean(activeFilters.search.trim() || activeFilters.matrix || activeFilters.tactic);
+    const oldGroups = new Map(Array.from(heatmapEl.querySelectorAll?.("[data-heatmap-group]") || [],
+      (group) => [group.getAttribute("data-heatmap-group"), group.open]));
+    const oldMatrix = heatmapEl.querySelector?.(".heatmap-enterprise");
+    const matrixScroll = oldMatrix?.scrollLeft || 0;
 
-    (heatmap.tactics || []).forEach((tactic) => {
-      if (activeFilters.tactic && tactic.id !== activeFilters.tactic) return;
-      const cells = tactic.techniques.filter((technique) => ids.has(technique.id));
-      if (!cells.length) return;
-      sections.push(
-        `<section class="heatmap-tactic"><h3>${escapeHtml(tactic.name)}</h3>` +
-          `<div class="heatmap-cells">${cells.map(renderCell).join("")}</div></section>`
-      );
-    });
-
-    (heatmap.other || []).forEach((group) => {
+    function renderGroup(group, other = false) {
       const cells = group.techniques.filter((technique) => ids.has(technique.id));
-      if (!cells.length) return;
-      sections.push(
-        `<section class="heatmap-tactic heatmap-tactic--other"><h3>${escapeHtml(group.name)}</h3>` +
-          `<div class="heatmap-cells">${cells.map(renderCell).join("")}</div></section>`
+      const key = group.id || group.matrix;
+      const oldOpen = oldGroups.get(key);
+      // A matching search result should not be hidden under a collapsed heading.
+      const open = filtered && cells.length ? true : oldOpen !== false;
+      const empty = !payload.asOf ? "No dated citation data"
+        : group.techniques.length ? "No matching techniques" : "No archive citations";
+      return (
+        `<details class="heatmap-tactic${other ? " heatmap-tactic--other" : ""}" data-heatmap-group="${escapeHtml(key)}"${open ? " open" : ""}>` +
+          `<summary class="heatmap-tactic-heading"><span>${escapeHtml(group.name)}</span>` +
+          `<span class="heatmap-tactic-count">${cells.length} techniques</span></summary>` +
+          `<div class="heatmap-cells">${cells.length ? cells.map(renderCell).join("") : `<p class="heatmap-empty-cell">${empty}</p>`}</div></details>`
       );
-    });
+    }
 
-    heatmapEl.innerHTML = sections.join("") || (filtered
-      ? `<p class="attack-empty">No techniques match these filters.</p>`
-      : `<p class="attack-empty">No techniques cited in this window.</p>`);
+    const enterprise = (!activeFilters.matrix || activeFilters.matrix === "enterprise")
+      ? (heatmap.tactics || []).filter((tactic) => !activeFilters.tactic || tactic.id === activeFilters.tactic)
+      : [];
+    const other = !activeFilters.tactic
+      ? (heatmap.other || []).filter((group) => !activeFilters.matrix || group.matrix === activeFilters.matrix)
+      : [];
+    const sections = [];
+    if (!matched.length) {
+      sections.push(`<p class="attack-empty">${!payload.asOf ? "No dated citation data is available." :
+        filtered ? "No techniques match these filters." : "No techniques cited in this window."}</p>`);
+    }
+    if (enterprise.length) {
+      sections.push('<h3 class="heatmap-matrix-title">Enterprise ATT&amp;CK</h3>' +
+        '<div class="heatmap-enterprise" role="region" aria-label="Enterprise ATT&CK tactic matrix" tabindex="0">' +
+        enterprise.map((group) => renderGroup(group)).join("") + '</div>');
+    }
+    if (other.length) {
+      sections.push('<h3 class="heatmap-matrix-title">Other matrices and unmapped techniques</h3>' +
+        '<div class="heatmap-other">' + other.map((group) => renderGroup(group, true)).join("") + '</div>');
+    }
+    heatmapEl.innerHTML = sections.join("");
+    const matrix = heatmapEl.querySelector?.(".heatmap-enterprise");
+    if (matrix) matrix.scrollLeft = matrixScroll;
     if (metaEl) {
       const citations = matched.reduce((count, technique) => count + technique.count, 0);
       metaEl.textContent = filtered
