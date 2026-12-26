@@ -656,7 +656,6 @@ a:hover {
 .attack-section-head p,
 .heatmap-meta,
 .attack-empty,
-.emerging-counts,
 .technique-detail p {
   margin: 0.35rem 0 0;
   color: var(--ink-soft);
@@ -692,36 +691,87 @@ a:hover {
   color: var(--newsprint);
 }
 
-.emerging-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
+.emerging { min-width: 0; }
+
+.emerging-table-wrap {
+  overflow-x: auto;
+  border-bottom: 1px solid var(--rule);
 }
 
-@media (min-width: 800px) {
-  .emerging-list {
-    grid-template-columns: 1fr 1fr;
-  }
+.emerging-table {
+  width: 100%;
+  min-width: 35rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
-.emerging-card {
-  border: 1px solid rgba(17, 17, 17, 0.22);
-  background: rgba(255, 255, 255, 0.38);
-  padding: 0.8rem 0.9rem 0.9rem;
+.emerging-table caption {
+  text-align: left;
+  color: var(--ink-soft);
+  font-family: var(--font-meta);
+  font-size: 0.78rem;
+  padding: 0 0 0.5rem;
 }
 
-.emerging-card--new {
-  border-color: var(--rule);
-  box-shadow: inset 3px 0 0 var(--ink);
+.emerging-table th,
+.emerging-table td {
+  border-top: 1px solid rgba(17, 17, 17, 0.18);
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  vertical-align: middle;
 }
 
-.emerging-card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  align-items: start;
+.emerging-table thead th {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-meta);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.emerging-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.emerging-table tbody th {
+  width: 43%;
+  font-weight: normal;
+}
+
+.emerging-table [data-emerging-sort] {
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.emerging-table [data-emerging-sort]::after { content: " ↕"; }
+.emerging-table [aria-sort="ascending"] button::after { content: " ↑"; }
+.emerging-table [aria-sort="descending"] button::after { content: " ↓"; }
+.emerging-table [data-emerging-sort]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.emerging-number {
+  white-space: nowrap;
+  font-family: var(--font-meta);
+  font-size: 0.91rem;
+}
+
+.emerging-change { font-weight: 700; }
+
+.emerging-parent {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
 }
 
 .technique-link {
@@ -761,20 +811,6 @@ a:hover {
   padding: 0.15rem 0.4rem;
 }
 
-.emerging-more {
-  margin-top: 0.9rem;
-}
-
-.emerging-more summary {
-  cursor: pointer;
-  font-family: var(--font-meta);
-  font-size: 0.9rem;
-}
-
-.emerging-more .emerging-list {
-  margin-top: 0.75rem;
-}
-
 .emerging-badge--new {
   background: var(--ink);
   color: var(--newsprint);
@@ -784,17 +820,19 @@ a:hover {
   display: flex;
   align-items: end;
   gap: 0.18rem;
-  height: 2.1rem;
-  margin-top: 0.65rem;
+  height: 1.6rem;
+  min-width: 4.5rem;
 }
 
 .sparkline-bar {
   flex: 1;
   min-width: 0.28rem;
-  height: calc(0.28rem + (1.7rem * var(--spark, 0)));
+  height: calc(1.6rem * var(--spark, 0));
   background: var(--ink);
   opacity: 0.78;
 }
+
+.sparkline-bar--zero { height: 1px; opacity: 0.2; }
 
 .heatmap {
   display: grid;

@@ -27,11 +27,12 @@ test("ATT&CK window and citation details recover from a failed shared request", 
     "data-window": days, "aria-pressed": String(days === "7"),
   }));
   const cell = element({ "data-technique-id": "T1059" });
+  const emerging = element({ "data-technique-id": "T1059", "data-technique-window": "7" });
   const root = {
     events: {},
     querySelector(selector) { return nodes[selector] || null; },
     querySelectorAll() { return buttons; },
-    contains(node) { return node === cell; },
+    contains(node) { return node === cell || node === emerging; },
     addEventListener(type, fn) { this.events[type] = fn; },
   };
   const meta = nodes["[data-heatmap-meta]"];
@@ -44,7 +45,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   const data = {
     asOf: "2026-12-26",
     windows: {
-      "7": { days: 7, techniqueCount: 1, citationCount: 1 },
+      "7": { days: 7, techniqueCount: 1, citationCount: 1, techniques: [{ ...technique, count: 1 }] },
       "30": { days: 30, techniqueCount: 1, citationCount: 2, techniques: [technique],
         tactics: [{ name: "Execution", techniques: [technique] }] },
     },
@@ -94,4 +95,67 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   assert.equal(nodes["[data-technique-detail]"].hidden, false);
   assert.match(nodes["[data-detail-meta]"].textContent, /2 citations/);
   assert.match(nodes["[data-detail-citations]"].innerHTML, /2026-12-10/);
+
+  // Emerging rows always represent the latest seven days, independent of the heatmap.
+  root.events.click({ target: { closest: () => emerging } });
+  await flush();
+  assert.deepEqual(pressed(), ["false", "true", "false"]);
+  assert.match(nodes["[data-detail-meta]"].textContent, /1 citation in the latest 7 days/);
+  assert.match(nodes["[data-detail-citations]"].innerHTML, /2026-12-25/);
+  assert.doesNotMatch(nodes["[data-detail-citations]"].innerHTML, /2026-12-10/);
+  select30();
+  await flush();
+  assert.match(nodes["[data-detail-meta]"].textContent, /1 citation in the latest 7 days/);
+
+  root.events.click({ target: { closest: () => cell } });
+  await flush();
+  assert.match(nodes["[data-detail-meta]"].textContent, /2 citations in this window/);
+  assert.equal(requests.length, 2);
+});
+
+test("Emerging TTPs table sorts numeric counts and preserves initial rank on ties", async () => {
+  const rows = [
+    { id: "first", current: 2, previous: 0, delta: 2 },
+    { id: "second", current: 10, previous: 8, delta: 2 },
+    { id: "third", current: 3, previous: 2, delta: 1 },
+  ].map((row) => ({ ...row, getAttribute(name) { return String(row[name.slice(5)]); } }));
+  const ordered = [...rows];
+  const body = {
+    querySelectorAll: () => [...ordered],
+    appendChild(row) { ordered.splice(ordered.indexOf(row), 1); ordered.push(row); },
+  };
+  const controls = ["current", "previous", "delta"].map((key) => ({
+    events: {},
+    getAttribute: () => key,
+    addEventListener(type, callback) { this.events[type] = callback; },
+    parentElement: {
+      sort: "none",
+      getAttribute() { return this.sort; },
+      setAttribute(name, value) { assert.equal(name, "aria-sort"); this.sort = value; },
+    },
+  }));
+  const table = { querySelector: () => body, querySelectorAll: () => controls };
+  const root = {
+    querySelector: (selector) => selector === "[data-emerging-table]" ? table : null,
+    querySelectorAll: () => [],
+    addEventListener() {},
+  };
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: { querySelector: () => root },
+    fetch: async () => ({ ok: true, json: async () => ({}) }),
+  });
+  const order = () => ordered.map((row) => row.id);
+  assert.deepEqual(order(), ["first", "second", "third"]);
+  controls[0].events.click();
+  assert.deepEqual(order(), ["second", "third", "first"]);
+  assert.equal(controls[0].parentElement.sort, "descending");
+  controls[0].events.click();
+  assert.deepEqual(order(), ["first", "third", "second"]);
+  assert.equal(controls[0].parentElement.sort, "ascending");
+  controls[1].events.click();
+  assert.deepEqual(order(), ["second", "third", "first"]);
+  controls[2].events.click();
+  assert.deepEqual(order(), ["first", "second", "third"]);
+  assert.deepEqual(controls.map((control) => control.parentElement.sort), ["none", "none", "descending"]);
+  await flush();
 });

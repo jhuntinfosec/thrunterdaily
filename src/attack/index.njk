@@ -37,77 +37,50 @@ eleventyComputed:
     </div>
 
     {% if emerging.techniques.length %}
-    <ol class="emerging-list">
-      {% for technique in emerging.techniques %}
-      {% if loop.index <= 12 %}
-      <li class="emerging-card{% if technique.isNew %} emerging-card--new{% endif %}">
-        <div class="emerging-card-top">
-          <button type="button" class="technique-link" data-technique-id="{{ technique.id }}">
-            <span class="technique-id">{{ technique.id }}</span>
-            <span class="technique-name">{{ technique.name }}</span>
-          </button>
-          {% if technique.isNew %}
-          <span class="emerging-badge emerging-badge--new">NEW</span>
-          {% else %}
-          <span class="emerging-badge emerging-badge--up">+{{ technique.delta }} WoW</span>
-          {% endif %}
-        </div>
-        <p class="emerging-counts">
-          {{ technique.currentCount }} this week
-          <span aria-hidden="true">·</span>
-          {{ technique.previousCount }} prior week
-          {% if technique.parent %}
-          <span aria-hidden="true">·</span>
-          {{ technique.parent }} {{ technique.parentName }}
-          {% endif %}
-        </p>
-        <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }}">
-          {% for value in technique.sparkline %}
-          <span class="sparkline-bar" style="--spark: {{ value / technique.sparkMax }}" title="{{ value }}"></span>
+    <div class="emerging-table-wrap" role="region" aria-label="Emerging techniques table" tabindex="0">
+      <table class="emerging-table" data-emerging-table>
+        <caption>Weekly citation counts · Last 8 weeks, oldest to newest · Bars scaled per technique</caption>
+        <thead>
+          <tr>
+            <th scope="col">Technique</th>
+            <th scope="col" aria-sort="none"><button type="button" data-emerging-sort="current">This week</button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-emerging-sort="previous">Prior week</button></th>
+            <th scope="col" aria-sort="none"><button type="button" data-emerging-sort="delta">Change</button></th>
+            <th scope="col">8-week trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for technique in emerging.techniques %}
+          <tr data-current="{{ technique.currentCount }}" data-previous="{{ technique.previousCount }}" data-delta="{{ technique.delta }}">
+            <th scope="row">
+              <button type="button" class="technique-link" data-technique-id="{{ technique.id }}" data-technique-window="7">
+                <span class="technique-id">{{ technique.id }}</span>
+                <span class="technique-name">{{ technique.name }}</span>
+              </button>
+              {% if technique.parent %}
+              <span class="emerging-parent">{{ technique.parent }} {{ technique.parentName }}</span>
+              {% endif %}
+            </th>
+            <td class="emerging-number">{{ technique.currentCount }}</td>
+            <td class="emerging-number">{{ technique.previousCount }}</td>
+            <td class="emerging-number">
+              <span class="emerging-change">+{{ technique.delta }}</span>
+              {% if technique.isNew %}
+              <span class="emerging-badge emerging-badge--new" title="First appearance in the hunting archive">NEW</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }} (oldest to newest)">
+                {% for value in technique.sparkline %}
+                <span class="sparkline-bar{% if value == 0 %} sparkline-bar--zero{% endif %}" style="--spark: {{ value / technique.sparkMax }}" title="{{ value }}"></span>
+                {% endfor %}
+              </div>
+            </td>
+          </tr>
           {% endfor %}
-        </div>
-      </li>
-      {% endif %}
-      {% endfor %}
-    </ol>
-    {% if emerging.techniques.length > 12 %}
-    <details class="emerging-more">
-      <summary data-emerging-more-label data-closed-label="Show {{ emerging.techniques.length - 12 }} more emerging techniques" data-open-label="Hide extra emerging techniques">Show {{ emerging.techniques.length - 12 }} more emerging techniques</summary>
-      <ol class="emerging-list">
-        {% for technique in emerging.techniques %}
-        {% if loop.index > 12 %}
-        <li class="emerging-card{% if technique.isNew %} emerging-card--new{% endif %}">
-          <div class="emerging-card-top">
-            <button type="button" class="technique-link" data-technique-id="{{ technique.id }}">
-              <span class="technique-id">{{ technique.id }}</span>
-              <span class="technique-name">{{ technique.name }}</span>
-            </button>
-            {% if technique.isNew %}
-            <span class="emerging-badge emerging-badge--new">NEW</span>
-            {% else %}
-            <span class="emerging-badge emerging-badge--up">+{{ technique.delta }} WoW</span>
-            {% endif %}
-          </div>
-          <p class="emerging-counts">
-            {{ technique.currentCount }} this week
-            <span aria-hidden="true">·</span>
-            {{ technique.previousCount }} prior week
-            {% if technique.parent %}
-            <span aria-hidden="true">·</span>
-            {{ technique.parent }} {{ technique.parentName }}
-            {% endif %}
-          </p>
-          <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }}">
-            {% for value in technique.sparkline %}
-            <span class="sparkline-bar" style="--spark: {{ value / technique.sparkMax }}" title="{{ value }}"></span>
-            {% endfor %}
-          </div>
-        </li>
-        {% endif %}
-        {% endfor %}
-      </ol>
-    </details>
-    {% endif %}
+        </tbody>
+      </table>
+    </div>
     {% else %}
     <p class="attack-empty">No rising or new techniques in the latest 7-day window.</p>
     {% endif %}
