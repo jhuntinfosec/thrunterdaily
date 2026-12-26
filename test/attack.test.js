@@ -279,3 +279,53 @@ test("heatmap bands are absolute, including when window maxima change", () => {
   assert.deepEqual(week.other.map((group) => group.matrix), ["mobile", "ics", "unmapped"]);
   assert.ok(week.other.every((group) => !group.techniques.length));
 });
+
+test("window summaries deduplicate citations, briefing dates and canonical first appearances", () => {
+  const { buildAttackView, buildClientPayload } = require("../lib/attack-heatmap");
+  const citation = (id, date, context, section = "hunting") => ({ ...meta, id, date, context, section });
+  const rows = [
+    citation("T1059", "2026-12-01", "Older interpreter"),
+    citation("T1059", "2026-12-24", "Interpreter again"),
+    citation("T1078", "2026-12-25", "Account one"),
+    citation("T1078", "2026-12-25", "Account two"),
+    citation("T1078", "2026-12-25", "Different briefing", "intel"),
+    citation("T1562.001", "2026-12-25", "Duplicate revoked mapping"),
+    citation("T1685", "2026-12-25", "Duplicate revoked mapping"),
+    citation("T1190", "", "Undated"),
+    citation("T1190", "2026-02-31", "Invalid calendar date"),
+    citation("T1190", "2026-12-26", "After the as-of date"),
+  ];
+  const view = buildAttackView(rows, { asOf: "2026-12-25", archiveStart: "2026-12-01" });
+  const payload = buildClientPayload(view);
+  const week = payload.windows[7];
+  assert.equal(week.techniqueCount, 3);
+  assert.equal(week.citationCount, 5);
+  assert.equal(week.briefingCount, 3);
+  assert.equal(week.firstSeenCount, 2);
+  const account = week.techniques.find((t) => t.id === "T1078");
+  assert.equal(account.count, 3);
+  assert.equal(account.briefingCount, 2);
+  assert.equal(account.firstSeen, "2026-12-25");
+  assert.ok(week.tactics.filter((tactic) => tactic.techniques.some((t) => t.id === "T1078")).length > 1);
+  assert.equal(week.techniques.find((t) => t.id === "T1059").firstSeen, "2026-12-01");
+  assert.equal(week.techniques.find((t) => t.id === "T1685").firstSeen, "2026-12-25");
+  assert.equal(payload.windows.all.firstSeenCount, 3);
+  assert.equal(payload.undatedCitationCount, 2);
+  assert.ok(payload.citations.every((c) => c.date && c.date !== "2026-02-31"));
+});
+
+test("empty and undated archives report zero dated counts; unknown briefing identity is unavailable", () => {
+  const { buildAttackView } = require("../lib/attack-heatmap");
+  const view = buildAttackView([{ ...meta, id: "T1059", date: null, context: "Unknown date" }]);
+  assert.equal(view.asOf, null);
+  assert.equal(view.undatedCitationCount, 1);
+  for (const window of Object.values(view.windows)) {
+    assert.equal(window.techniqueCount, 0);
+    assert.equal(window.citationCount, 0);
+    assert.equal(window.briefingCount, 0);
+    assert.equal(window.firstSeenCount, 0);
+  }
+  const unclear = buildAttackView([{ ...meta, id: "T1059", date: "2026-12-25", section: null }]);
+  assert.equal(unclear.windows[7].techniqueCount, 1);
+  assert.equal(unclear.windows[7].briefingCount, null);
+});

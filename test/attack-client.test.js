@@ -172,7 +172,8 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   }
   const nodes = Object.fromEntries([
     "heatmap", "heatmap-meta", "window-error", "window-range", "attack-search",
-    "attack-matrix", "attack-tactic", "attack-reset",
+    "attack-matrix", "attack-tactic", "attack-reset", "summary-scope", "summary-techniques",
+    "summary-citations", "summary-briefings", "summary-first-seen",
   ].map((name) => [name, element()]));
   const windows = ["7", "30", "90", "all"].map((key) => element({
     "data-window": key, "aria-pressed": String(key === "7"),
@@ -184,11 +185,12 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   };
   const powershell = { id: "T1059.001", name: "PowerShell", parent: "T1059",
     parentName: "Command and Scripting Interpreter", matrix: "enterprise",
-    tactics: ["TA0002", "TA0003"], count: 2, level: 1 };
+    tactics: ["TA0002", "TA0003"], count: 2, level: 1, firstSeen: "2026-10-01" };
   const mobile = { id: "T1404", name: "Exploitation for Privilege Escalation",
-    matrix: "mobile", tactics: [], count: 1, level: 1 };
+    matrix: "mobile", tactics: [], count: 1, level: 1, firstSeen: "2026-12-26" };
   const short = {
-    start: "2026-12-20", end: "2026-12-26", techniqueCount: 2, citationCount: 3,
+    start: "2026-12-20", end: "2026-12-26", days: 7, techniqueCount: 2, citationCount: 3,
+    briefingCount: 2, firstSeenCount: 1,
     techniques: [powershell, mobile],
     tactics: [
       { id: "TA0002", name: "Execution", techniques: [powershell] },
@@ -199,9 +201,16 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
       { matrix: "ics", name: "ICS", techniques: [] }],
   };
   const longerTechnique = { ...powershell, count: 4 };
-  const long = { ...short, start: "2026-09-28", citationCount: 5, techniques: [longerTechnique, mobile],
+  const long = { ...short, start: "2026-09-28", days: 90, citationCount: 5, briefingCount: 4, firstSeenCount: 2, techniques: [longerTechnique, mobile],
     tactics: short.tactics.map((tactic) => ({ ...tactic, techniques: tactic.techniques.length ? [longerTechnique] : [] })) };
-  const payload = { asOf: "2026-12-26", windows: { "7": short, "90": long } };
+  const payload = { asOf: "2026-12-26", windows: { "7": short, "90": long },
+    citations: [
+      ...["2026-10-01", "2026-12-10", "2026-12-25", "2026-12-25"].map((date, i) =>
+        ({ date, id: powershell.id, section: "hunting", context: "Example " + i })),
+      { date: "2026-12-26", id: mobile.id, section: "hunting", context: "Mobile" },
+    ] };
+  const metrics = () => ["techniques", "citations", "briefings", "first-seen"]
+    .map((name) => nodes["summary-" + name].textContent);
   const requests = [];
   runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
     document: { querySelector: () => root },
@@ -220,12 +229,16 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
 
   // Failed initial request restores the previous filter state, then retry works.
   meta.textContent = "2 techniques · 3 citations";
+  ["2", "3", "2", "1"].forEach((value, i) => {
+    nodes["summary-" + ["techniques", "citations", "briefings", "first-seen"][i]].textContent = value;
+  });
   search("PowerShell");
   requests[0]({ ok: false, status: 503 });
   await flush();
   assert.equal(nodes["attack-search"].value, "");
   assert.equal(meta.textContent, "2 techniques · 3 citations");
   assert.equal(nodes["window-error"].hidden, false);
+  assert.deepEqual(metrics(), ["2", "3", "2", "1"]);
 
   // A 90-day click and a subsequent search share a request; latest filters win.
   windows[2].events.click();
@@ -235,6 +248,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   await flush();
   assert.equal(windows[2].getAttribute("aria-pressed"), "true");
   assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 citations");
+  assert.deepEqual(metrics(), ["1 of 2", "4 of 5", "3 of 4", "1 of 2"]);
   assert.match(nodes["window-range"].textContent, /2026-09-28 to 2026-12-26/);
   // Two tactic placements, one logical technique and four citations.
   assert.equal((html().match(/data-technique-id="T1059.001"/g) || []).length, 2);
@@ -252,10 +266,12 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   await flush();
   assert.match(html(), /No techniques match/);
   assert.equal(meta.textContent, "0 of 2 techniques · 0 of 5 citations");
+  assert.deepEqual(metrics(), ["0 of 2", "0 of 5", "0 of 4", "0 of 2"]);
 
   nodes["attack-reset"].events.click();
   await flush();
   assert.equal(meta.textContent, "2 techniques · 5 citations");
+  assert.deepEqual(metrics(), ["2", "5", "4", "2"]);
   assert.equal(windows[2].getAttribute("aria-pressed"), "true");
   select("attack-matrix", "mobile");
   await flush();
@@ -268,6 +284,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   windows[0].events.click();
   await flush();
   assert.equal(meta.textContent, "1 of 2 techniques · 2 of 3 citations");
+  assert.deepEqual(metrics(), ["1 of 2", "2 of 3", "1 of 2", "0 of 1"]);
   assert.equal(nodes["attack-search"].value, "t1059.001");
   assert.equal(requests.length, 2);
 });
