@@ -132,6 +132,32 @@
       && (!filters.tactic || (technique.matrix === "enterprise" && (technique.tactics || []).includes(filters.tactic)));
   }
 
+  function renderSummary(heatmap, matched, filtered) {
+    const scope = root.querySelector("[data-summary-scope]");
+    if (!scope) return;
+    scope.textContent = (filtered ? "Filtered view · matches of selected window totals" : "Selected window totals") +
+      (heatmap.end ? ` · As of ${heatmap.end} UTC` : " · No dated citations");
+
+    const ids = new Set(matched.map((technique) => technique.id));
+    const citations = windowCitations().filter((citation) => ids.has(citation.id));
+    const briefingCount = citations.some((citation) => !citation.section) ? null
+      : new Set(citations.map((citation) => JSON.stringify([citation.section, citation.date]))).size;
+    const firstSeen = matched.some((technique) => !technique.firstSeen) ? null :
+      matched.filter((technique) => (!heatmap.start || technique.firstSeen >= heatmap.start) &&
+        (!heatmap.end || technique.firstSeen <= heatmap.end)).length;
+
+    function metric(name, value, total) {
+      const cell = root.querySelector(`[data-summary-${name}]`);
+      if (!cell) return;
+      const format = (number) => Number.isInteger(number) ? number.toLocaleString("en-US") : "—";
+      cell.textContent = filtered ? `${format(value)} of ${format(total)}` : format(total);
+    }
+    metric("techniques", matched.length, heatmap.techniqueCount);
+    metric("citations", citations.length, heatmap.citationCount);
+    metric("briefings", briefingCount, heatmap.briefingCount);
+    metric("first-seen", firstSeen, heatmap.firstSeenCount);
+  }
+
   function renderHeatmap() {
     const heatmap = currentHeatmap();
     if (!heatmap || !heatmapEl) return;
@@ -188,6 +214,7 @@
         ? `${matched.length} of ${heatmap.techniqueCount} techniques · ${citations} of ${heatmap.citationCount} citations`
         : `${heatmap.techniqueCount} techniques · ${heatmap.citationCount} citations`;
     }
+    renderSummary(heatmap, matched, filtered);
     if (rangeEl) {
       const range = heatmap.start && heatmap.end
         ? `${heatmap.start} to ${heatmap.end} (UTC, inclusive)` : "No dated citations";

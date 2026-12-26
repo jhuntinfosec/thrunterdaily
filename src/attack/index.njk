@@ -125,6 +125,17 @@ eleventyComputed:
       <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window or filter.</p>
     </div>
 
+    <section class="attack-summary" aria-label="Selected-window summary">
+      <p class="attack-summary-scope" data-summary-scope>Selected window totals{% if heatmap.end %} · As of {{ heatmap.end }} UTC{% else %} · No dated citations{% endif %}</p>
+      <dl class="attack-summary-grid">
+        <div><dt>Unique techniques</dt><dd data-summary-techniques>{{ heatmap.techniqueCount }}</dd></div>
+        <div><dt>Citations</dt><dd data-summary-citations>{{ heatmap.citationCount }}</dd></div>
+        <div><dt>Cited briefings</dt><dd data-summary-briefings>{% if heatmap.briefingCount == null %}—{% else %}{{ heatmap.briefingCount }}{% endif %}</dd></div>
+        <div><dt>First seen in archive</dt><dd data-summary-first-seen>{{ heatmap.firstSeenCount }}</dd></div>
+      </dl>
+      <p class="attack-summary-note">Cited briefings are distinct dated briefings mentioning these techniques, not all archive briefings. First seen means the first dated citation in this archive fell in the selected dates, not a new attacker technique. {% if attackHeatmap.undatedCitationCount %}{{ attackHeatmap.undatedCitationCount }} undated citations excluded.{% endif %} A dash indicates unavailable data.</p>
+    </section>
+
     <aside id="technique-detail" class="technique-detail" data-technique-detail aria-labelledby="technique-detail-title" hidden>
       <div class="technique-detail-head">
         <h2 id="technique-detail-title" data-detail-title>Technique details</h2>
