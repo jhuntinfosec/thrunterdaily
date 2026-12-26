@@ -5,6 +5,11 @@
   const heatmapEl = root.querySelector("[data-heatmap]");
   const metaEl = root.querySelector("[data-heatmap-meta]");
   const windowError = root.querySelector("[data-window-error]");
+  const rangeEl = root.querySelector("[data-window-range]");
+  const searchEl = root.querySelector("[data-attack-search]");
+  const matrixEl = root.querySelector("[data-attack-matrix]");
+  const tacticEl = root.querySelector("[data-attack-tactic]");
+  const resetEl = root.querySelector("[data-attack-reset]");
   const detailEl = root.querySelector("[data-technique-detail]");
   const detailTitle = root.querySelector("[data-detail-title]");
   const detailMeta = root.querySelector("[data-detail-meta]");
@@ -12,7 +17,10 @@
   const detailCitations = root.querySelector("[data-detail-citations]");
   const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
   let currentWindow = "7";
-  let windowRequest = 0;
+  let requestedWindow = currentWindow;
+  let viewRequest = 0;
+  const emptyFilters = () => ({ search: "", matrix: "", tactic: "" });
+  let activeFilters = emptyFilters();
   let payload = null;
   let payloadPromise = null;
   let pendingTechniqueId = null;
@@ -95,29 +103,69 @@
     );
   }
 
+  function readFilters() {
+    return {
+      search: searchEl?.value || "",
+      matrix: matrixEl?.value || "",
+      tactic: tacticEl?.value || "",
+    };
+  }
+
+  function writeFilters(filters) {
+    if (searchEl) searchEl.value = filters.search;
+    if (matrixEl) matrixEl.value = filters.matrix;
+    if (tacticEl) tacticEl.value = filters.tactic;
+  }
+
+  function matchesFilters(technique, filters = activeFilters) {
+    const query = filters.search.trim().toLowerCase();
+    const text = [technique.id, technique.name, technique.parent, technique.parentName]
+      .filter(Boolean).join(" ").toLowerCase();
+    return (!query || text.includes(query))
+      && (!filters.matrix || technique.matrix === filters.matrix)
+      && (!filters.tactic || (technique.matrix === "enterprise" && (technique.tactics || []).includes(filters.tactic)));
+  }
+
   function renderHeatmap() {
     const heatmap = currentHeatmap();
     if (!heatmap || !heatmapEl) return;
     const sections = [];
+    const matched = (heatmap.techniques || []).filter((technique) => matchesFilters(technique));
+    const ids = new Set(matched.map((technique) => technique.id));
+    const filtered = Boolean(activeFilters.search.trim() || activeFilters.matrix || activeFilters.tactic);
 
     (heatmap.tactics || []).forEach((tactic) => {
-      if (!tactic.techniques.length) return;
+      if (activeFilters.tactic && tactic.id !== activeFilters.tactic) return;
+      const cells = tactic.techniques.filter((technique) => ids.has(technique.id));
+      if (!cells.length) return;
       sections.push(
         `<section class="heatmap-tactic"><h3>${escapeHtml(tactic.name)}</h3>` +
-          `<div class="heatmap-cells">${tactic.techniques.map(renderCell).join("")}</div></section>`
+          `<div class="heatmap-cells">${cells.map(renderCell).join("")}</div></section>`
       );
     });
 
     (heatmap.other || []).forEach((group) => {
+      const cells = group.techniques.filter((technique) => ids.has(technique.id));
+      if (!cells.length) return;
       sections.push(
         `<section class="heatmap-tactic heatmap-tactic--other"><h3>${escapeHtml(group.name)}</h3>` +
-          `<div class="heatmap-cells">${group.techniques.map(renderCell).join("")}</div></section>`
+          `<div class="heatmap-cells">${cells.map(renderCell).join("")}</div></section>`
       );
     });
 
-    heatmapEl.innerHTML = sections.join("") || `<p class="attack-empty">No techniques cited in this window.</p>`;
+    heatmapEl.innerHTML = sections.join("") || (filtered
+      ? `<p class="attack-empty">No techniques match these filters.</p>`
+      : `<p class="attack-empty">No techniques cited in this window.</p>`);
     if (metaEl) {
-      metaEl.textContent = `${heatmap.techniqueCount} techniques · ${heatmap.citationCount} citations`;
+      const citations = matched.reduce((count, technique) => count + technique.count, 0);
+      metaEl.textContent = filtered
+        ? `${matched.length} of ${heatmap.techniqueCount} techniques · ${citations} of ${heatmap.citationCount} citations`
+        : `${heatmap.techniqueCount} techniques · ${heatmap.citationCount} citations`;
+    }
+    if (rangeEl) {
+      const range = heatmap.start && heatmap.end
+        ? `${heatmap.start} to ${heatmap.end} (UTC, inclusive)` : "No dated citations";
+      rangeEl.textContent = range + (payload.archiveStart ? ` · Archive begins ${payload.archiveStart}` : "");
     }
   }
 
@@ -170,7 +218,12 @@
     pendingTechniqueWindow = window;
     loadPayload()
       .then(() => {
-        if (pendingTechniqueId) renderDetail(pendingTechniqueId, pendingTechniqueWindow);
+        if (pendingTechniqueId) {
+          const technique = findTechnique(pendingTechniqueId, pendingTechniqueWindow || currentWindow);
+          if (technique && (pendingTechniqueWindow || matchesFilters(technique))) {
+            renderDetail(pendingTechniqueId, pendingTechniqueWindow);
+          }
+        }
       })
       .catch(() => {
         if (detailEl) {
@@ -203,29 +256,44 @@
     });
   }
 
-  windowButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const requestedWindow = button.getAttribute("data-window") || "7";
-      const request = ++windowRequest;
-      loadPayload()
-        .then(() => {
-          if (request !== windowRequest) return;
-          if (!payload.windows[requestedWindow]) throw new Error("Window data unavailable");
-          currentWindow = requestedWindow;
-          renderHeatmap();
-          windowButtons.forEach((other) => {
-            other.setAttribute("aria-pressed", other === button ? "true" : "false");
-          });
-          if (windowError) windowError.hidden = true;
-          if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
-            if (findTechnique(pendingTechniqueId)) renderDetail(pendingTechniqueId);
-            else detailEl.hidden = true;
-          }
-        })
-        .catch(() => {
-          if (request === windowRequest && windowError) windowError.hidden = false;
+  function requestView(window = requestedWindow) {
+    requestedWindow = window;
+    const filters = readFilters();
+    const request = ++viewRequest;
+    loadPayload()
+      .then(() => {
+        if (request !== viewRequest) return;
+        if (!payload.windows[window]) throw new Error("Window data unavailable");
+        currentWindow = window;
+        activeFilters = filters;
+        renderHeatmap();
+        windowButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", button.getAttribute("data-window") === window ? "true" : "false");
         });
-    });
+        if (windowError) windowError.hidden = true;
+        if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
+          const technique = findTechnique(pendingTechniqueId);
+          if (technique && matchesFilters(technique)) renderDetail(pendingTechniqueId);
+          else detailEl.hidden = true;
+        }
+      })
+      .catch(() => {
+        if (request !== viewRequest) return;
+        requestedWindow = currentWindow;
+        writeFilters(activeFilters);
+        if (windowError) windowError.hidden = false;
+      });
+  }
+
+  windowButtons.forEach((button) => {
+    button.addEventListener("click", () => requestView(button.getAttribute("data-window") || "7"));
+  });
+  searchEl?.addEventListener("input", () => requestView());
+  matrixEl?.addEventListener("change", () => requestView());
+  tacticEl?.addEventListener("change", () => requestView());
+  resetEl?.addEventListener("click", () => {
+    writeFilters(emptyFilters());
+    requestView();
   });
 
   root.addEventListener("click", (event) => {

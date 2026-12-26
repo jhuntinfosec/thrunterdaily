@@ -89,17 +89,41 @@ eleventyComputed:
   <section class="heatmap-panel" aria-labelledby="heatmap-heading">
     <div class="attack-section-head">
       <h2 id="heatmap-heading">Technique heatmap</h2>
+    </div>
+    <div class="attack-filter-bar">
       <div class="window-toggle" role="group" aria-label="Time window">
         <button type="button" data-window="7" aria-pressed="true">Last 7 days</button>
         <button type="button" data-window="30" aria-pressed="false">Last 30 days</button>
+        <button type="button" data-window="90" aria-pressed="false">Last 90 days</button>
         <button type="button" data-window="all" aria-pressed="false">All time</button>
       </div>
+      <div class="attack-filters">
+        <label>Technique search <input type="search" data-attack-search placeholder="ID or name"></label>
+        <label>Matrix
+          <select data-attack-matrix>
+            <option value="">All matrices</option>
+            <option value="enterprise">Enterprise</option>
+            <option value="mobile">Mobile</option>
+            <option value="ics">ICS</option>
+            <option value="unmapped">Unmapped / unknown</option>
+          </select>
+        </label>
+        <label>Enterprise tactic
+          <select data-attack-tactic>
+            <option value="">All tactics</option>
+            {% for tactic in heatmap.tactics %}
+            <option value="{{ tactic.id }}">{{ tactic.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="button" class="attack-reset" data-attack-reset>Clear filters</button>
+      </div>
+      <p class="heatmap-meta" data-window-range>{% if heatmap.start and heatmap.end %}{{ heatmap.start }} to {{ heatmap.end }} (UTC, inclusive){% else %}No dated citations{% endif %}{% if attackHeatmap.archiveStart %} · Archive begins {{ attackHeatmap.archiveStart }}{% endif %}</p>
+      <p class="heatmap-meta" data-heatmap-meta role="status">
+        {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} citations
+      </p>
+      <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window or filter.</p>
     </div>
-    <p class="heatmap-meta" data-heatmap-meta>
-      {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} citations
-    </p>
-
-    <p class="heatmap-meta" data-window-error role="status" hidden>Window data could not be loaded. Select a time window to retry.</p>
 
     <aside class="technique-detail" data-technique-detail hidden>
       <h2 data-detail-title>Technique details</h2>

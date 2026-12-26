@@ -159,3 +159,107 @@ test("Emerging TTPs table sorts numeric counts and preserves initial rank on tie
   assert.deepEqual(controls.map((control) => control.parentElement.sort), ["none", "none", "descending"]);
   await flush();
 });
+
+test("ATT&CK filters combine, count unique techniques, persist across windows, and reset", async () => {
+  function element(attributes = {}) {
+    return {
+      attributes, value: "", events: {}, hidden: true, textContent: "", innerHTML: "",
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(type, fn) { this.events[type] = fn; },
+      scrollIntoView() {},
+    };
+  }
+  const nodes = Object.fromEntries([
+    "heatmap", "heatmap-meta", "window-error", "window-range", "attack-search",
+    "attack-matrix", "attack-tactic", "attack-reset",
+  ].map((name) => [name, element()]));
+  const windows = ["7", "30", "90", "all"].map((key) => element({
+    "data-window": key, "aria-pressed": String(key === "7"),
+  }));
+  const root = {
+    querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
+    querySelectorAll: () => windows,
+    addEventListener() {},
+  };
+  const powershell = { id: "T1059.001", name: "PowerShell", parent: "T1059",
+    parentName: "Command and Scripting Interpreter", matrix: "enterprise",
+    tactics: ["TA0002", "TA0003"], count: 2, level: 1 };
+  const mobile = { id: "T1404", name: "Exploitation for Privilege Escalation",
+    matrix: "mobile", tactics: [], count: 1, level: 1 };
+  const short = {
+    start: "2026-12-20", end: "2026-12-26", techniqueCount: 2, citationCount: 3,
+    techniques: [powershell, mobile],
+    tactics: [
+      { id: "TA0002", name: "Execution", techniques: [powershell] },
+      { id: "TA0003", name: "Persistence", techniques: [powershell] },
+    ],
+    other: [{ matrix: "mobile", name: "Mobile", techniques: [mobile] }],
+  };
+  const longerTechnique = { ...powershell, count: 4 };
+  const long = { ...short, start: "2026-09-28", citationCount: 5, techniques: [longerTechnique, mobile],
+    tactics: short.tactics.map((tactic) => ({ ...tactic, techniques: [longerTechnique] })) };
+  const payload = { asOf: "2026-12-26", windows: { "7": short, "90": long } };
+  const requests = [];
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: { querySelector: () => root },
+    fetch: () => new Promise((resolve) => requests.push(resolve)),
+  });
+  const search = (query) => {
+    nodes["attack-search"].value = query;
+    nodes["attack-search"].events.input();
+  };
+  const select = (name, value) => {
+    nodes[name].value = value;
+    nodes[name].events.change();
+  };
+  const meta = nodes["heatmap-meta"];
+  const html = () => nodes.heatmap.innerHTML;
+
+  // Failed initial request restores the previous filter state, then retry works.
+  meta.textContent = "2 techniques · 3 citations";
+  search("PowerShell");
+  requests[0]({ ok: false, status: 503 });
+  await flush();
+  assert.equal(nodes["attack-search"].value, "");
+  assert.equal(meta.textContent, "2 techniques · 3 citations");
+  assert.equal(nodes["window-error"].hidden, false);
+
+  // A 90-day click and a subsequent search share a request; latest filters win.
+  windows[2].events.click();
+  search("SCRIPTING INTERPRETER");
+  assert.equal(requests.length, 2);
+  requests[1]({ ok: true, json: async () => payload });
+  await flush();
+  assert.equal(windows[2].getAttribute("aria-pressed"), "true");
+  assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 citations");
+  assert.match(nodes["window-range"].textContent, /2026-09-28 to 2026-12-26/);
+  // Two tactic placements, one logical technique and four citations.
+  assert.equal((html().match(/data-technique-id="T1059.001"/g) || []).length, 2);
+
+  select("attack-tactic", "TA0002");
+  await flush();
+  assert.equal((html().match(/data-technique-id="T1059.001"/g) || []).length, 1);
+  assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 citations");
+  select("attack-matrix", "mobile");
+  await flush();
+  assert.match(html(), /No techniques match/);
+  assert.equal(meta.textContent, "0 of 2 techniques · 0 of 5 citations");
+
+  nodes["attack-reset"].events.click();
+  await flush();
+  assert.equal(meta.textContent, "2 techniques · 5 citations");
+  assert.equal(windows[2].getAttribute("aria-pressed"), "true");
+  select("attack-matrix", "mobile");
+  await flush();
+  assert.match(html(), /T1404/);
+  assert.doesNotMatch(html(), /T1059/);
+  assert.equal(meta.textContent, "1 of 2 techniques · 1 of 5 citations");
+  nodes["attack-reset"].events.click();
+  search("t1059.001");
+  windows[0].events.click();
+  await flush();
+  assert.equal(meta.textContent, "1 of 2 techniques · 2 of 3 citations");
+  assert.equal(nodes["attack-search"].value, "t1059.001");
+  assert.equal(requests.length, 2);
+});
