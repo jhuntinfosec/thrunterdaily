@@ -4,6 +4,7 @@
 
   const heatmapEl = root.querySelector("[data-heatmap]");
   const metaEl = root.querySelector("[data-heatmap-meta]");
+  const windowError = root.querySelector("[data-window-error]");
   const detailEl = root.querySelector("[data-technique-detail]");
   const detailTitle = root.querySelector("[data-detail-title]");
   const detailMeta = root.querySelector("[data-detail-meta]");
@@ -11,6 +12,7 @@
   const detailCitations = root.querySelector("[data-detail-citations]");
   const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
   let currentWindow = "7";
+  let windowRequest = 0;
   let payload = null;
   let payloadPromise = null;
   let pendingTechniqueId = null;
@@ -34,6 +36,11 @@
         .then((data) => {
           payload = data;
           return data;
+        })
+        .catch((error) => {
+          // Share an in-flight request, but let a later click retry a failure.
+          payloadPromise = null;
+          throw error;
         });
     }
     return payloadPromise;
@@ -166,7 +173,7 @@
         if (detailEl) {
           detailEl.hidden = false;
           detailTitle.textContent = "Technique details";
-          detailMeta.textContent = "Citation details could not be loaded.";
+          detailMeta.textContent = "Citation details could not be loaded. Select a technique to retry.";
         }
       });
   }
@@ -183,19 +190,26 @@
 
   windowButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      currentWindow = button.getAttribute("data-window") || "7";
-      windowButtons.forEach((other) => {
-        other.setAttribute("aria-pressed", other === button ? "true" : "false");
-      });
+      const requestedWindow = button.getAttribute("data-window") || "7";
+      const request = ++windowRequest;
       loadPayload()
         .then(() => {
+          if (request !== windowRequest) return;
+          if (!payload.windows[requestedWindow]) throw new Error("Window data unavailable");
+          currentWindow = requestedWindow;
           renderHeatmap();
+          windowButtons.forEach((other) => {
+            other.setAttribute("aria-pressed", other === button ? "true" : "false");
+          });
+          if (windowError) windowError.hidden = true;
           if (detailEl && !detailEl.hidden && pendingTechniqueId) {
             if (findTechnique(pendingTechniqueId)) renderDetail(pendingTechniqueId);
             else detailEl.hidden = true;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (request === windowRequest && windowError) windowError.hidden = false;
+        });
     });
   });
 
