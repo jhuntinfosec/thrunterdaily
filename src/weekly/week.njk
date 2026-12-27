@@ -1,0 +1,179 @@
+---
+pagination:
+  data: weekly.weeks
+  size: 1
+  alias: week
+permalink: "/weekly/{{ week.start }}/"
+layout: layouts/base.njk
+nav: weekly
+eleventyComputed:
+  title: "Weekly briefing: {{ week.start }} – {{ week.end }}"
+  description: "Published intelligence and hunting briefings, cited techniques and query files for {{ week.start }} – {{ week.end }}."
+---
+<link rel="stylesheet" href="/css/weekly.css">
+<section class="weekly" data-pagefind-ignore>
+  <header class="archive-header">
+    <h1>Weekly Briefing</h1>
+    <p><time datetime="{{ week.start }}">{{ week.start }}</time> to <time datetime="{{ week.end }}">{{ week.end }}</time> · Monday–Sunday (UTC)</p>
+    {% if week.isLatest %}<p>Latest archive week{% if not week.fullInterval %} (partial){% endif %} · data through {{ weekly.asOf }}</p>{% elif not week.fullInterval %}<p>Partial archive interval · archive begins {{ weekly.archiveStart }}</p>{% endif %}
+  </header>
+  <nav class="weekly-navigation" aria-label="Weekly archive navigation">
+    <a href="/weekly/">← All weeks</a>
+    {% if week.prevUrl %}<a href="{{ week.prevUrl }}">Previous week</a>{% endif %}
+    {% if week.nextUrl %}<a href="{{ week.nextUrl }}">Next week →</a>{% endif %}
+  </nav>
+  <section aria-labelledby="weekly-metrics-heading">
+    <h2 id="weekly-metrics-heading">Published archive activity</h2>
+    <p>Counts describe published evidence, not incident volume, threat prevalence, or validated detection coverage. Technique counts use canonical Hunting ATT&amp;CK mappings; citations are deduplicated by date, section, context and canonical technique. First archive appearances use all earlier dated Hunting briefings.</p>
+    <div class="weekly-table-wrap" role="region" aria-label="Weekly metrics" tabindex="0">
+      <table class="weekly-table">
+        <caption>Edition and technique counts; query files include missing ATT&amp;CK metadata</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">This week</th><th scope="col">Prior week</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          {% for metric in week.metricsRows %}
+          <tr>
+            <th scope="row">{{ metric.label }}</th>
+            <td>{% if metric.value != null %}{{ metric.value }}{% else %}Unavailable{% endif %}</td>
+            <td>{% if metric.priorValue != null %}{{ metric.priorValue }}{% else %}—{% endif %}</td>
+            <td>{% if metric.delta != null %}{% if metric.delta > 0 %}+{% endif %}{{ metric.delta }}{% else %}—{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if week.comparable %}
+      <p>Comparison uses two archive-bounded calendar weeks with the same publication weekdays for each section. Unpublished days are not imputed.</p>
+      {% if not week.queriesComparable %}<p>Query change unavailable: date-directory availability is missing or differs by weekday.</p>{% endif %}
+    {% else %}
+      <p><strong>Week-over-week comparison unavailable:</strong> {{ week.comparisonReason }} Unpublished days are not imputed.</p>
+    {% endif %}
+  </section>
+  {% if week.comparable %}
+  <section aria-labelledby="weekly-changes-heading">
+    <h2 id="weekly-changes-heading">Largest technique citation changes</h2>
+    <p>Up to 10 canonical techniques ranked by absolute week-over-week change in published citations. Zero means no explicit citation in the available Hunting editions, not zero threat activity. Compare to the <a href="{{ week.prevUrl }}">previous week and its cited contexts</a>.</p>
+    {% if week.leadingChanges.length %}
+    <div class="weekly-table-wrap" role="region" aria-label="Largest citation changes" tabindex="0">
+      <table class="weekly-table">
+        <caption>{{ week.leadingChanges.length }} of {{ week.techniqueChanges.length }} techniques with changed counts</caption>
+        <thead><tr><th scope="col">Technique</th><th scope="col">This week</th><th scope="col">Prior week</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          {% for technique in week.leadingChanges %}
+          <tr>
+            <th scope="row">{{ technique.id | escape }}{% if technique.name != technique.id %} {{ technique.name | escape }}{% endif %}</th>
+            <td>{{ technique.current }}</td>
+            <td>{{ technique.previous }}</td>
+            <td>{% if technique.delta > 0 %}+{% endif %}{{ technique.delta }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<p>No technique citation-count changes in the comparable published editions.</p>{% endif %}
+  </section>
+  {% endif %}
+  <section aria-labelledby="weekly-availability-heading">
+    <h2 id="weekly-availability-heading">Daily edition availability</h2>
+    <p>Intel: {{ week.coverageCount.intel }} of 7 dates; Hunting: {{ week.coverageCount.hunting }} of 7 dates; query folders: {{ week.queryDayCount }} of 7 dates. Missing dates mean no file in this published archive, not zero activity. Dates outside archive bounds are not assessed.</p>
+    <div class="weekly-table-wrap" role="region" aria-label="Daily availability" tabindex="0">
+      <table class="weekly-table">
+        <caption>Published editions and query files by UTC date</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Intel</th><th scope="col">Hunting</th><th scope="col">Query files</th></tr></thead>
+        <tbody>
+          {% for day in week.days %}
+          <tr>
+            <th scope="row"><time datetime="{{ day.date }}">{{ day.weekday }} {{ day.date }}</time></th>
+            {% if day.inArchive %}
+            <td>{% if day.intel %}<a href="{{ day.intel.url }}">Read Intel<span class="visually-hidden"> for {{ day.date }}</span></a>{% else %}No edition{% endif %}</td>
+            <td>{% if day.hunting %}<a href="{{ day.hunting.url }}">Read Hunting<span class="visually-hidden"> for {{ day.date }}</span></a>{% else %}No edition{% endif %}</td>
+            <td>{% if day.queryAvailable %}<a href="{{ day.queryUrl }}">{{ day.queryCount }} files<span class="visually-hidden"> for {{ day.date }}</span></a>{% else %}Unavailable{% endif %}</td>
+            {% else %}
+            <td colspan="3">Outside archive bounds</td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="weekly-toplines-heading">
+    <h2 id="weekly-toplines-heading">Daily top lines</h2>
+    {% for day in week.days %}
+      {% if day.intel or day.hunting %}
+      <article class="weekly-date">
+        <h3><time datetime="{{ day.date }}">{{ day.weekday }}, {{ day.date }}</time></h3>
+        {% if day.intel %}
+        <p><strong><a href="{{ day.intel.url }}">Intel: {{ day.intel.title | escape }}</a></strong></p>
+        <p>{{ (day.intel.topline or "No top line in this edition.") | escape }}</p>
+        {% endif %}
+        {% if day.hunting %}
+        <p><strong><a href="{{ day.hunting.url }}">Hunting: {{ day.hunting.title | escape }}</a></strong></p>
+        <p>{{ (day.hunting.topline or "No top line in this edition.") | escape }}</p>
+        {% endif %}
+      </article>
+      {% endif %}
+    {% endfor %}
+    {% if not week.coverageCount.intel and not week.coverageCount.hunting %}<p>No published editions for this week.</p>{% endif %}
+  </section>
+  <section aria-labelledby="weekly-techniques-heading">
+    <h2 id="weekly-techniques-heading">Cited ATT&amp;CK techniques</h2>
+    <p>Ranked by citation count, with first archive appearance and links to the corresponding Hunting context. Unknown technique names remain IDs. <a href="/attack/">Open the ATT&amp;CK dashboard</a>.</p>
+    {% if week.techniques.length %}
+    <details>
+      <summary>View {{ week.techniques.length }} techniques ({{ week.metrics.newTechniques }} first appearances)</summary>
+      <div class="weekly-table-wrap" role="region" aria-label="Cited techniques" tabindex="0">
+        <table class="weekly-table weekly-techniques">
+          <caption>Canonical technique, citation count, first date and source links</caption>
+          <thead><tr><th scope="col">Technique</th><th scope="col">Citations</th><th scope="col">First archive date</th><th scope="col">Cited contexts</th></tr></thead>
+          <tbody>
+            {% for technique in week.techniques %}
+            <tr>
+              <th scope="row">{{ technique.id | escape }}{% if technique.name != technique.id %}<br>{{ technique.name | escape }}{% endif %}</th>
+              <td>{{ technique.citationCount }}</td>
+              <td>{{ technique.firstDate }}{% if technique.isNew %}<br><strong>NEW</strong>{% endif %}</td>
+              <td>
+                <details>
+                  <summary>{{ technique.sources.length }} citation{% if technique.sources.length != 1 %}s{% endif %}</summary>
+                  <ul>
+                    {% for source in technique.sources %}
+                    <li><a href="{{ source.url }}">{{ source.date }} · {{ source.context | escape }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {% elif week.coverageCount.hunting %}<p>No explicit ATT&amp;CK citations in the published Hunting editions.</p>{% else %}<p>Technique counts unavailable: no Hunting edition.</p>{% endif %}
+  </section>
+  <section aria-labelledby="weekly-queries-heading">
+    <h2 id="weekly-queries-heading">Published hunt queries</h2>
+    <p><a href="/queries/?from={{ week.queryFrom }}&amp;to={{ week.queryTo }}">Browse this week’s published archive dates in the Query Library</a>.</p>
+    <p>Counts include all .esql and .kql files in the dated query folders. Query metadata is used only when explicitly available; query files are defensive starting points, not validated detections.</p>
+    {% if week.queryDayCount %}
+    {% for day in week.days %}
+    {% if day.queryAvailable %}
+      <details class="weekly-date">
+        <summary>{{ day.date }} · {{ day.queryCount }} query files{% if day.unavailableCount %} ({{ day.unavailableCount }} without usable ATT&amp;CK metadata){% endif %}</summary>
+        <p><a href="/queries/?from={{ day.date }}&amp;to={{ day.date }}">Browse day in the Query Library</a> · <a href="{{ day.queryUrl }}">Original query folder for {{ day.date }}</a></p>
+        {% if day.queries.length %}
+        <ul>
+          {% for query in day.queries %}
+          <li><a href="{{ query.libraryUrl }}">{{ query.title | escape }}</a> · {{ query.file | escape }} · <a href="{{ query.url }}">Original source<span class="visually-hidden">: {{ query.file | escape }}</span></a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </details>
+    {% endif %}
+    {% endfor %}
+    {% else %}<p>No dated query folders available for this week.</p>{% endif %}
+  </section>
+  <nav class="weekly-navigation" aria-label="Bottom weekly archive navigation">
+    <a href="/weekly/">← All weeks</a>
+    {% if week.prevUrl %}<a href="{{ week.prevUrl }}">Previous week</a>{% endif %}
+    {% if week.nextUrl %}<a href="{{ week.nextUrl }}">Next week →</a>{% endif %}
+  </nav>
+</section>

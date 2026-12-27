@@ -1,0 +1,60 @@
+.weekly { overflow-wrap: anywhere; }
+.weekly section {
+  margin: 2rem 0;
+}
+.weekly h2 {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .35rem;
+}
+.weekly-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.3rem;
+  margin: 1rem 0;
+}
+.weekly-table-wrap {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.weekly-table-wrap:focus-visible,
+.weekly summary:focus-visible,
+.weekly a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.weekly-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 36rem;
+  font-size: .95rem;
+}
+.weekly-table caption {
+  text-align: left;
+  padding: .5rem 0;
+  color: var(--ink-soft);
+}
+.weekly-table th,
+.weekly-table td {
+  border-bottom: 1px solid var(--rule-light, #bdb6a9);
+  padding: .65rem .5rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.weekly-table thead th {
+  border-bottom-color: var(--rule);
+}
+.weekly-techniques th:nth-child(1) { width: 32%; }
+.weekly-techniques th:nth-child(4) { width: 42%; }
+.weekly summary {
+  cursor: pointer;
+  padding: .65rem 0;
+  font-weight: 700;
+}
+.weekly-date {
+  border-bottom: 1px solid var(--rule-light, #bdb6a9);
+  padding: .75rem 0;
+}
+.weekly-date p { margin: .45rem 0; }
+.weekly details ul { padding-inline-start: 1.4rem; }

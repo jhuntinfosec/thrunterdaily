@@ -34,6 +34,12 @@ Subscribe independently via any RSS reader:
 
 Each static RSS 2.0 feed retains up to the 30 newest published editions in its own section, even if the latest Intel and Hunting dates differ. Publication dates are midnight UTC on the edition filename's date; item GUIDs are canonical article URLs, stable on rebuild and content edits. Feed summaries use the existing Top line excerpt (or title if unavailable); the original articles remain unchanged. The canonical site origin comes from `src/_data/site.json`.
 
+## Weekly archive
+
+The static `/weekly/` index and stable `/weekly/YYYY-MM-DD/` pages (Monday start dates) summarize Monday–Sunday UTC publication intervals. The archive range comes from dated Intel/Hunting files, not the build clock. Missing editions are shown explicitly; no data before or after archive bounds is assumed. Partial boundary weeks do not show comparisons. Comparisons require both weeks to be archive-bounded and to have identical, nonempty weekday availability for each edition section; unpublished days are not imputed. Query-file comparisons also require matching nonempty query-directory weekday availability.
+
+Technique citations come from the same explicit Hunting mappings and canonical context-level deduplication as ATT&CK, with first appearances calculated against all earlier dated Hunting editions. A cited technique is counted once per week regardless of repeated citations. Query totals count dated .esql/.kql files, including those without usable ATT&CK metadata; a missing query directory is unavailable, not zero. A week with no Hunting editions has no technique count. Source links resolve to briefings, cited contexts and original query directories; filtered Query Library links use the same published archive date bounds and tagged files also link directly to local query pages. These are publication/citation measures, not incident counts, detection efficacy, or threat prevalence. No new runtime infrastructure.
+
 ## Notes
 
 - Queries are starting points. Tune index patterns, field names and thresholds for your environment before use.
