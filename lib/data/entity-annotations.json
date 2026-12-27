@@ -1,0 +1,122 @@
+[
+  {
+    "type": "actor",
+    "id": "lazarus",
+    "name": "Lazarus",
+    "mentions": [
+      {
+        "briefing": "hunting/2026-12-25.md",
+        "heading": "Lazarus (aka Hidden Cobra): rewritten BLINDINGCAN (aka AIRDRY, ZetaNile) with a service-hosted stager, three new sideloading footholds, a keylogger plugin and App-Bound Encryption key theft, seen on machines in Japan and the Philippines (Gen Digital, Dec 23; THN, Dec 25)",
+        "sources": [
+          "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+        ],
+        "hunt": true,
+        "evidence": "Lazarus (aka Hidden Cobra): rewritten BLINDINGCAN",
+        "aliases": [
+          "Hidden Cobra"
+        ],
+        "mappingEvidence": "- **ATT&CK (our mapping):** T1543.003 (Windows Service), T1547.002 (Authentication Package), T1574.001 (DLL Search Order Hijacking / sideloading), T1055 (Process Injection), T1059.003 (Windows Command Shell), T1134 (Access Token Manipulation), T1056.001 (Keylogging), T1115 (Clipboard Data), T1555.003 (Credentials from Web Browsers), T1071.001 (Web Protocols), T1027 (Obfuscated Files or Information)",
+        "techniques": [
+          "T1543.003",
+          "T1547.002",
+          "T1574.001",
+          "T1055",
+          "T1059.003",
+          "T1134",
+          "T1056.001",
+          "T1115",
+          "T1555.003",
+          "T1071.001",
+          "T1027"
+        ]
+      },
+      {
+        "briefing": "intel/2026-12-25.md",
+        "evidence": "a November Lazarus intrusion in Japan",
+        "sources": [
+          "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "malware",
+    "id": "blindingcan",
+    "name": "BLINDINGCAN",
+    "mentions": [
+      {
+        "briefing": "hunting/2026-12-25.md",
+        "heading": "Lazarus (aka Hidden Cobra): rewritten BLINDINGCAN (aka AIRDRY, ZetaNile) with a service-hosted stager, three new sideloading footholds, a keylogger plugin and App-Bound Encryption key theft, seen on machines in Japan and the Philippines (Gen Digital, Dec 23; THN, Dec 25)",
+        "sources": [
+          "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+        ],
+        "hunt": true,
+        "evidence": "BLINDINGCAN (aka AIRDRY, ZetaNile)",
+        "aliases": [
+          "AIRDRY",
+          "ZetaNile"
+        ]
+      },
+      {
+        "briefing": "intel/2026-12-25.md",
+        "evidence": "a BLINDINGCAN backdoor rewritten from scratch",
+        "sources": [
+          "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "actor",
+    "id": "mops-team",
+    "name": "Mops Team",
+    "mentions": [
+      {
+        "briefing": "hunting/2026-12-25.md",
+        "heading": "Update: Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's Lair download swap; new server domains (AIR Research Lab, Dec 25)",
+        "sources": [
+          "https://www.air.security/blog-posts/skillroulette"
+        ],
+        "hunt": true,
+        "evidence": "Mops Team loader and MopsStealer"
+      }
+    ]
+  },
+  {
+    "type": "malware",
+    "id": "mopsstealer",
+    "name": "MopsStealer",
+    "mentions": [
+      {
+        "briefing": "hunting/2026-12-25.md",
+        "heading": "Update: Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's Lair download swap; new server domains (AIR Research Lab, Dec 25)",
+        "sources": [
+          "https://www.air.security/blog-posts/skillroulette"
+        ],
+        "hunt": true,
+        "evidence": "Mops Team loader and MopsStealer"
+      },
+      {
+        "briefing": "intel/2026-12-03.md",
+        "evidence": "TrojanPony fake-agent-skill campaign (MopsStealer)",
+        "sources": [
+          "https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "malware",
+    "id": "mott-adb",
+    "name": "MOTT.ADB",
+    "mentions": [
+      {
+        "briefing": "intel/2026-12-25.md",
+        "evidence": "MOTT.ADB botnet",
+        "sources": [
+          "https://www.infosecurity-magazine.com/news/mott-botnet-android-phones-tv-boxes/"
+        ]
+      }
+    ]
+  }
+]

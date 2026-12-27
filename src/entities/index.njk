@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+title: Threat Intelligence Explorer
+nav: entities
+permalink: /entities/
+description: Search source-backed threat actor, malware and CVE mentions in published briefings.
+---
+<link rel="stylesheet" href="/css/entities.css">
+<section class="archive entity-explorer" data-entity-explorer>
+  <header class="archive-header">
+    <h1>Threat Intelligence Explorer</h1>
+    <p>Find entities mentioned in published Intel and Hunting briefings.</p>
+  </header>
+  <p class="entity-note">CVE identifiers are indexed from visible briefing text. Threat actor and malware entries are a small, manually reviewed set, not an exhaustive historical index. Dates are archive publication dates, not activity dates. Date filters select entities with an actual mention in the selected period; each row still shows its full-archive briefing count and first/last appearance. Mentions and cited campaign hunts do not establish ownership, attribution, or detection coverage.</p>
+  {% if entityExplorer.unresolved.length or entityExplorer.ambiguous.length %}
+  <details class="entity-note">
+    <summary>{{ entityExplorer.unresolved.length }} unresolved annotations; {{ entityExplorer.ambiguous.length }} ambiguous names</summary>
+    {% if entityExplorer.unresolved.length %}<ul>{% for entry in entityExplorer.unresolved %}<li>{{ entry | escape }}</li>{% endfor %}</ul>{% endif %}
+    {% if entityExplorer.ambiguous.length %}<p>Names shared by separate entities: {{ entityExplorer.ambiguous | join(', ') | escape }}. Entities remain distinct.</p>{% endif %}
+  </details>
+  {% else %}
+  <p class="entity-note">No unresolved checked-in annotations or ambiguous names in this build. Unreviewed historical actor/malware mentions are not counted.</p>
+  {% endif %}
+  <form class="entity-filter" data-entity-filters hidden>
+    <label for="entity-search">Search name, alias or CVE<input id="entity-search" data-entity-search type="search" autocomplete="off" placeholder="e.g. Hidden Cobra"></label>
+    <label for="entity-type">Type<select id="entity-type" data-entity-type><option value="">All types</option><option value="actor">Threat actor</option><option value="malware">Malware</option><option value="cve">CVE</option></select></label>
+    <label for="entity-from">Mention from<input id="entity-from" data-entity-from type="date"></label>
+    <label for="entity-to">Mention through<input id="entity-to" data-entity-to type="date"></label>
+    <button type="reset">Reset filters</button>
+  </form>
+  <p data-entity-status role="status" aria-live="polite">{{ entityExplorer.entities.length }} entities in the index</p>
+  <ul class="entity-list" data-entity-list>
+  {% for entity in entityExplorer.entities %}
+    <li data-entity-row data-type="{{ entity.type }}" data-search="{{ entity.searchText | escape }}" data-dates="{{ entity.dates | join(',') }}">
+      <div><a class="entity-name" href="{{ entity.url }}">{{ entity.name | escape }}</a> <span class="entity-badge">{{ entity.typeLabel }}</span>
+        {% if entity.nameAmbiguous %}<span class="entity-badge">Ambiguous name</span>{% endif %}
+        {% if entity.aliases.length %}<p class="entity-aliases">Aliases: {% for alias in entity.aliases %}{{ alias.name | escape }}{% if alias.ambiguous %} (ambiguous){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      </div>
+      <p class="entity-range"><strong>{{ entity.count }}</strong> {{ 'archive briefing' if entity.count == 1 else 'archive briefings' }}<br><time datetime="{{ entity.first }}">{{ entity.first }}</time>{% if entity.first != entity.last %} – <time datetime="{{ entity.last }}">{{ entity.last }}</time>{% endif %}</p>
+    </li>
+  {% endfor %}
+  </ul>
+  <p data-entity-empty {% if entityExplorer.entities.length %}hidden{% endif %}>No entities match the current scope.</p>
+  <noscript><p>Filters require JavaScript. All entities and their detail pages are listed above.</p></noscript>
+</section>
+<script src="/js/entities.js" defer></script>

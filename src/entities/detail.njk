@@ -1,0 +1,49 @@
+---
+pagination:
+  data: entityExplorer.entities
+  size: 1
+  alias: entity
+permalink: "{{ entity.url }}"
+layout: layouts/base.njk
+nav: entities
+eleventyComputed:
+  title: "{{ entity.name | safe }}"
+  description: "Published briefing mentions for {{ entity.name | safe }}."
+---
+<link rel="stylesheet" href="/css/entities.css">
+<section class="archive entity-explorer">
+  <p><a href="/entities/">← Threat Intelligence Explorer</a></p>
+  <header class="archive-header">
+    <p class="entity-badge">{{ entity.typeLabel }}</p>
+    <h1>{{ entity.name | escape }}</h1>
+    <p>{{ entity.count }} {{ 'briefing' if entity.count == 1 else 'briefings' }} · Archive mentions {{ entity.first }}{% if entity.first != entity.last %} through {{ entity.last }}{% endif %}</p>
+  </header>
+  <p class="entity-note">Publication mentions only. {% if entity.type == 'cve' %}Exact CVE identifiers in visible text; article links near a mention are contextual, not confirmed vulnerability references.{% else %}Manually reviewed subset; other historical mentions may be missing. Campaign-level mappings and hunts are contextual references, not blanket entity attribution or detection coverage.{% endif %}</p>
+  {% if entity.nameAmbiguous %}<p class="entity-note">This name is shared by distinct indexed entities. No automatic alias merging or attribution was performed.</p>{% endif %}
+  {% if entity.aliases.length %}
+  <h2>Documented aliases</h2>
+  <ul>
+    {% for alias in entity.aliases %}<li>{{ alias.name | escape }}{% if alias.ambiguous %} (ambiguous; do not merge){% endif %} — <a href="{{ alias.url }}">Briefing evidence</a>{% for source in alias.sources %} · <a href="{{ source | escape }}">Source {{ loop.index }}</a>{% endfor %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <h2>Briefing timeline</h2>
+  <ol class="entity-timeline">
+    {% for appearance in entity.appearances %}
+    <li>
+      <h3><a href="{{ appearance.url }}">{{ appearance.title | escape }}</a></h3>
+      <p><span class="entity-badge">{{ appearance.section | capitalize }}</span> · <time datetime="{{ appearance.date }}">{{ appearance.date | editionDate }}</time></p>
+      {% for observation in appearance.observations %}
+      <div class="entity-observation">
+        <p class="entity-kind">{{ observation.kind }}</p>
+        <blockquote>{{ observation.evidence | escape }}</blockquote>
+        <p><a href="{{ observation.url }}">Read briefing context</a></p>
+        <p>{{ observation.sourceKind }}:</p>
+        {% if observation.sources.length %}<ul class="entity-sources">{% for source in observation.sources %}<li><a href="{{ source | escape }}">{{ source | escape }}</a></li>{% endfor %}</ul>{% else %}<p>No linked article in this text block. Original briefing remains available.</p>{% endif %}
+        {% if observation.techniques.length %}<p><strong>Explicit campaign mapping in this briefing:</strong> {% for id in observation.techniques %}<a href="https://attack.mitre.org/techniques/{{ id | replace('.', '/') }}/">{{ id }}</a>{% if not loop.last %}, {% endif %}{% endfor %} · <a href="{{ observation.url }}">Mapping evidence</a></p>{% endif %}
+        {% if observation.hunt %}<p><a href="{{ observation.url }}">Related defensive hunt in this briefing context</a> (campaign context; tune for your environment).</p>{% endif %}
+      </div>
+      {% endfor %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

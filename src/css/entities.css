@@ -1,0 +1,22 @@
+.entity-explorer { max-width: 60rem; margin-inline: auto; }
+.entity-explorer [hidden] { display: none !important; }
+.entity-note { font-family: var(--font-meta); font-size: .85rem; line-height: 1.5; border-left: 3px solid var(--rule); padding-left: .75rem; }
+.entity-filter { display: flex; flex-wrap: wrap; gap: .65rem; align-items: end; padding: 1rem 0; border-block: 1px solid var(--rule); }
+.entity-filter label { display: grid; flex: 1 1 8rem; gap: .2rem; min-width: 0; font-size: .8rem; font-family: var(--font-meta); }
+.entity-filter label:first-child { flex-basis: 14rem; }
+.entity-filter input, .entity-filter select, .entity-filter button { width: 100%; min-width: 0; padding: .45rem; min-height: 2.5rem; font: inherit; color: var(--ink); background: #fff8; border: 1px solid var(--rule); }
+.entity-filter button { width: auto; font-family: var(--font-meta); cursor: pointer; }
+.entity-list, .entity-timeline { list-style: none; padding: 0; }
+.entity-list li { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .3rem 1rem; padding-block: .75rem; border-top: 1px solid #777; }
+.entity-name { font-weight: 700; font-size: 1.15rem; overflow-wrap: anywhere; }
+.entity-badge { display: inline-block; font-family: var(--font-meta); font-size: .7rem; padding: .1rem .35rem; border: 1px solid #777; }
+.entity-aliases, .entity-range { margin: .25rem 0; font-size: .85rem; line-height: 1.4; }
+.entity-range { text-align: right; font-family: var(--font-meta); font-variant-numeric: tabular-nums; }
+.entity-timeline > li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.entity-timeline h3 { margin: 0; }
+.entity-observation { border-left: 2px solid #777; margin-block: .75rem; padding-left: .75rem; overflow-wrap: anywhere; }
+.entity-observation p, .entity-observation blockquote { margin: .35rem 0; }
+.entity-kind { font-weight: 700; font-family: var(--font-meta); font-size: .8rem; }
+.entity-observation blockquote { font-style: italic; }
+.entity-sources { padding-inline-start: 1.25rem; margin: .2rem 0; }
+@media (max-width: 34rem) { .entity-range { text-align: left; width: 100%; } .entity-filter label { flex-basis: 100%; } }
