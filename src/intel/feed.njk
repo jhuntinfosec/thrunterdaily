@@ -1,0 +1,5 @@
+---
+permalink: /intel/feed.xml
+eleventyExcludeFromCollections: true
+---
+{{- intelBriefings | rssFeed("intel", site) | safe -}}
