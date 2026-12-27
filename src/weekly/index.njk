@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Weekly Briefings
+nav: weekly
+permalink: /weekly/
+description: Weekly archive of published Intel and Hunting editions, cited techniques and hunt queries.
+---
+<section class="archive weekly" data-pagefind-ignore>
+  <header class="archive-header">
+    <h1>Weekly Briefings</h1>
+    <p>Monday–Sunday (UTC) summaries of published Intel and Hunting editions, cited techniques and hunt query files. Counts describe this archive, not estimated threat prevalence.</p>
+  </header>
+  {% if weekly.asOf %}
+  <p>Archive dates: <time datetime="{{ weekly.archiveStart }}">{{ weekly.archiveStart }}</time> through <time datetime="{{ weekly.asOf }}">{{ weekly.asOf }}</time>. Weeks are labelled by their Monday start date; partially covered weeks are marked.</p>
+  {% endif %}
+  <ol class="archive-list">
+    {% for week in weekly.weeks %}
+    <li>
+      <time datetime="{{ week.start }}">Week of {{ week.start }} – {{ week.end }} (UTC)</time>
+      <a href="{{ week.url }}">Weekly intelligence &amp; hunting summary</a>
+      {% if week.isLatest %}<strong> · Latest archive week</strong>{% endif %}
+      {% if not week.fullInterval %}<strong> · Partial archive interval</strong>{% endif %}
+      <p class="archive-deck">{{ week.coverageCount.intel }} Intel editions · {{ week.coverageCount.hunting }} Hunting editions · {% if week.metrics.techniques != null %}{{ week.metrics.techniques }} distinct cited techniques{% else %}Technique count unavailable{% endif %} · {% if week.metrics.queries != null %}{{ week.metrics.queries }} query files{% else %}Query count unavailable{% endif %}</p>
+    </li>
+    {% else %}
+    <li>No dated briefings are available.</li>
+    {% endfor %}
+  </ol>
+</section>
