@@ -385,7 +385,8 @@
         .map((item) => item.citedId);
       return `<li><time datetime="${escapeHtml(row.date)}">${escapeHtml(row.date)}</time>` +
         `<a href="${escapeHtml(row.url)}">${escapeHtml(row.title)} · ${escapeHtml(row.file)}</a>` +
-        `<span class="detail-briefing"><a href="${escapeHtml(row.briefingUrl)}">Referenced briefing</a></span>` +
+        `<span class="detail-briefing"><a href="${escapeHtml(row.briefingUrl)}">Referenced briefing</a>` +
+        (row.libraryUrl ? ` · <a href="${escapeHtml(row.libraryUrl)}">View in Query Library</a>` : "") + `</span>` +
         (mapped.length ? `<span class="detail-mapping">Query metadata cited as ${escapeHtml(mapped.join(", "))}</span>` : "") +
         '</li>';
     }).join("");

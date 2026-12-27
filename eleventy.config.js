@@ -5,6 +5,7 @@ const selectLatestEdition = require("./lib/latest-edition");
 const wrapCodeBlocks = require("./lib/wrap-code-blocks");
 const { addHeadingAnchors } = require("./lib/heading-anchors");
 const { renderFeed } = require("./lib/rss-feed");
+const { validDate } = require("./lib/query-library");
 
 // linkify off: briefings already use explicit markdown links, and bare
 // tokens like ASP.NET must not become http://ASP.NET.
@@ -78,6 +79,17 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
+  // Preserve original query bytes, while never publishing unrelated files in queries/.
+  const queryDir = path.join(__dirname, "queries");
+  if (fs.existsSync(queryDir)) {
+    for (const entry of fs.readdirSync(queryDir, { withFileTypes: true })) {
+      if (!entry.isDirectory() || !validDate(entry.name)) continue;
+      eleventyConfig.addPassthroughCopy({
+        [`queries/${entry.name}/*.[eE][sS][qQ][lL]`]: `queries/raw/${entry.name}`,
+        [`queries/${entry.name}/*.[kK][qQ][lL]`]: `queries/raw/${entry.name}`,
+      });
+    }
+  }
 
   eleventyConfig.addFilter("editionDate", formatEditionDate);
   eleventyConfig.addFilter("rssFeed", renderFeed);
