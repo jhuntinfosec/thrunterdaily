@@ -1,0 +1,10 @@
+{% set indexedEntities = entityExplorer.byBriefing[briefing.url] %}
+{% if indexedEntities.length %}
+  <aside aria-label="Indexed entity references" data-pagefind-ignore>
+    <h2>Indexed entity mentions</h2>
+    <p>Archive references, not inferred relationships. <a href="/entities/">Explore all entities</a>.</p>
+    <ul>
+      {% for entity in indexedEntities %}<li><a href="{{ entity.url }}">{{ entity.name | escape }}</a> ({{ entity.typeLabel }})</li>{% endfor %}
+    </ul>
+  </aside>
+{% endif %}

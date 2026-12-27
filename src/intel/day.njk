@@ -20,6 +20,7 @@ eleventyComputed:
   <div class="briefing-body columns">
     {{ briefing.content | safe }}
   </div>
+  {% include "entity-links.njk" %}
   <nav class="briefing-footer-nav" aria-label="Section navigation" data-pagefind-ignore>
     <a href="/intel/">← All intel briefings</a>
     <a href="/">Today’s edition</a>
