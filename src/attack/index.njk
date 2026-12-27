@@ -10,7 +10,7 @@ eleventyComputed:
 {% set heatmap = attackHeatmap.windows["7"] %}
 {% set emerging = attackHeatmap.emerging %}
 
-<section class="attack-page" data-attack-page data-attack-version="{{ attackHeatmap.dataVersion }}" data-pagefind-ignore>
+<section class="attack-page" data-attack-page data-attack-version="{{ attackHeatmap.dataVersion }}" data-site-url="{{ site.url }}" data-pagefind-ignore>
   <header class="archive-header">
     <h1>ATT&amp;CK</h1>
     <p>
@@ -141,6 +141,11 @@ eleventyComputed:
       </dl>
       <p class="attack-summary-note">Cited briefings are distinct dated briefings mentioning these techniques, not all archive briefings. First seen means the first dated citation in this archive fell in the selected dates, not a new attacker technique. {% if attackHeatmap.undatedCitationCount %}{{ attackHeatmap.undatedCitationCount }} undated citations excluded.{% endif %} A dash indicates unavailable data.</p>
     </section>
+
+    <div class="attack-navigator-export">
+      <button type="button" class="attack-reset" data-navigator-export aria-describedby="navigator-status" disabled>Download Navigator layer</button>
+      <p class="heatmap-meta" id="navigator-status" data-navigator-status role="status">Navigator export requires matching page data. Loading…</p>
+    </div>
 
     <aside id="technique-detail" class="technique-detail" data-technique-detail aria-labelledby="technique-detail-title" hidden>
       <div class="technique-detail-head">
