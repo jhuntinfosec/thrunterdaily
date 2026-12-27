@@ -1,0 +1,92 @@
+---
+layout: layouts/base.njk
+title: IOC Explorer
+nav: iocs
+permalink: /iocs/
+description: Search reported indicators and their publication provenance across the Thrunter Daily archive.
+eleventyExcludeFromCollections: true
+---
+<link rel="stylesheet" href="/css/ioc-explorer.css">
+<section class="ioc-explorer" data-ioc-explorer data-pagefind-ignore>
+  <header class="archive-header">
+    <h1>IOC Explorer</h1>
+    <p>Indicators reported in daily briefings{% if iocArchive.firstDate %}, {{ iocArchive.firstDate }}–{{ iocArchive.lastDate }}{% endif %}. These are reported indicators, not independently verified malicious infrastructure or blocklist recommendations. Indicators remain as published and are not live links.</p>
+  </header>
+  <fieldset class="ioc-controls" data-ioc-controls disabled>
+    <legend>Filter reported indicators</legend>
+    <label class="ioc-search-label">Search indicators and provenance
+      <input type="search" data-ioc-search placeholder="Value, context, briefing or source" autocomplete="off" spellcheck="false">
+    </label>
+    <label>Type
+      <select data-ioc-type>
+        <option value="">All types</option>
+        {% for type in iocArchive.types %}
+        <option value="{{ type | escape }}">{{ type | escape }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>From (inclusive)<input type="date" data-ioc-start></label>
+    <label>To (inclusive)<input type="date" data-ioc-end></label>
+    <button type="button" data-ioc-reset>Clear filters</button>
+    <button type="button" data-ioc-download>Download filtered CSV</button>
+  </fieldset>
+  <p class="ioc-note">Date filters use the UTC daily CSV publication dates, inclusive. First/last dates always describe appearances in the full archive, not observed activity. Editions count distinct linked briefings among the matching rows; duplicate rows do not increase edition counts. The download includes every matching source row, not just the current page, with an archive_date column and spreadsheet-safety escaping.</p>
+  <p class="ioc-note" data-ioc-status role="status" aria-live="polite">{{ iocArchive.groups.length }} unique indicators · {{ iocArchive.rowCount }} source rows{% if iocArchive.initial.length %} · Showing {{ iocArchive.initial.length }}{% endif %}</p>
+  <p class="ioc-note" data-ioc-error role="status">If the interactive controls stay disabled, refresh this page or download the original daily CSVs below.</p>
+  <noscript><p>Enable JavaScript for search, filters and filtered CSV download. A preview and all original CSV files are available below.</p></noscript>
+  <div class="ioc-table-wrap" role="region" aria-label="Reported indicators table" tabindex="0">
+    <table class="ioc-table">
+      <caption>Expand a value for its matching contexts and cited sources.</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none"><button type="button" data-ioc-sort="value" disabled>Indicator / citations</button></th>
+          <th scope="col" aria-sort="none"><button type="button" data-ioc-sort="type" disabled>Type</button></th>
+          <th scope="col" aria-sort="none"><button type="button" data-ioc-sort="first" disabled>Archive first</button></th>
+          <th scope="col" aria-sort="descending"><button type="button" data-ioc-sort="last" disabled>Archive last</button></th>
+          <th scope="col" aria-sort="none"><button type="button" data-ioc-sort="editions" disabled>Matching editions</button></th>
+        </tr>
+      </thead>
+      <tbody data-ioc-results>
+        {% for group in iocArchive.initial %}
+        <tr>
+          <th scope="row">
+            <details>
+              <summary><code>{{ group.value | escape }}</code></summary>
+              <ul class="ioc-citations">
+                {% for row in group.rows %}
+                <li>
+                  <strong>{{ row.date }} · {{ (row.context or "Context unavailable") | escape }}</strong>
+                  <div>Published value: <code>{{ row.value | escape }}</code></div>
+                  <div>Briefing: {% if row.briefingUrl %}<a href="{{ row.briefingUrl }}">{{ row.briefing | escape }}</a>{% else %}{% if row.briefing %}{{ row.briefing | escape }} — {% endif %}unavailable{% endif %}</div>
+                  <div>Source: {% if row.sourceUrl %}<a href="{{ row.sourceUrl | escape }}">{{ row.source_url | escape }}</a>{% else %}unavailable{% if row.source_url %} (invalid URL){% endif %}{% endif %}</div>
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+          </th>
+          <td>{{ group.type | escape }}</td>
+          <td>{{ group.first }}</td>
+          <td>{{ group.last }}</td>
+          <td>{{ group.editions }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p data-ioc-empty{% if iocArchive.initial.length %} hidden{% endif %}>No matching indicators. Try changing the filters or browse the original CSVs.</p>
+  <div class="ioc-pagination" data-ioc-pagination hidden>
+    <button type="button" data-ioc-prev disabled>Previous</button>
+    <span data-ioc-page></span>
+    <button type="button" data-ioc-next disabled>Next</button>
+  </div>
+  <details class="ioc-raw">
+    <summary>Original daily CSV files (unmodified)</summary>
+    <ul>
+      {% for file in iocArchive.files %}
+      <li><a href="{{ file.url }}" download>{{ file.date }} CSV</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+  <script type="application/json" data-ioc-payload>{{ iocArchive.payload | json | safe }}</script>
+  <script src="/iocs/client-{{ iocArchive.clientVersion }}.js" defer></script>
+</section>

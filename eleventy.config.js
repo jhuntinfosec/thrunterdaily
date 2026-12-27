@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { listDailyCsvFiles } = require("./lib/ioc-archive");
 const MarkdownIt = require("markdown-it");
 const selectLatestEdition = require("./lib/latest-edition");
 const wrapCodeBlocks = require("./lib/wrap-code-blocks");
@@ -78,6 +79,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
+  for (const name of listDailyCsvFiles(__dirname)) {
+    eleventyConfig.addPassthroughCopy({ [`iocs/${name}`]: `iocs/${name}` });
+  }
 
   eleventyConfig.addFilter("editionDate", formatEditionDate);
   eleventyConfig.addFilter("rssFeed", renderFeed);
