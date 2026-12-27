@@ -38,6 +38,7 @@
   let currentSource = "all";
   let requestedSource = currentSource;
   let listSort = { key: "count", direction: "descending" };
+  let emergingSort = null;
   let matrixScroll = 0;
   let listScroll = 0;
   const groupStates = new Map();
@@ -295,6 +296,16 @@
     };
   }
 
+  // All mode counts unique technique/date pairs; single-source modes count
+  // context-level briefing citations. Keep every displayed/exported unit explicit.
+  function countUnit(count = 2, source = currentSource) {
+    return (source === "all" ? "technique-day" : "citation") + (count === 1 ? "" : "s");
+  }
+
+  function countLabel(source = currentSource) {
+    return source === "all" ? "Technique-days" : "Citations";
+  }
+
   function renderCell(technique) {
     return (
       `<button type="button" class="heatmap-cell heatmap-cell--${technique.level}" ` +
@@ -302,7 +313,7 @@
       `title="${escapeHtml(technique.id + " " + technique.name + " · " + technique.count)}">` +
       `<span class="technique-id">${escapeHtml(technique.id)}</span>` +
       `<span class="technique-name">${escapeHtml(technique.name)}</span>` +
-      `<span class="heatmap-count" aria-label="${technique.count} citations">${technique.count}</span>` +
+      `<span class="heatmap-count" aria-label="${technique.count} ${countUnit(technique.count)}">${technique.count}</span>` +
       `</button>`
     );
   }
@@ -374,7 +385,7 @@
 
   function exclusionText(scope) {
     const { other, unmapped, retired, unsupported } = scope.excluded;
-    return `${other + unmapped + retired + unsupported} excluded (${scope.excludedCitations} citations): ` +
+    return `${other + unmapped + retired + unsupported} excluded (${scope.excludedCitations} ${countUnit(scope.excludedCitations)}): ` +
       `${other} other matrix, ${unmapped} unknown, ${retired} retired, ${unsupported} unsupported.`;
   }
 
@@ -392,7 +403,7 @@
       return;
     }
     navigatorButton.disabled = !scope.exported.length;
-    navigatorStatus.textContent = `${scope.exported.length} of ${scope.matched.length} techniques (${scope.citationCount} citations) exportable to Enterprise Navigator. ` +
+    navigatorStatus.textContent = `${scope.exported.length} of ${scope.matched.length} techniques (${scope.citationCount} ${countUnit(scope.citationCount)}) exportable to Enterprise Navigator. ` +
       exclusionText(scope);
   }
 
@@ -421,10 +432,10 @@
       return [...links.values()];
     };
     return {
-      name: `Thrunter Daily · ${windowLabel} · ${dates} UTC`,
+      name: `Thrunter Daily · ${sourceLabel()} · ${windowLabel} · ${dates} UTC`,
       versions: { attack: payload.enterpriseVersion, navigator: "5.3.2", layer: "4.5" },
       domain: "enterprise-attack",
-      description: "Scores are counts of published Thrunter Daily briefing citations in the selected archive view, not prevalence, risk, tested detections or coverage. Unannotated techniques are unscored, not zero coverage. A tactic-spanning technique has one logical citation count, even when displayed under several tactics. " + exclusionText(scope),
+      description: (currentSource === "all" ? "Scores are technique-days: each canonical technique counts once per UTC publication date across both briefing sources. " : "Scores are published briefing citations in the selected source. ") + "They do not measure prevalence, risk, tested detections or coverage. Unannotated techniques are unscored, not zero coverage. A tactic-spanning technique has one logical count, even when displayed under several tactics. " + exclusionText(scope),
       layout: { showID: true, showAggregateScores: false, countUnscored: false, expandedSubtechniques: "annotated" },
       selectTechniquesAcrossTactics: !tactic,
       selectSubtechniquesWithParent: false,
@@ -435,7 +446,7 @@
         ...(tactic ? { tactic } : {}),
         score: technique.count,
         color: navigatorBands.find((band) => technique.count <= band.max).color,
-        comment: `${technique.count} published briefing citation${technique.count === 1 ? "" : "s"} in ${dates} UTC. Not a detection-coverage claim.`,
+        comment: `${technique.count} ${countUnit(technique.count)} in ${dates} UTC (${sourceLabel()}). Not a detection-coverage claim.`,
         metadata: [
           meta("Cited briefings", technique.briefingCount ?? "Unavailable"),
           meta("First cited in archive", technique.firstSeen || "Unavailable"),
@@ -445,18 +456,18 @@
       // Fixed colors match the dashboard bins. Explicit technique colors override
       // the Navigator gradient, while scores remain the exact citation counts.
       gradient: { colors: [navigatorBands[0].color, navigatorBands.at(-1).color], minValue: 1, maxValue: 16 },
-      legendItems: navigatorBands.map(({ label, color }) => ({ label, color })),
+      legendItems: navigatorBands.map(({ label, color }) => ({ label: currentSource === "all" ? label.replace(/citations?/, (word) => word === "citation" ? "technique-day" : "technique-days") : label, color })),
       metadata: [
         meta("Window", windowLabel), meta("Inclusive UTC dates", dates),
-        meta("Source", currentSource === "all" ? "All" : currentSource === "intel" ? "Intel" : "Hunting"),
+        meta("Source", sourceLabel()), meta("Count unit", countUnit(1)),
         meta("Archive begins", payload.archiveStart || "Unavailable"),
         meta("Enterprise ATT&CK catalog", payload.enterpriseVersion),
         meta("Technique search", activeFilters.search.trim() || "None"),
         meta("Matrix filter", activeFilters.matrix || "All matrices"),
         meta("Enterprise tactic filter", activeFilters.tactic || "All tactics"),
         meta("Matched techniques", matched.length),
-        meta("Matched citations", matched.reduce((sum, technique) => sum + technique.count, 0)),
-        meta("Exported unique techniques", exported.length), meta("Exported citations", citationCount),
+        meta(`Matched ${countUnit()}`, matched.reduce((sum, technique) => sum + technique.count, 0)),
+        meta("Exported unique techniques", exported.length), meta(`Exported ${countUnit()}`, citationCount),
         meta("Excluded techniques", exclusionText(scope)),
       ],
     };
@@ -500,6 +511,8 @@
       cell.textContent = filtered ? `${format(value)} of ${format(total)}` : format(total);
     }
     metric("techniques", matched.length, heatmap.techniqueCount);
+    const countHeading = root.querySelector("[data-summary-count-label]");
+    if (countHeading) countHeading.textContent = countLabel();
     metric("citations", citationTotal, heatmap.citationCount);
     metric("briefings", briefingCount, heatmap.briefingCount);
     metric("first-seen", firstSeen, heatmap.firstSeenCount);
@@ -530,7 +543,7 @@
     const format = (value) => Number.isFinite(value) ? value.toLocaleString("en-US") : "—";
     const matrixName = { enterprise: "Enterprise", mobile: "Mobile", ics: "ICS", unmapped: "Unmapped" };
     const note = comparison?.available
-      ? `Change compares dated citation counts with the preceding equal-length window (${comparison.start} to ${comparison.end} UTC), not adversary activity.`
+      ? `Change compares dated ${countUnit()} with the preceding equal-length window (${comparison.start} to ${comparison.end} UTC), not adversary activity.`
       : comparison?.start
         ? `Change unavailable: preceding window (${comparison.start} to ${comparison.end} UTC) begins before archive coverage.`
         : "Change unavailable for all time or when dated comparison data is missing.";
@@ -557,7 +570,7 @@
       '<div class="technique-list-wrap" role="region" aria-label="Sortable technique list" tabindex="0">' +
       '<table class="technique-list" data-technique-list aria-describedby="technique-list-description">' +
       '<caption class="visually-hidden">Sortable techniques</caption><thead><tr>' + header("name", "Technique") +
-      header("count", "Citations") + header("briefingCount", "Cited briefings") +
+      header("count", countLabel()) + header("briefingCount", "Cited briefings") +
       header("delta", "Change") + '<th scope="col">Matrix / tactics</th>' +
       '</tr></thead><tbody>' + (rows || `<tr><td colspan="5" class="attack-empty">${empty}</td></tr>`) +
       '</tbody></table></div>';
@@ -621,10 +634,12 @@
     if (metaEl) {
       const citations = matched.reduce((count, technique) => count + technique.count, 0);
       metaEl.textContent = filtered
-        ? `${matched.length} of ${heatmap.techniqueCount} techniques · ${citations} of ${heatmap.citationCount} citations`
-        : `${heatmap.techniqueCount} techniques · ${heatmap.citationCount} citations`;
+        ? `${matched.length} of ${heatmap.techniqueCount} techniques · ${citations} of ${heatmap.citationCount} ${countUnit()}`
+        : `${heatmap.techniqueCount} techniques · ${heatmap.citationCount} ${countUnit(heatmap.citationCount)}`;
     }
     renderSummary(heatmap, matched, filtered);
+    const legend = root.querySelector("[data-count-legend]");
+    if (legend) legend.textContent = `${countLabel()} per technique`;
     if (rangeEl) {
       const range = heatmap.start && heatmap.end
         ? `${heatmap.start} to ${heatmap.end} (UTC, inclusive)` : "No dated citations";
@@ -733,7 +748,7 @@
     const listedNote = listed !== technique.count
       ? ` · ${listed} briefing citation${listed === 1 ? "" : "s"} listed`
       : "";
-    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} ${scope}${dates}${listedNote}${parent}`;
+    detailMeta.textContent = `${technique.count} ${countUnit(technique.count)} ${scope}${dates}${listedNote}${parent}`;
     if (detailContext) {
       const matrix = { enterprise: "Enterprise", mobile: "Mobile", ics: "ICS", unmapped: "Unmapped" }[technique.matrix] || "Unknown matrix";
       const names = (technique.tactics || []).map((id, i) => {
@@ -822,21 +837,28 @@
     const body = table.querySelector("tbody");
     const rows = Array.from(body.querySelectorAll("tr"));
     const controls = Array.from(table.querySelectorAll("[data-emerging-sort]"));
+    function applySort() {
+      if (!emergingSort) return;
+      const { key, direction } = emergingSort;
+      controls.forEach((control) => {
+        control.parentElement.setAttribute("aria-sort", control.getAttribute("data-emerging-sort") === key ? direction : "none");
+      });
+      const sign = direction === "ascending" ? 1 : -1;
+      // Sort a copy of the initial rank; ties preserve the source's initial order.
+      [...rows].sort((a, b) => sign * (
+        Number(a.getAttribute("data-" + key)) - Number(b.getAttribute("data-" + key))
+      )).forEach((row) => body.appendChild(row));
+    }
     controls.forEach((control) => {
       control.addEventListener("click", () => {
         const key = control.getAttribute("data-emerging-sort");
-        const direction = control.parentElement.getAttribute("aria-sort") === "descending"
+        const direction = emergingSort?.key === key && emergingSort.direction === "descending"
           ? "ascending" : "descending";
-        controls.forEach((other) => {
-          other.parentElement.setAttribute("aria-sort", other === control ? direction : "none");
-        });
-        const sign = direction === "ascending" ? 1 : -1;
-        // Sort a copy of the initial rank; ties preserve server-rendered order.
-        [...rows].sort((a, b) => sign * (
-          Number(a.getAttribute("data-" + key)) - Number(b.getAttribute("data-" + key))
-        )).forEach((row) => body.appendChild(row));
+        emergingSort = { key, direction };
+        applySort();
       });
     });
+    applySort();
   }
 
   bindEmergingSort(root.querySelector("[data-emerging-table]"));
@@ -855,12 +877,12 @@
         `versus the previous 7 days (${escapeHtml(emerging.previousWindow.start)} to ${escapeHtml(emerging.previousWindow.end)}). ` +
         `<strong>NEW</strong> marks techniques with no earlier appearance in the selected archive.`;
     }
-    const existing = emergingPanel.querySelector("[data-emerging-table], .attack-empty");
+    const existing = emergingPanel.querySelector(".emerging-table-wrap, .attack-empty");
     const techniques = emerging?.techniques || [];
     const html = techniques.length
       ? `<div class="emerging-table-wrap" role="region" aria-label="Emerging techniques table" tabindex="0">` +
         `<table class="emerging-table" data-emerging-table>` +
-        `<caption>Weekly citation counts · Last 8 weeks, oldest to newest · Bars scaled per technique · ${escapeHtml(sourceLabel())}</caption>` +
+        `<caption>Weekly ${countUnit()} · Last 8 weeks, oldest to newest · Bars scaled per technique · ${escapeHtml(sourceLabel())}</caption>` +
         `<thead><tr><th scope="col">Technique</th>` +
         `<th scope="col" aria-sort="none"><button type="button" data-emerging-sort="current">This week</button></th>` +
         `<th scope="col" aria-sort="none"><button type="button" data-emerging-sort="previous">Prior week</button></th>` +
@@ -880,7 +902,7 @@
             `<td class="emerging-number">${technique.previousCount}</td>` +
             `<td class="emerging-number"><span class="emerging-change">+${technique.delta}</span>` +
             (technique.isNew ? `<span class="emerging-badge emerging-badge--new" title="First appearance in the selected archive">NEW</span>` : "") +
-            `</td><td><div class="sparkline" role="img" aria-label="Weekly citation counts for ${escapeHtml(technique.id)}: ${(technique.sparkline || []).join(", ")} (oldest to newest)">${spark}</div></td></tr>`;
+            `</td><td><div class="sparkline" role="img" aria-label="Weekly ${countUnit()} for ${escapeHtml(technique.id)}: ${(technique.sparkline || []).join(", ")} (oldest to newest)">${spark}</div></td></tr>`;
         }).join("") +
         `</tbody></table></div>`
       : `<p class="attack-empty">No rising or new techniques in the latest 7-day window.</p>`;
@@ -894,14 +916,16 @@
     if (!page) return null;
     const queryId = new URLSearchParams(page.search || "").get("t");
     const hashId = String(page.hash || "").replace(/^#/, "");
-    const id = queryId || hashId;
-    return /^T\d{4}(?:\.\d{3})?$/.test(id || "") ? id : null;
+    const valid = (id) => /^T\d{4}(?:\.\d{3})?$/.test(id || "");
+    return valid(hashId) ? hashId : valid(queryId) ? queryId : null;
   }
 
   function syncTechniqueHash(id) {
     if (typeof history === "undefined" || !history.replaceState || typeof location === "undefined") return;
-    const next = id ? `#${id}` : `${location.pathname}${location.search}`;
-    history.replaceState(null, "", next);
+    const params = new URLSearchParams(location.search || "");
+    params.delete("t");
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? "?" + query : ""}${id ? "#" + id : ""}`);
   }
 
   function openDeepLinkedTechnique() {
@@ -918,7 +942,9 @@
     windowButtons.forEach((button) => {
       button.setAttribute("aria-pressed", button.getAttribute("data-window") === "all" ? "true" : "false");
     });
-    requestDetail(id, "all", null);
+    // The fallback is the selected heatmap window, not a pinned Emerging drawer.
+    updateNavigatorExport(true);
+    requestDetail(id, null, null);
   }
 
   function requestView(window = requestedWindow, mode = requestedMode, source = requestedSource) {
@@ -932,12 +958,14 @@
       .then(() => {
         if (request !== viewRequest) return;
         if (!payload.windows[window]) throw new Error("Window data unavailable");
+        const sourceChanged = currentSource !== source;
         currentWindow = window;
         currentMode = mode;
         currentSource = source;
         activeFilters = filters;
         renderHeatmap();
-        renderEmerging();
+        // Emerging TTPs depend on the source, not the heatmap window/filters.
+        if (sourceChanged) renderEmerging();
         windowButtons.forEach((button) => {
           button.setAttribute("aria-pressed", button.getAttribute("data-window") === window ? "true" : "false");
         });
@@ -948,10 +976,15 @@
           button.setAttribute("aria-pressed", String(button.getAttribute("data-source") === source));
         });
         if (windowError) windowError.hidden = true;
-        if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
-          const technique = findTechnique(pendingTechniqueId);
-          if (technique && matchesFilters(technique)) renderDetail(pendingTechniqueId);
-          else closeDetail(false);
+        if (detailEl && !detailEl.hidden && pendingTechniqueId) {
+          // Emerging rows are pinned to seven days, but must follow source changes.
+          // Heatmap rows always follow the current window and heatmap filters.
+          if (!pendingTechniqueWindow || sourceChanged) {
+            const technique = findTechnique(pendingTechniqueId, pendingTechniqueWindow || currentWindow);
+            if (technique && (pendingTechniqueWindow || matchesFilters(technique))) {
+              renderDetail(pendingTechniqueId, pendingTechniqueWindow);
+            } else closeDetail(false);
+          }
         }
         markSelected();
         updateNavigatorExport(true);

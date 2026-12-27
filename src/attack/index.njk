@@ -20,7 +20,7 @@ eleventyComputed:
       {% else %}
       .
       {% endif %}
-      Cells shade by absolute citation counts in the selected window, not estimated adversary prevalence.
+      Cells shade by absolute counts in the selected window, not estimated adversary prevalence.
     </p>
   </header>
 
@@ -30,7 +30,7 @@ eleventyComputed:
       <button type="button" data-source="hunting" aria-pressed="false">Hunting</button>
       <button type="button" data-source="intel" aria-pressed="false">Intel</button>
     </div>
-    <p class="heatmap-meta" data-source-note>All counts each technique once per date. Hunting and Intel count only that source.</p>
+    <p class="heatmap-meta" data-source-note>All shows technique-days (one canonical technique per UTC date across both sources); Hunting and Intel show briefing citation counts. Switching sources changes the counting unit.</p>
   </div>
 
   <section class="emerging" aria-labelledby="emerging-heading" data-emerging-panel>
@@ -48,7 +48,7 @@ eleventyComputed:
     {% if emerging.techniques.length %}
     <div class="emerging-table-wrap" role="region" aria-label="Emerging techniques table" tabindex="0">
       <table class="emerging-table" data-emerging-table>
-        <caption>Weekly citation counts · Last 8 weeks, oldest to newest · Bars scaled per technique</caption>
+        <caption>Weekly technique-days · Last 8 weeks, oldest to newest · Bars scaled per technique</caption>
         <thead>
           <tr>
             <th scope="col">Technique</th>
@@ -79,7 +79,7 @@ eleventyComputed:
               {% endif %}
             </td>
             <td>
-              <div class="sparkline" role="img" aria-label="Weekly citation counts for {{ technique.id }}: {{ technique.sparkline | join(', ') }} (oldest to newest)">
+              <div class="sparkline" role="img" aria-label="Weekly technique-days for {{ technique.id }}: {{ technique.sparkline | join(', ') }} (oldest to newest)">
                 {% for value in technique.sparkline %}
                 <span class="sparkline-bar{% if value == 0 %} sparkline-bar--zero{% endif %}" style="--spark: {{ value / technique.sparkMax }}" title="{{ value }}"></span>
                 {% endfor %}
@@ -135,7 +135,7 @@ eleventyComputed:
       </div>
       <p class="heatmap-meta" data-window-range>{% if heatmap.start and heatmap.end %}{{ heatmap.start }} to {{ heatmap.end }} (UTC, inclusive){% else %}No dated citations{% endif %}{% if attackHeatmap.archiveStart %} · Archive begins {{ attackHeatmap.archiveStart }}{% endif %}</p>
       <p class="heatmap-meta" data-heatmap-meta role="status">
-        {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} citations
+        {{ heatmap.techniqueCount }} techniques · {{ heatmap.citationCount }} {{ "technique-day" if heatmap.citationCount == 1 else "technique-days" }}
       </p>
       <p class="heatmap-meta" data-window-error role="status" hidden>Could not apply changes. Displaying the last successful view; retry a window, filter, or view. If the error persists, refresh this page.</p>
     </div>
@@ -144,7 +144,7 @@ eleventyComputed:
       <p class="attack-summary-scope" data-summary-scope>Selected window totals{% if heatmap.end %} · As of {{ heatmap.end }} UTC{% else %} · No dated citations{% endif %}</p>
       <dl class="attack-summary-grid">
         <div><dt>Unique techniques</dt><dd data-summary-techniques>{{ heatmap.techniqueCount }}</dd></div>
-        <div><dt>Citations</dt><dd data-summary-citations>{{ heatmap.citationCount }}</dd></div>
+        <div><dt data-summary-count-label>Technique-days</dt><dd data-summary-citations>{{ heatmap.citationCount }}</dd></div>
         <div><dt>Cited briefings</dt><dd data-summary-briefings>{% if heatmap.briefingCount == null %}—{% else %}{{ heatmap.briefingCount }}{% endif %}</dd></div>
         <div><dt>First seen in archive</dt><dd data-summary-first-seen>{{ heatmap.firstSeenCount }}</dd></div>
       </dl>
@@ -175,8 +175,8 @@ eleventyComputed:
       <ol class="detail-citations" data-detail-queries></ol>
     </aside>
 
-    <div class="heatmap-legend" aria-label="Citation count legend">
-      <strong>Citations per technique</strong>
+    <div class="heatmap-legend" aria-label="Technique count legend">
+      <strong data-count-legend>Technique-days per technique</strong>
       {% for band in attackHeatmap.heatBands %}
       <span class="heatmap-legend-swatch heatmap-cell--{{ band.level }}">{{ band.label }}</span>
       {% endfor %}
@@ -197,7 +197,7 @@ eleventyComputed:
             title="{{ technique.id }} {{ technique.name }} · {{ technique.count }}">
             <span class="technique-id">{{ technique.id }}</span>
             <span class="technique-name">{{ technique.name }}</span>
-            <span class="heatmap-count" aria-label="{{ technique.count }} citations">{{ technique.count }}</span>
+            <span class="heatmap-count" aria-label="{{ technique.count }} {{ "technique-day" if technique.count == 1 else "technique-days" }}">{{ technique.count }}</span>
           </button>
           {% else %}
           <p class="heatmap-empty-cell">{% if heatmap.asOf %}No archive citations{% else %}No dated citation data{% endif %}</p>

@@ -72,7 +72,7 @@ function validateLayer(layer) {
   }
 }
 
-function setup() {
+function setup(url = null) {
   function element(attrs = {}) {
     return { attrs, value: "", disabled: false, hidden: false, textContent: "", innerHTML: "", handlers: {},
       getAttribute(name) { return this.attrs[name]; },
@@ -81,15 +81,21 @@ function setup() {
     };
   }
   const nodes = Object.fromEntries(["heatmap", "heatmap-meta", "window-error", "window-range", "navigator-export",
-    "navigator-status", "attack-search", "attack-matrix", "attack-tactic", "attack-reset"].map((name) => [name, element()]));
+    "navigator-status", "attack-search", "attack-matrix", "attack-tactic", "attack-reset",
+    "summary-scope", "summary-count-label", "summary-citations", "count-legend",
+    "technique-detail", "detail-title", "detail-meta", "detail-mitre", "detail-citations", "detail-close"].map((name) => [name, element()]));
   nodes["navigator-export"].disabled = true;
+  nodes["technique-detail"].hidden = true;
   const windows = ["7", "30", "90", "all"].map((key) => element({ "data-window": key, "aria-pressed": String(key === "7") }));
   const modes = ["matrix", "list"].map((key) => element({ "data-view": key, "aria-pressed": String(key === "matrix") }));
+  const sources = ["all", "hunting", "intel"].map((key) => element({ "data-source": key, "aria-pressed": String(key === "all") }));
   const root = {
+    handlers: {},
     getAttribute: (name) => ({ "data-attack-version": version, "data-site-url": "https://thrunterdaily.com" })[name],
     querySelector: (selector) => nodes[selector.slice(6, -1)] || null,
-    querySelectorAll: (selector) => selector === "[data-window]" ? windows : selector === "[data-view]" ? modes : [],
-    addEventListener() {},
+    querySelectorAll: (selector) => selector === "[data-window]" ? windows : selector === "[data-view]" ? modes : selector === "[data-source]" ? sources : [],
+    contains: () => true,
+    addEventListener(type, fn) { this.handlers[type] = fn; },
   };
   let lastBlob;
   const downloads = [];
@@ -99,7 +105,9 @@ function setup() {
     static createObjectURL(blob) { lastBlob = blob; return "blob:local-test"; }
     static revokeObjectURL(url) { revocations.push(url); }
   }
+  const location = url ? new URL(url, "https://thrunterdaily.com") : undefined;
   runInNewContext(script, {
+    location, URLSearchParams, history: location && { replaceState(_state, _title, next) { location.href = new URL(next, location).href; } },
     Blob, URL: BlobURL, setTimeout: (fn) => fn(),
     document: {
       querySelector: () => root, body: { appendChild() {} },
@@ -128,7 +136,12 @@ function setup() {
     assert.equal(revocations.at(-1), href);
     return { file, layer: JSON.parse(await blob.text()) };
   };
-  return { nodes, windows, modes, requests, exportButton, clickWindow, clickMode, filter, download };
+  const clickSource = (key) => sources.find((s) => s.attrs["data-source"] === key).handlers.click();
+  const selectTechnique = (id, window = null) => {
+    const trigger = element({ "data-technique-id": id, "data-technique-window": window });
+    root.handlers.click({ target: { closest: (selector) => selector === "[data-technique-id]" ? trigger : null } });
+  };
+  return { nodes, windows, modes, requests, exportButton, clickWindow, clickMode, clickSource, selectTechnique, filter, download, location };
 }
 
 const metadata = (layer) => Object.fromEntries(layer.metadata.map(({ name, value }) => [name, value]));
@@ -155,15 +168,17 @@ test("Navigator layer exports one canonical annotation per matching Enterprise t
       assert(layer.techniques.every(t => !("tactic" in t)));
       const meta = metadata(layer);
       assert.equal(meta["Exported unique techniques"], "3");
-      assert.equal(meta["Exported citations"], String(i + 4));
+      assert.equal(meta["Count unit"], "technique-day");
+      assert.match(layer.legendItems[0].label, /technique-day/);
+      assert.equal(meta["Exported technique-days"], String(i + 4));
       assert.equal(meta["Matched techniques"], "7");
-      assert.equal(meta["Matched citations"], String(i + 8));
-      assert.match(ui.nodes["navigator-status"].textContent, /4 excluded \(4 citations\): 2 other matrix, 1 unknown, 1 retired, 0 unsupported/);
+      assert.equal(meta["Matched technique-days"], String(i + 8));
+      assert.match(ui.nodes["navigator-status"].textContent, /4 excluded \(4 technique-days\): 2 other matrix, 1 unknown, 1 retired, 0 unsupported/);
       const sub = layer.techniques.find(t => t.techniqueID === "T1037.001");
       assert.equal(sub.links.length, i + 2);
       assert.equal(sub.color, i < 2 ? "#c4dbe3" : "#8fb8c9");
       assert.equal(layer.techniques.find(t => t.techniqueID === "T1560").links.length, 1);
-      assert.match(layer.description, /not prevalence, risk, tested detections or coverage/i);
+      assert.match(layer.description, /not measure prevalence, risk, tested detections or coverage/i);
       assert.match(layer.description, /unscored, not zero coverage/i);
     }
   }
@@ -185,7 +200,7 @@ test("Navigator export uses combined filters and active tactic, with explicit em
   assert.equal(layer.selectTechniquesAcrossTactics, false);
   assert.equal(metadata(layer)["Technique search"], "T1037");
   assert.equal(metadata(layer)["Enterprise tactic filter"], "TA0003");
-  assert.equal(metadata(layer)["Matched citations"], "3");
+  assert.equal(metadata(layer)["Matched technique-days"], "3");
   ui.filter("matrix", "mobile");
   await flush();
   assert(ui.exportButton.disabled);
@@ -241,4 +256,75 @@ test("Navigator export cannot use mismatched or unsupported payload and becomes 
   const { layer: partial } = await missingTactic.download();
   assert(!counts(partial)["T1037.001"]);
   validateLayer(partial);
+});
+
+test("source switches refresh pinned Emerging citations, close absent techniques and label the export unit", async () => {
+  const ui = setup("/attack/");
+  const intel = { ...cite("T1037.001", "2026-12-26"), section: "intel", context: "Intel briefing", url: "/intel/2026-12-26/" };
+  const both = { ...buildClientPayload(buildAttackView([...citations, intel])), dataVersion: version };
+  ui.requests[0].resolve({ ok: true, json: async () => both });
+  await flush();
+  ui.selectTechnique("T1037.001", "7");
+  await flush();
+  assert.match(ui.nodes["detail-meta"].textContent, /2 technique-days.*3 briefing citations listed/);
+  assert.match(ui.nodes["detail-citations"].innerHTML, /detail-source">Hunting/);
+  assert.match(ui.nodes["detail-citations"].innerHTML, /detail-source">Intel/);
+  ui.clickSource("intel");
+  await flush();
+  assert.equal(ui.nodes["technique-detail"].hidden, false);
+  assert.match(ui.nodes["detail-meta"].textContent, /1 citation in the latest 7 days/);
+  assert.doesNotMatch(ui.nodes["detail-citations"].innerHTML, /detail-source">Hunting/);
+  assert.match(ui.nodes["detail-citations"].innerHTML, /detail-source">Intel/);
+  assert.equal(ui.nodes["summary-count-label"].textContent, "Citations");
+  const { layer } = await ui.download();
+  assert.deepEqual(counts(layer), {"T1037.001": 1});
+  assert.equal(metadata(layer)["Count unit"], "citation");
+  assert.equal(metadata(layer)["Exported citations"], "1");
+  assert.match(layer.techniques[0].links[0].url, /\/intel\//);
+  ui.clickSource("hunting");
+  await flush();
+  ui.selectTechnique("T1037", "7");
+  await flush();
+  ui.clickSource("intel");
+  await flush();
+  assert.equal(ui.nodes["technique-detail"].hidden, true);
+  assert.equal(ui.location.hash, "");
+});
+
+test("historical deep link updates Navigator totals and follows subsequent heatmap window", async () => {
+  const ui = setup("/attack/#T1190");
+  const historical = { ...buildClientPayload(buildAttackView([...citations, cite("T1190", "2026-01-01")])), dataVersion: version };
+  ui.requests[0].resolve({ ok: true, json: async () => historical });
+  await flush();
+  assert.equal(ui.windows[3].attrs["aria-pressed"], "true");
+  assert.match(ui.nodes["detail-title"].textContent, /T1190/);
+  const { layer } = await ui.download();
+  assert.equal(metadata(layer).Window, "All time");
+  assert.equal(metadata(layer)["Exported technique-days"], "8");
+  assert.match(ui.nodes["navigator-status"].textContent, /\(8 technique-days\)/);
+  ui.clickWindow("7");
+  await flush();
+  assert.equal(ui.nodes["technique-detail"].hidden, true);
+  assert.equal(ui.location.hash, "");
+  assert.match(ui.nodes["navigator-status"].textContent, /\(4 technique-days\)/);
+});
+
+test("query deep link normalizes to the technique hash and close removes only the technique parameter", async () => {
+  const ui = setup("/attack/?keep=yes&t=T1037");
+  ui.requests[0].resolve({ ok: true, json: async () => payload() });
+  await flush();
+  assert.match(ui.nodes["detail-title"].textContent, /T1037/);
+  assert.equal(ui.location.search, "?keep=yes");
+  assert.equal(ui.location.hash, "#T1037");
+  ui.selectTechnique("T1037.001");
+  await flush();
+  assert.equal(ui.location.hash, "#T1037.001");
+  ui.nodes["detail-close"].handlers.click();
+  assert.equal(ui.nodes["technique-detail"].hidden, true);
+  assert.equal(ui.location.hash, "");
+  assert.equal(ui.location.search, "?keep=yes");
+  const fresh = setup(ui.location.pathname + ui.location.search);
+  fresh.requests[0].resolve({ ok: true, json: async () => payload() });
+  await flush();
+  assert.equal(fresh.nodes["technique-detail"].hidden, true);
 });
