@@ -1,0 +1,38 @@
+---
+pagination:
+  data: queryLibrary.records
+  size: 1
+  alias: query
+permalink: "{{ query.url }}"
+layout: layouts/base.njk
+nav: queries
+eleventyComputed:
+  title: "{{ query.title | safe }}"
+  editionDate: "{{ query.date }}"
+  description: "Defensive hunt query from {{ query.date }}."
+---
+<link rel="stylesheet" href="/css/query-library.css">
+<article class="query-library query-detail" data-query-detail>
+  <p><a href="/queries/">← All hunt queries</a></p>
+  <header class="archive-header">
+    <p class="query-row-meta"><time datetime="{{ query.date }}">{{ query.date }}</time><span>{{ "ES|QL" if query.language == "esql" else "KQL" }}</span></p>
+    <h1>{{ query.title | escape }}</h1>
+    <p class="query-file">{{ query.file | escape }}</p>
+  </header>
+  <p>Defensive starting point. Tune index patterns, fields and thresholds for your environment before use. Technique tags do not establish detection efficacy.</p>
+  <dl class="query-detail-meta">
+    <div><dt>ATT&amp;CK tags</dt><dd>{% for technique in query.techniques %}<a href="/queries/?technique={{ technique.citedId }}">{{ technique.citedId }}</a>{% if technique.citedId != technique.id %} (maps to <a href="/queries/?technique={{ technique.id }}">{{ technique.id }}</a>){% endif %}{{ ", " if not loop.last }}{% else %}Metadata unavailable{% endfor %}</dd></div>
+    <div><dt>Platform</dt><dd>{% for platform in query.platforms %}{{ platform.label | escape }}{{ ", " if not loop.last }}{% else %}Metadata unavailable{% endfor %}</dd></div>
+    <div><dt>Referenced briefing</dt><dd>{% if query.briefingUrl %}<a href="{{ query.briefingUrl }}">Hunting, {{ query.date }}</a>{% else %}Metadata unavailable{% endif %}</dd></div>
+  </dl>
+  <div class="query-actions">
+    <button type="button" data-query-copy hidden>Copy original query</button>
+    <a class="query-download" href="{{ query.downloadUrl }}" download="{{ query.file | escape }}">Download original file</a>
+  </div>
+  <p data-query-copy-status role="status" aria-live="polite"></p>
+  <pre class="query-code" aria-label="Query text" tabindex="0"><code>{{ query.highlighted | safe }}</code></pre>
+  <script type="application/json" data-query-original>{{ query.raw | json | safe }}</script>
+  <h2 id="sources">Source references</h2>
+  <ul class="query-sources">{% for source in query.sources %}<li><a href="{{ source | escape }}" rel="noopener noreferrer">{{ source | escape }}</a></li>{% else %}<li>Source metadata unavailable.</li>{% endfor %}</ul>
+</article>
+<script src="/js/query-library.js" defer></script>

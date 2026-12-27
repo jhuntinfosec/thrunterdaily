@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+title: Hunt Query Library
+nav: queries
+permalink: /queries/
+description: Search and browse defensive hunt queries from the daily threat hunting archive.
+---
+<link rel="stylesheet" href="/css/query-library.css">
+<section class="query-library" data-query-library>
+  <header class="archive-header">
+    <h1>Hunt Query Library</h1>
+    <p>Search defensive ES|QL and KQL starting points published in the daily hunt archive. Tune to your environment before use; technique tags are not proof of detection coverage.</p>
+  </header>
+  <form class="query-filters" data-query-filters hidden role="search" aria-label="Filter hunt queries">
+    <label class="query-search">Search queries
+      <input type="search" name="q" placeholder="Title, query text, source, filename…" autocomplete="off">
+    </label>
+    <label>Language
+      <select name="language"><option value="">All languages</option><option value="esql">ES|QL</option><option value="kql">KQL</option></select>
+    </label>
+    <label>ATT&amp;CK technique
+      <select name="technique"><option value="">All techniques</option><option value="unknown">Metadata unavailable</option>{% for id in queryLibrary.techniqueIds %}<option value="{{ id | escape }}">{{ id | escape }}</option>{% endfor %}</select>
+    </label>
+    <label>Platform
+      <select name="platform"><option value="">All platforms</option><option value="unknown">Metadata unavailable</option>{% for platform in queryLibrary.platforms %}<option value="{{ platform.id | escape }}">{{ platform.label | escape }}</option>{% endfor %}</select>
+    </label>
+    <label>From (inclusive UTC)
+      <input type="date" name="from">
+    </label>
+    <label>Through (inclusive UTC)
+      <input type="date" name="to">
+    </label>
+    <label>Sort by
+      <select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select>
+    </label>
+    <button type="reset">Reset filters</button>
+  </form>
+  <noscript><p>Filtering requires JavaScript; all queries are listed by newest date below.</p></noscript>
+  <p class="query-result-count" data-query-count role="status" aria-live="polite">{{ queryLibrary.records.length }} queries</p>
+  <p data-query-empty hidden>No queries match these filters.</p>
+  <ol class="query-results" data-query-results>
+    {% for query in queryLibrary.records %}
+    <li class="query-result" data-query-row data-date="{{ query.date }}" data-title="{{ query.title | escape }}" data-file="{{ query.file | escape }}" data-language="{{ query.language }}" data-techniques="{{ query.techniqueIds | json | escape }}" data-platforms="{{ query.platforms | json | escape }}" data-search="{{ query.searchText | escape }}">
+      <div class="query-row-meta"><time datetime="{{ query.date }}">{{ query.date }}</time><span>{{ "ES|QL" if query.language == "esql" else "KQL" }}</span></div>
+      <h2><a href="{{ query.url }}">{{ query.title | escape }}</a></h2>
+      <span class="query-file">{{ query.file | escape }}</span>
+      <p>ATT&amp;CK: {% for technique in query.techniques %}{{ technique.citedId }}{% if technique.citedId != technique.id %} (maps to {{ technique.id }}){% endif %}{{ ", " if not loop.last }}{% else %}Metadata unavailable{% endfor %}</p>
+      <p>Platform: {% for platform in query.platforms %}{{ platform.label | escape }}{{ ", " if not loop.last }}{% else %}Metadata unavailable{% endfor %}</p>
+      <p class="query-result-links">{% if query.briefingUrl %}<a href="{{ query.briefingUrl }}">Referenced briefing</a> · {% else %}Briefing metadata unavailable · {% endif %}<a href="{{ query.url }}#sources">{{ query.sources.length }} source{{ "s" if query.sources.length != 1 }}</a></p>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if not queryLibrary.records.length %}<p>There are no published queries in this archive yet.</p>{% endif %}
+</section>
+<script src="/js/query-library.js" defer></script>
