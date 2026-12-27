@@ -15,6 +15,7 @@ function fixture(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "hunting"));
   fs.writeFileSync(path.join(root, "hunting", `${date}.md`), "Briefing");
+  fs.writeFileSync(path.join(root, "hunting", "2026-02-31.md"), "Invalid date");
   const files = [
     [date, "Example query.esql", header("Bravo", "T1059.001, T1562.001, T1059.1234, T1059.001", "// Platform: Windows, Linux\r\n// Source: https://source.example/a?a=1&b=2\r\n// Source: javascript:alert(1)\r\n// Source: https://source.example/b")],
     [date, "zeta.kql", header("Alpha", "T1059.001", "// Platform: linux")],
@@ -22,7 +23,7 @@ function fixture(t) {
     [date, "broken.esql", header("Broken", "T1059.001").replace(`// Date: ${date}`, `// Date: ${prior}`)],
     [date, "conflict.esql", header("Conflict", "T1190", `// Date: ${prior}`)],
     [date, "unrelated.txt", "not a query"],
-    ["2026-02-31", "invalid.esql", "FROM logs-*"],
+    ["2026-02-31", "invalid.esql", header("Invalid date", "T1059.001").replaceAll(date,"2026-02-31")],
   ];
   for (const [day, file, raw] of files) {
     const dir = path.join(root, "queries", day);
@@ -45,6 +46,7 @@ test("library indexes each dated query exactly once while preserving exact sourc
   assert.equal(row.briefingUrl, `/hunting/${date}/`);
   assert.equal(row.downloadUrl, `/queries/raw/${date}/Example%20query.esql`);
   assert.equal(loadHuntQueryIndex(root).records.find(r => r.file === row.file).libraryUrl, row.url);
+  assert.ok(!loadHuntQueryIndex(root).records.some(r => r.file === "invalid.esql"));
   assert.deepEqual(row.platforms, [{ id: "linux", label: "Linux" }, { id: "windows", label: "Windows" }]);
   assert.deepEqual(data.platforms.map(p => p.id), ["linux", "windows"]);
   const untagged = data.records.find(r => r.file === "untagged.esql");
@@ -83,4 +85,25 @@ test("syntax highlighting escapes HTML-like source and preserves literal text an
   const entities = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" };
   const reconstructed = result.replace(/<\/?span[^>]*>/g, "").replace(/&(?:lt|gt|quot|amp|#39);/g, e => entities[e]);
   assert.equal(reconstructed, raw);
+});
+
+
+test("raw pages are generated only from valid indexed files, preserve BOM/CRLF, and reject invalid UTF-8", t => {
+  const { root } = fixture(t);
+  const dir = path.join(root, "queries", date);
+  const basename = "a & [x].esql";
+  const raw = "\uFEFF" + header("BOM test", "T1059.001");
+  fs.writeFileSync(path.join(dir, basename), raw);
+  fs.mkdirSync(path.join(dir, "directory.esql"));
+  try { fs.symlinkSync(path.join(dir, basename), path.join(dir, "symlink.esql")); }
+  catch (err) { if (!["EPERM", "EACCES", "ENOSYS"].includes(err.code)) throw err; }
+  const records = loadQueryLibrary(root).records;
+  assert.ok(!records.some(row => ["symlink.esql", "directory.esql", "unrelated.txt"].includes(row.file)));
+  const row = records.find(row => row.file === basename);
+  const RawPage = require("../src/queries/raw.11ty.js");
+  const page = new RawPage();
+  assert.equal(page.data().permalink({ query: row }), `queries/raw/${date}/${basename}`);
+  assert.deepEqual(Buffer.from(page.render({ query: row }), "utf8"), fs.readFileSync(path.join(dir, basename)));
+  fs.writeFileSync(path.join(dir, "invalid-encoding.esql"), Buffer.from([0xff]));
+  assert.throws(() => loadQueryLibrary(root), /Invalid UTF-8 query/);
 });
