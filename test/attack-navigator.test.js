@@ -328,3 +328,59 @@ test("query deep link normalizes to the technique hash and close removes only th
   await flush();
   assert.equal(fresh.nodes["technique-detail"].hidden, true);
 });
+
+test("initial technique URL opens after failed data request and successful window retry", async () => {
+  const recent = { ...buildClientPayload(buildAttackView([...citations, cite("T1190", "2026-12-01")])), dataVersion: version };
+  for (const link of ["/attack/#T1190", "/attack/?keep=yes&t=T1190"]) {
+    const ui = setup(link);
+    ui.requests[0].resolve({ ok: false, status: 503 });
+    await flush();
+    assert.equal(ui.nodes["technique-detail"].hidden, true);
+    ui.clickWindow("30");
+    assert.equal(ui.requests[1].options.cache, "reload");
+    ui.requests[1].resolve({ ok: true, json: async () => recent });
+    await flush();
+    assert.equal(ui.windows[1].attrs["aria-pressed"], "true");
+    assert.equal(ui.nodes["technique-detail"].hidden, false);
+    assert.match(ui.nodes["detail-title"].textContent, /T1190/);
+    assert.equal(ui.location.hash, "#T1190");
+    assert.equal(ui.location.search, link.includes("keep") ? "?keep=yes" : "");
+    const { layer } = await ui.download();
+    assert.equal(metadata(layer).Window, "Last 30 days");
+    ui.nodes["detail-close"].handlers.click();
+    ui.clickWindow("all");
+    await flush();
+    assert.equal(ui.nodes["technique-detail"].hidden, true);
+  }
+});
+
+test("initial technique URL survives an in-flight view change but explicit selection supersedes it", async () => {
+  const recent = { ...buildClientPayload(buildAttackView([...citations, cite("T1190", "2026-12-01")])), dataVersion: version };
+  const ui = setup("/attack/#T1190");
+  ui.clickWindow("30");
+  assert.equal(ui.requests.length, 1);
+  ui.requests[0].resolve({ ok: true, json: async () => recent });
+  await flush();
+  assert.equal(ui.windows[1].attrs["aria-pressed"], "true");
+  assert.equal(ui.nodes["technique-detail"].hidden, false);
+  assert.match(ui.nodes["detail-title"].textContent, /T1190/);
+  const other = setup("/attack/#T1190");
+  other.clickWindow("30");
+  other.selectTechnique("T1037.001");
+  other.requests[0].resolve({ ok: true, json: async () => recent });
+  await flush();
+  assert.match(other.nodes["detail-title"].textContent, /T1037\.001/);
+  assert.equal(other.location.hash, "#T1037.001");
+});
+
+test("a user filter excluding the pending deep link is not overridden by historical fallback", async () => {
+  const ui = setup("/attack/#T1190");
+  const archive = { ...buildClientPayload(buildAttackView([...citations, cite("T1190", "2026-01-01")])), dataVersion: version };
+  ui.filter("search", "T1037");
+  ui.requests[0].resolve({ ok: true, json: async () => archive });
+  await flush();
+  assert.equal(ui.windows[0].attrs["aria-pressed"], "true");
+  assert.equal(ui.nodes["technique-detail"].hidden, true);
+  assert.equal(ui.location.hash, "");
+  assert.equal(ui.nodes["attack-search"].value, "T1037");
+});

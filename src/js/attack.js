@@ -49,6 +49,9 @@
   let payload = null;
   let payloadPromise = null;
   let reloadPayload = false;
+  // Resolve the initial URL once after the first successful view, even if the
+  // initial fetch failed or a window request was already in flight.
+  let pendingInitialTechnique = requestedTechniqueId();
   let pendingTechniqueId = null;
   let pendingTechniqueWindow = null;
   let detailRequest = 0;
@@ -786,6 +789,8 @@
   }
 
   function requestDetail(id, window, trigger) {
+    // An explicit technique selection supersedes an unhandled initial URL.
+    pendingInitialTechnique = null;
     pendingTechniqueId = id;
     pendingTechniqueWindow = window || null;
     detailOpener = trigger;
@@ -929,13 +934,19 @@
   }
 
   function openDeepLinkedTechnique() {
-    const id = requestedTechniqueId();
+    const id = pendingInitialTechnique;
     if (!id || !payload) return;
+    pendingInitialTechnique = null;
     if (findTechnique(id, currentWindow)) {
       requestDetail(id, null, null);
       return;
     }
-    if (!findTechnique(id, "all")) return;
+    const historical = findTechnique(id, "all");
+    if (!historical) return;
+    if (!matchesFilters(historical)) {
+      syncTechniqueHash(null);
+      return;
+    }
     currentWindow = "all";
     requestedWindow = "all";
     renderHeatmap();
@@ -988,6 +999,7 @@
         }
         markSelected();
         updateNavigatorExport(true);
+        openDeepLinkedTechnique();
       })
       .catch(() => {
         if (request !== viewRequest) return;
