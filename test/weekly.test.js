@@ -182,7 +182,7 @@ test("actual archive weekly counts match existing ATT&CK heatmap aggregation for
   const citations = loadAttackCitations({rootDir, sections:["hunting"]});
   for (const week of summary.weeks) {
     if (!week.coverageCount.hunting) continue;
-    const expected = buildHeatmap(citations, {asOf:week.end, days:7});
+    const expected = buildHeatmap(citations, {asOf:week.end, days:7, source:"hunting"});
     assert.equal(week.metrics.techniques, expected.techniqueCount);
     assert.equal(week.metrics.citations, expected.citationCount);
     assert.equal(week.metrics.newTechniques, expected.firstSeenCount);

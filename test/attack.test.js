@@ -228,7 +228,73 @@ test("loads ATT&CK citations from the hunting archive and stays extensible to ot
     hunting.filter((citation) => /new detections/i.test(citation.context)).length,
     0
   );
-  assert.deepEqual(intel, []);
+  assert.ok(intel.length > 100);
+  assert.ok(intel.every((citation) => citation.section === "intel"));
+  assert.ok(intel.every((citation) => citation.context === "Intel briefing"));
+  assert.ok(intel.every((citation) => citation.mapping === "our mapping"));
+  assert.ok(intel.every((citation) => citation.url === `/intel/${citation.date}/`));
+  assert.ok(intel.some((citation) => citation.id === "T1190"));
+  assert.equal(intel.filter((citation) => citation.date === "2026-12-02").map((citation) => citation.id).join(","), "T1505.003");
+});
+
+test("intel footer mappings ignore the preceding section heading and keep a clean briefing URL", () => {
+  const raw = [
+    "**Threat Intel Briefing: December 25, 2026**",
+    "",
+    "**Other news**",
+    "- Example item.",
+    "",
+    "**ATT&CK (our mapping):** T1190, T1053, T1078.001",
+  ].join("\n");
+  const citations = extractCitationsFromMarkdown(raw, {
+    section: "intel",
+    date: "2026-12-25",
+    title: "Threat Intel Briefing: December 25, 2026",
+    url: "/intel/2026-12-25/",
+  });
+  assert.deepEqual(citations.map((citation) => citation.id), ["T1190", "T1053", "T1078.001"]);
+  assert.ok(citations.every((citation) => citation.context === "Intel briefing"));
+  assert.ok(citations.every((citation) => citation.mapping === "our mapping"));
+  assert.ok(citations.every((citation) => citation.url === "/intel/2026-12-25/"));
+  assert.equal(citations.some((citation) => /other-news/i.test(citation.url) || citation.context === "Other news"), false);
+});
+
+test("approved intel archive footers extract the reviewer-approved technique IDs", () => {
+  const expected = {
+    "2026-11-24": "T1046, T1078, T1078.001, T1090, T1102, T1190, T1195.001, T1204, T1552, T1566, T1566.004, T1572, T1574.001",
+    "2026-11-25": "T1068, T1078, T1083, T1098.005, T1176.002, T1190, T1195.002, T1204, T1530, T1552.007, T1557, T1566, T1566.004, T1606.001",
+    "2026-11-26": "T1021, T1068, T1078, T1078.001, T1110, T1114, T1114.002, T1176.001, T1190, T1195.002, T1486, T1505.003, T1528, T1583.008, T1677, T1685",
+    "2026-11-27": "T1053.005, T1059.001, T1059.007, T1102.001, T1114, T1176.001, T1190, T1195.001, T1195.002, T1204.002, T1213.003, T1496, T1528, T1530, T1557, T1566",
+    "2026-11-30": "T1078.001, T1083, T1190, T1491.002, T1552, T1552.001, T1566.004, T1657, T1677",
+    "2026-12-01": "T0831, T1070, T1102, T1190, T1195.002, T1204.002, T1404, T1491, T1513, T1552, T1566, T1606.001, T1677",
+    "2026-12-02": "T1505.003",
+    "2026-12-03": "T1027.013, T1059.001, T1059.007, T1078, T1090, T1098.005, T1102, T1133, T1190, T1195.001, T1195.002, T1552.001, T1552.005, T1566, T1595",
+    "2026-12-04": "T1059.001, T1115, T1176.001, T1190, T1195.001, T1204.004, T1480.001, T1505.003, T1528, T1539, T1552, T1552.001",
+    "2026-12-07": "T1053.005, T1059.001, T1136, T1190, T1195.002, T1203, T1204.002, T1404, T1528, T1552, T1566.001, T1574.001",
+    "2026-12-08": "T1021, T1059.001, T1083, T1102, T1190, T1204.004, T1505.001, T1611",
+    "2026-12-09": "T0813, T0836, T1053.005, T1068, T1098.005, T1110.003, T1133, T1136, T1176.001, T1190, T1204.004, T1543.001, T1546.004, T1564.003, T1567.001, T1572, T1659, T1685, T1698",
+    "2026-12-10": "T1078, T1087.002, T1190, T1219.002, T1505.003, T1552, T1552.001, T1557, T1566.003, T1677",
+    "2026-12-11": "T1001.003, T1053.005, T1110.003, T1136, T1176.001, T1190, T1195.001, T1486, T1505.003, T1505.004, T1542.003, T1552, T1552.005, T1566, T1584, T1586.002, T1657",
+    "2026-12-14": "T1021, T1078, T1098.005, T1190, T1195.002, T1505.003, T1528, T1552.001, T1557, T1566, T1684.002",
+    "2026-12-15": "T1046, T1068, T1111, T1133, T1176.001, T1190, T1195.001, T1195.002, T1204.002, T1204.004, T1486, T1539, T1552, T1552.001, T1555.003, T1566.003, T1574.001, T1595.002, T1659, T1677, T1685",
+    "2026-12-16": "T1078, T1102.001, T1136, T1176.002, T1190, T1195.001, T1486, T1542.001, T1552, T1552.001, T1552.004, T1566, T1606.002, T1649, T1677",
+    "2026-12-17": "T1027.003, T1056.003, T1070, T1133, T1136, T1190, T1219, T1404, T1480.001, T1552, T1553.002, T1566.004, T1634.001, T1658",
+    "2026-12-18": "T1021.004, T1036.011, T1056.001, T1068, T1113, T1136, T1189, T1190, T1195.002, T1204, T1219.002, T1528, T1548.002, T1566.001, T1566.003, T1573",
+    "2026-12-21": "T1021.007, T1056.003, T1059.001, T1078, T1190, T1195.001, T1204.004, T1218.007, T1552.001, T1566.003, T1677",
+    "2026-12-22": "T1027, T1078, T1195.001, T1203, T1204.002, T1528, T1550.001, T1552, T1553.002, T1566.003, T1574.001",
+    "2026-12-23": "T1078, T1078.001, T1098.003, T1136, T1189, T1190, T1204.004, T1219, T1496.001, T1539, T1552, T1557, T1566.003, T1634.001, T1659",
+    "2026-12-24": "T1055, T1056.003, T1136, T1190, T1195.001, T1195.002, T1204.002, T1204.004, T1219, T1539, T1566, T1566.003, T1620",
+    "2026-12-25": "T1053, T1078.001, T1098, T1176.001, T1190, T1195.002, T1203, T1428, T1498, T1539, T1550.004, T1552.001, T1555.003, T1574.001, T1677, T1684.001",
+  };
+  const intel = loadAttackCitations({
+    rootDir: path.join(__dirname, ".."),
+    sections: ["intel"],
+  });
+  assert.equal(Object.keys(expected).length, 24);
+  for (const [date, ids] of Object.entries(expected)) {
+    const cited = intel.filter((citation) => citation.date === date).map((citation) => citation.citedId);
+    assert.deepEqual(cited, ids.split(", "), date);
+  }
 });
 
 test("catalog follows revoked replacement chains for uncited legacy IDs", () => {
@@ -264,7 +330,7 @@ test("heatmap bands are absolute, including when window maxima change", () => {
   const rows = [
     { ...meta, date: "2026-12-25", id: "T1059", context: "Recent interpreter" },
     ...Array.from({ length: 20 }, (_, i) => ({
-      ...meta, date: "2026-11-30", id: "T1190", context: "Older citation " + i,
+      ...meta, date: addDays("2026-11-26", i), id: "T1190", context: "Older citation " + i,
     })),
   ];
   const week = buildHeatmap(rows, { asOf: "2026-12-25", days: 7 });
@@ -299,12 +365,13 @@ test("window summaries deduplicate citations, briefing dates and canonical first
   const payload = buildClientPayload(view);
   const week = payload.windows[7];
   assert.equal(week.techniqueCount, 3);
-  assert.equal(week.citationCount, 5);
+  assert.equal(week.citationCount, 3);
   assert.equal(week.briefingCount, 3);
   assert.equal(week.firstSeenCount, 2);
   const account = week.techniques.find((t) => t.id === "T1078");
-  assert.equal(account.count, 3);
+  assert.equal(account.count, 1);
   assert.equal(account.briefingCount, 2);
+  assert.equal(view.windows[7].techniques.find((t) => t.id === "T1078").citations.length, 3);
   assert.equal(account.firstSeen, "2026-12-25");
   assert.ok(week.tactics.filter((tactic) => tactic.techniques.some((t) => t.id === "T1078")).length > 1);
   assert.equal(week.techniques.find((t) => t.id === "T1059").firstSeen, "2026-12-01");
@@ -352,4 +419,55 @@ test("technique list compares only a supported preceding equal-length window", (
     assert.equal(view.windows[key].comparison.available, false);
     assert.ok(view.windows[key].techniques.every((t) => t.previousCount === null && t.delta === null));
   }
+});
+
+test("source filters and same-day Hunting+Intel overlap change counts without dropping citations", () => {
+  const { buildAttackView, buildClientPayload, citationsForCounting } = require("../lib/attack-heatmap");
+  const citation = (id, date, context, section) => ({
+    ...meta, id, date, context, section, title: `${section} ${date}`, url: `/${section}/${date}/`,
+  });
+  const rows = [
+    citation("T1190", "2026-12-24", "Hunt A", "hunting"),
+    citation("T1190", "2026-12-25", "Hunt B", "hunting"),
+    citation("T1190", "2026-12-25", "Hunt C", "hunting"),
+    citation("T1190", "2026-12-25", "Intel briefing", "intel"),
+    citation("T1059.001", "2026-12-25", "Intel briefing", "intel"),
+    citation("T1078", "2026-12-20", "Older hunt", "hunting"),
+    citation("T1078", "2026-12-25", "Intel briefing", "intel"),
+  ];
+
+  const huntingOnly = buildHeatmap(rows, { asOf: "2026-12-25", days: 7, source: "hunting" });
+  const intelOnly = buildHeatmap(rows, { asOf: "2026-12-25", days: 7, source: "intel" });
+  const combined = buildHeatmap(rows, { asOf: "2026-12-25", days: 7, source: "all" });
+  assert.equal(huntingOnly.techniques.find((technique) => technique.id === "T1190").count, 3);
+  assert.equal(intelOnly.techniques.find((technique) => technique.id === "T1190").count, 1);
+  assert.equal(combined.techniques.find((technique) => technique.id === "T1190").count, 2);
+  assert.equal(combined.techniques.find((technique) => technique.id === "T1190").citations.length, 4);
+  assert.equal(intelOnly.techniques.find((technique) => technique.id === "T1059.001").count, 1);
+  assert.equal(huntingOnly.techniques.find((technique) => technique.id === "T1059.001"), undefined);
+  assert.equal(citationsForCounting(rows, "all").filter((row) => row.id === "T1190" && row.date === "2026-12-25").length, 1);
+
+  const view = buildAttackView(rows, { asOf: "2026-12-25", archiveStart: "2026-12-20" });
+  const payload = buildClientPayload(view);
+  assert.equal(payload.windows[7].techniques.find((technique) => technique.id === "T1190").count, 2);
+  assert.equal(view.sources.hunting.windows[7].techniques.find((technique) => technique.id === "T1190").count, 3);
+  assert.equal(view.sources.intel.windows[7].techniques.find((technique) => technique.id === "T1190").count, 1);
+  assert.equal(payload.sources, undefined);
+  assert.ok(payload.citations.some((item) => item.section === "hunting" && item.id === "T1190"));
+  assert.ok(payload.citations.some((item) => item.section === "intel" && item.id === "T1190"));
+
+  const emergingAll = view.emerging.techniques.find((technique) => technique.id === "T1190");
+  const emergingHunting = view.sources.hunting.emerging.techniques.find((technique) => technique.id === "T1190");
+  assert.equal(emergingAll.currentCount, 2);
+  assert.equal(emergingHunting.currentCount, 3);
+});
+
+test("intel ATT&CK footer decoration links technique IDs to the heatmap", () => {
+  const { decorateIntelAttackFooter } = require("../lib/intel-attack-footer");
+  const html = "<p>Body copy.</p>\n<p><strong>ATT&amp;CK (our mapping):</strong> T1190, T1505.003</p>\n";
+  const decorated = decorateIntelAttackFooter(html);
+  assert.match(decorated, /class="intel-attack-map"/);
+  assert.match(decorated, /href="\/attack\/#T1190"/);
+  assert.match(decorated, /href="\/attack\/#T1505.003"/);
+  assert.match(decorateIntelAttackFooter("<p>No mapping.</p>\n"), /No mapping/);
 });

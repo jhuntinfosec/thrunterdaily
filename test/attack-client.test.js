@@ -51,7 +51,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   };
   const meta = nodes["[data-heatmap-meta]"];
   const heatmap = nodes["[data-heatmap]"];
-  meta.textContent = "1 techniques · 1 citations";
+  meta.textContent = "1 techniques · 1 technique-day";
   heatmap.innerHTML = "server-rendered seven-day heatmap";
 
   const technique = { id: "T1059", name: "Command and Scripting Interpreter", count: 2,
@@ -87,7 +87,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   requests[0]({ ok: false, status: 503 });
   await flush();
   assert.deepEqual(pressed(), ["true", "false", "false"]);
-  assert.equal(meta.textContent, "1 techniques · 1 citations");
+  assert.equal(meta.textContent, "1 techniques · 1 technique-day");
   assert.equal(heatmap.innerHTML, "server-rendered seven-day heatmap");
   assert.equal(nodes["[data-window-error]"].hidden, false);
 
@@ -99,7 +99,7 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   requests[1]({ ok: true, json: async () => matchingPayload(data) });
   await flush();
   assert.deepEqual(pressed(), ["false", "true", "false"]);
-  assert.equal(meta.textContent, "1 techniques · 2 citations");
+  assert.equal(meta.textContent, "1 techniques · 2 technique-days");
   assert.match(heatmap.innerHTML, /data-technique-id="T1059"/);
   assert.equal(nodes["[data-window-error]"].hidden, true);
 
@@ -107,23 +107,23 @@ test("ATT&CK window and citation details recover from a failed shared request", 
   await flush();
   assert.equal(requests.length, 2);
   assert.equal(nodes["[data-technique-detail]"].hidden, false);
-  assert.match(nodes["[data-detail-meta]"].textContent, /2 citations/);
+  assert.match(nodes["[data-detail-meta]"].textContent, /2 technique-days/);
   assert.match(nodes["[data-detail-citations]"].innerHTML, /2026-12-10/);
 
   // Emerging rows always represent the latest seven days, independent of the heatmap.
   root.events.click({ target: { closest: () => emerging } });
   await flush();
   assert.deepEqual(pressed(), ["false", "true", "false"]);
-  assert.match(nodes["[data-detail-meta]"].textContent, /1 citation in the latest 7 days/);
+  assert.match(nodes["[data-detail-meta]"].textContent, /1 technique-day in the latest 7 days/);
   assert.match(nodes["[data-detail-citations]"].innerHTML, /2026-12-25/);
   assert.doesNotMatch(nodes["[data-detail-citations]"].innerHTML, /2026-12-10/);
   select30();
   await flush();
-  assert.match(nodes["[data-detail-meta]"].textContent, /1 citation in the latest 7 days/);
+  assert.match(nodes["[data-detail-meta]"].textContent, /1 technique-day in the latest 7 days/);
 
   root.events.click({ target: { closest: () => cell } });
   await flush();
-  assert.match(nodes["[data-detail-meta]"].textContent, /2 citations in this window/);
+  assert.match(nodes["[data-detail-meta]"].textContent, /2 technique-days in this window/);
   assert.equal(requests.length, 2);
 });
 
@@ -244,7 +244,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   const html = () => nodes.heatmap.innerHTML;
 
   // Failed initial request restores the previous filter state, then retry works.
-  meta.textContent = "2 techniques · 3 citations";
+  meta.textContent = "2 techniques · 3 technique-days";
   ["2", "3", "2", "1"].forEach((value, i) => {
     nodes["summary-" + ["techniques", "citations", "briefings", "first-seen"][i]].textContent = value;
   });
@@ -252,7 +252,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   requests[0]({ ok: false, status: 503 });
   await flush();
   assert.equal(nodes["attack-search"].value, "");
-  assert.equal(meta.textContent, "2 techniques · 3 citations");
+  assert.equal(meta.textContent, "2 techniques · 3 technique-days");
   assert.equal(nodes["window-error"].hidden, false);
   assert.deepEqual(metrics(), ["2", "3", "2", "1"]);
 
@@ -263,7 +263,7 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   requests[1]({ ok: true, json: async () => matchingPayload(payload) });
   await flush();
   assert.equal(windows[2].getAttribute("aria-pressed"), "true");
-  assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 citations");
+  assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 technique-days");
   assert.deepEqual(metrics(), ["1 of 2", "4 of 5", "3 of 4", "1 of 2"]);
   assert.match(nodes["window-range"].textContent, /2026-09-28 to 2026-12-26/);
   // Two tactic placements, one logical technique and four citations.
@@ -277,16 +277,16 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   select("attack-tactic", "TA0002");
   await flush();
   assert.equal((html().match(/data-technique-id="T1059.001"/g) || []).length, 1);
-  assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 citations");
+  assert.equal(meta.textContent, "1 of 2 techniques · 4 of 5 technique-days");
   select("attack-matrix", "mobile");
   await flush();
   assert.match(html(), /No techniques match/);
-  assert.equal(meta.textContent, "0 of 2 techniques · 0 of 5 citations");
+  assert.equal(meta.textContent, "0 of 2 techniques · 0 of 5 technique-days");
   assert.deepEqual(metrics(), ["0 of 2", "0 of 5", "0 of 4", "0 of 2"]);
 
   nodes["attack-reset"].events.click();
   await flush();
-  assert.equal(meta.textContent, "2 techniques · 5 citations");
+  assert.equal(meta.textContent, "2 techniques · 5 technique-days");
   assert.deepEqual(metrics(), ["2", "5", "4", "2"]);
   assert.equal(windows[2].getAttribute("aria-pressed"), "true");
   select("attack-matrix", "mobile");
@@ -294,12 +294,12 @@ test("ATT&CK filters combine, count unique techniques, persist across windows, a
   assert.match(html(), /T1404/);
   assert.doesNotMatch(html(), /T1059/);
   assert.doesNotMatch(html(), /class="heatmap-enterprise"/);
-  assert.equal(meta.textContent, "1 of 2 techniques · 1 of 5 citations");
+  assert.equal(meta.textContent, "1 of 2 techniques · 1 of 5 technique-days");
   nodes["attack-reset"].events.click();
   search("t1059.001");
   windows[0].events.click();
   await flush();
-  assert.equal(meta.textContent, "1 of 2 techniques · 2 of 3 citations");
+  assert.equal(meta.textContent, "1 of 2 techniques · 2 of 3 technique-days");
   assert.deepEqual(metrics(), ["1 of 2", "2 of 3", "1 of 2", "0 of 1"]);
   assert.equal(nodes["attack-search"].value, "t1059.001");
   assert.equal(requests.length, 2);
@@ -463,7 +463,7 @@ test("matrix/list switching shares filters, unique rows, sort state, and the det
   await flush();
   assert.equal(modes[1].getAttribute("aria-pressed"), "true");
   assert.deepEqual(order(), ["T1059", "T1078"]);
-  assert.equal(nodes["heatmap-meta"].textContent, "2 of 3 techniques · 12 of 13 citations");
+  assert.equal(nodes["heatmap-meta"].textContent, "2 of 3 techniques · 12 of 13 technique-days");
   assert.match(nodes.heatmap.innerHTML, /2026-12-12 to 2026-12-18/);
   click(sorts[0]);
   assert.deepEqual(order(), ["T1078", "T1059"]);
@@ -523,7 +523,7 @@ test("successful HTTP responses with old schema or wrong page version are retrya
       selector === "[data-view]" ? modes : [], addEventListener() {},
   };
   nodes.heatmap.innerHTML = "server-rendered current page";
-  nodes["heatmap-meta"].textContent = "1 techniques · 1 citations";
+  nodes["heatmap-meta"].textContent = "1 techniques · 1 technique-day";
   nodes["window-range"].textContent = "2026-12-19 to 2026-12-25 (UTC, inclusive)";
   const requests = [];
   runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
@@ -559,7 +559,7 @@ test("successful HTTP responses with old schema or wrong page version are retrya
     assert.equal(windows[0].getAttribute("aria-pressed"), "true");
     assert.equal(modes[0].getAttribute("aria-pressed"), "true");
     assert.equal(nodes.heatmap.innerHTML, "server-rendered current page");
-    assert.equal(nodes["heatmap-meta"].textContent, "1 techniques · 1 citations");
+    assert.equal(nodes["heatmap-meta"].textContent, "1 techniques · 1 technique-day");
     assert.match(nodes["window-range"].textContent, /2026-12-25/);
     assert.equal(nodes["window-error"].hidden, false);
   }
@@ -571,7 +571,7 @@ test("successful HTTP responses with old schema or wrong page version are retrya
   await flush();
   assert.equal(windows[1].getAttribute("aria-pressed"), "true");
   assert.equal(modes[1].getAttribute("aria-pressed"), "true");
-  assert.equal(nodes["heatmap-meta"].textContent, "2 techniques · 5 citations");
+  assert.equal(nodes["heatmap-meta"].textContent, "2 techniques · 5 technique-days");
   assert.match(nodes["window-range"].textContent, /2026-09-27 to 2026-12-25/);
   assert.equal(nodes["window-error"].hidden, true);
   modes[0].events.click();
@@ -604,4 +604,95 @@ test("unversioned cached HTML keeps its static view and asks for refresh, withou
   assert.equal(heatmap.innerHTML, "original markup");
   assert.equal(error.hidden, false);
   assert.match(error.textContent, /Refresh this page/);
+});
+
+test("Emerging source changes replace one scroll region and preserve sort; unrelated view changes do not rebuild it", async () => {
+  function element(attributes = {}) {
+    return {
+      attributes, events: {}, value: "", hidden: true, textContent: "", innerHTML: "",
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(type, fn) { this.events[type] = fn; },
+    };
+  }
+  let replacements = 0, contents, table;
+  const makeTable = (values) => {
+    const rows = values.map(([current, previous, delta]) => element({
+      "data-current": String(current), "data-previous": String(previous), "data-delta": String(delta),
+    }));
+    const body = {
+      querySelectorAll: () => [...rows],
+      appendChild(row) { rows.splice(rows.indexOf(row), 1); rows.push(row); },
+    };
+    const controls = ["current", "previous", "delta"].map(key => ({
+      ...element({ "data-emerging-sort": key }), parentElement: element({ "aria-sort": "none" }),
+    }));
+    return {
+      querySelector: () => body, querySelectorAll: () => controls,
+      controls, counts: () => rows.map(r => Number(r.getAttribute("data-current"))),
+      set outerHTML(_) { assert.fail("Replacing the table nests scroll wrappers; replace the outer region"); },
+    };
+  };
+  table = makeTable([[1, 0, 1], [3, 0, 3]]);
+  contents = {
+    set outerHTML(html) {
+      replacements++;
+      const values = [...html.matchAll(/data-current="(\d+)" data-previous="(\d+)" data-delta="(-?\d+)"/g)]
+        .map(m => m.slice(1).map(Number));
+      table = values.length ? makeTable(values) : null;
+    },
+  };
+  const panel = {
+    querySelector(selector) {
+      if (selector === "[data-emerging-table]") return table;
+      if (selector === ".emerging-table-wrap, .attack-empty") return contents;
+      if (selector === "[data-emerging-table], .attack-empty") return table || contents;
+      return null;
+    },
+  };
+  const nodes = { "emerging-panel": panel, heatmap: element(), "attack-search": element() };
+  const windows = ["7", "30", "all"].map(key => element({ "data-window": key, "aria-pressed": String(key === "7") }));
+  const sources = ["all", "hunting", "intel"].map(key => element({ "data-source": key, "aria-pressed": String(key === "all") }));
+  const root = {
+    getAttribute: versionAttribute,
+    querySelector: selector => selector === "[data-emerging-table]" ? table : nodes[selector.slice(6, -1)] || null,
+    querySelectorAll: selector => selector === "[data-window]" ? windows : selector === "[data-source]" ? sources : [],
+    addEventListener() {},
+  };
+  const { buildAttackView, buildClientPayload } = require("../lib/attack-heatmap");
+  const makeCitation = (id, date, section) => ({ id, date, section, title: "Briefing", context: id, url: `/${section}/${date}/` });
+  const data = buildClientPayload(buildAttackView([
+    makeCitation("T1059", "2026-12-25", "hunting"),
+    makeCitation("T1078", "2026-12-24", "hunting"),
+    makeCitation("T1078", "2026-12-25", "hunting"),
+    makeCitation("T1078", "2026-12-26", "hunting"),
+  ]));
+  runInNewContext(readFileSync(join(__dirname, "../src/js/attack.js"), "utf8"), {
+    document: { querySelector: () => root },
+    fetch: async () => ({ ok: true, json: async () => ({ ...data, dataVersion: PAGE_VERSION }) }),
+  });
+  await flush();
+  table.controls[0].events.click();
+  assert.deepEqual(table.counts(), [3, 1]);
+  windows[1].events.click();
+  await flush();
+  nodes["attack-search"].value = "T1059";
+  nodes["attack-search"].events.input();
+  await flush();
+  assert.equal(replacements, 0);
+  assert.equal(table.controls[0].parentElement.getAttribute("aria-sort"), "descending");
+  sources[1].events.click();
+  await flush();
+  assert.equal(replacements, 1);
+  assert.deepEqual(table.counts(), [3, 1]);
+  assert.equal(table.controls[0].parentElement.getAttribute("aria-sort"), "descending");
+  sources[2].events.click();
+  await flush();
+  assert.equal(replacements, 2);
+  assert.equal(table, null);
+  sources[0].events.click();
+  await flush();
+  assert.equal(replacements, 3);
+  assert.deepEqual(table.counts(), [3, 1]);
+  assert.equal(table.controls[0].parentElement.getAttribute("aria-sort"), "descending");
 });
