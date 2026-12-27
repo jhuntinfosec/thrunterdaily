@@ -9,10 +9,12 @@ module.exports = function attackHeatmap() {
   const rootDir = path.join(__dirname, "../..");
   const citations = loadAttackCitations({
     rootDir,
-    sections: ["hunting"],
+    sections: ["hunting", "intel"],
   });
-  const firstBriefing = listBriefingFiles(path.join(rootDir, "hunting"))[0];
-  const view = buildAttackView(citations, { archiveStart: firstBriefing?.slice(0, -3) });
+  const firstBriefing = ["hunting", "intel"]
+    .flatMap((section) => listBriefingFiles(path.join(rootDir, section)).map((name) => name.slice(0, -3)))
+    .sort()[0];
+  const view = buildAttackView(citations, { archiveStart: firstBriefing });
   view.heatBands = HEAT_BANDS;
   view.queryIndex = loadHuntQueryIndex(rootDir);
   const payload = buildClientPayload(view);

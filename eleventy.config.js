@@ -5,6 +5,7 @@ const MarkdownIt = require("markdown-it");
 const selectLatestEdition = require("./lib/latest-edition");
 const wrapCodeBlocks = require("./lib/wrap-code-blocks");
 const { addHeadingAnchors } = require("./lib/heading-anchors");
+const { decorateIntelAttackFooter } = require("./lib/intel-attack-footer");
 const { renderFeed } = require("./lib/rss-feed");
 
 // linkify off: briefings already use explicit markdown links, and bare
@@ -55,7 +56,9 @@ function loadBriefings(section) {
         date,
         title: extractTitle(raw),
         topline: extractTopline(raw),
-        content: section === "hunting" ? addHeadingAnchors(md.render(raw), raw) : md.render(raw),
+        content: section === "hunting"
+          ? addHeadingAnchors(md.render(raw), raw)
+          : decorateIntelAttackFooter(md.render(raw)),
         url: `/${section}/${date}/`,
       };
     })

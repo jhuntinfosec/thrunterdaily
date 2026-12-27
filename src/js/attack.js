@@ -28,10 +28,15 @@
   const windowButtons = Array.from(root.querySelectorAll("[data-window]"));
   const modeButtons = Array.from(root.querySelectorAll("[data-view]"))
     .filter((button) => button.getAttribute("data-view"));
+  const sourceButtons = Array.from(root.querySelectorAll("[data-source]"))
+    .filter((button) => button.getAttribute("data-source"));
+  const emergingPanel = root.querySelector("[data-emerging-panel]");
   let currentWindow = "7";
   let requestedWindow = currentWindow;
   let currentMode = "matrix";
   let requestedMode = currentMode;
+  let currentSource = "all";
+  let requestedSource = currentSource;
   let listSort = { key: "count", direction: "descending" };
   let matrixScroll = 0;
   let listScroll = 0;
@@ -87,8 +92,172 @@
     return payloadPromise;
   }
 
+  function heatLevel(count) {
+    if (!count) return 0;
+    if (count <= 1) return 1;
+    if (count <= 3) return 2;
+    if (count <= 7) return 3;
+    if (count <= 15) return 4;
+    return 5;
+  }
+
+  function scopedCitations(source = currentSource) {
+    const rows = payload?.citations || [];
+    if (source === "hunting" || source === "intel") return rows.filter((citation) => citation.section === source);
+    return rows;
+  }
+
+  function countingCitations(citations, source = currentSource) {
+    if (source !== "all") return citations;
+    const seen = new Set();
+    return citations.filter((citation) => {
+      const key = `${citation.date}|${citation.id}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  function techniqueCatalog() {
+    const catalog = new Map();
+    for (const technique of payload?.windows?.all?.techniques || []) catalog.set(technique.id, technique);
+    return catalog;
+  }
+
+  function countMap(citations) {
+    const counts = new Map();
+    for (const citation of citations) counts.set(citation.id, (counts.get(citation.id) || 0) + 1);
+    return counts;
+  }
+
+  function deriveHeatmap(window, source) {
+    const template = payload?.windows?.[window];
+    if (!template) return null;
+    const scoped = scopedCitations(source);
+    const counted = countingCitations(scoped, source);
+    const inWindow = (citation) => {
+      if (!payload.asOf) return true;
+      if (citation.date > payload.asOf) return false;
+      if (template.days === "all" || template.days == null) return true;
+      return citation.date >= shiftDate(payload.asOf, -(Number(template.days) - 1));
+    };
+    const windowScoped = scoped.filter(inWindow);
+    const windowCounted = counted.filter(inWindow);
+    const counts = countMap(windowCounted);
+    const catalog = techniqueCatalog();
+    const firstDates = new Map();
+    for (const citation of scoped) {
+      if (!firstDates.has(citation.id) || citation.date < firstDates.get(citation.id)) {
+        firstDates.set(citation.id, citation.date);
+      }
+    }
+    const techniques = [...counts.entries()].map(([id, count]) => {
+      const meta = catalog.get(id) || { id, name: id, matrix: "unmapped", tactics: [] };
+      const cited = windowScoped.filter((citation) => citation.id === id);
+      const briefingCount = cited.some((citation) => !citation.section) ? null
+        : new Set(cited.map((citation) => JSON.stringify([citation.section, citation.date]))).size;
+      const previousCount = template.comparison?.available
+        ? countingCitations(scoped.filter((citation) =>
+          citation.id === id && citation.date >= template.comparison.start && citation.date <= template.comparison.end
+        ), source).length
+        : null;
+      return {
+        ...meta,
+        count,
+        level: heatLevel(count),
+        firstSeen: firstDates.get(id),
+        briefingCount,
+        previousCount,
+        delta: previousCount == null ? null : count - previousCount,
+      };
+    }).sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+    const byId = new Map(techniques.map((technique) => [technique.id, technique]));
+    return {
+      ...template,
+      citationCount: windowCounted.length,
+      techniqueCount: techniques.length,
+      briefingCount: windowScoped.some((citation) => !citation.section) ? null
+        : new Set(windowScoped.map((citation) => JSON.stringify([citation.section, citation.date]))).size,
+      firstSeenCount: techniques.filter((technique) => technique.firstSeen &&
+        (!template.start || technique.firstSeen >= template.start) &&
+        (!template.end || technique.firstSeen <= template.end)).length,
+      maxCount: Math.max(0, ...counts.values()),
+      techniques,
+      tactics: (template.tactics || []).map((tactic) => ({
+        ...tactic,
+        techniques: (tactic.techniques || [])
+          .map((technique) => byId.get(technique.id))
+          .filter(Boolean)
+          .sort((a, b) => a.id.localeCompare(b.id)),
+      })),
+      other: (template.other || []).map((group) => ({
+        ...group,
+        techniques: techniques.filter((technique) => technique.matrix === group.matrix)
+          .sort((a, b) => a.id.localeCompare(b.id)),
+      })),
+    };
+  }
+
+  function weeklyBuckets(asOf, weekCount = 8) {
+    const buckets = [];
+    for (let i = weekCount - 1; i >= 0; i -= 1) {
+      const end = shiftDate(asOf, -(i * 7));
+      buckets.push({ start: shiftDate(end, -6), end });
+    }
+    return buckets;
+  }
+
+  function deriveEmerging(source) {
+    const asOf = payload?.asOf;
+    if (!asOf) return { asOf: null, currentWindow: null, previousWindow: null, techniques: [] };
+    const scoped = scopedCitations(source);
+    const counted = countingCitations(scoped, source);
+    const currentWindow = { start: shiftDate(asOf, -6), end: asOf };
+    const previousWindow = { start: shiftDate(asOf, -13), end: shiftDate(asOf, -7) };
+    const inRange = (citation, range) => citation.date >= range.start && citation.date <= range.end;
+    const currentCounts = countMap(counted.filter((citation) => inRange(citation, currentWindow)));
+    const previousCounts = countMap(counted.filter((citation) => inRange(citation, previousWindow)));
+    const priorIds = new Set(counted.filter((citation) => citation.date < currentWindow.start).map((citation) => citation.id));
+    const catalog = techniqueCatalog();
+    const techniques = [...new Set([...currentCounts.keys(), ...previousCounts.keys()])]
+      .map((id) => {
+        const currentCount = currentCounts.get(id) || 0;
+        const previousCount = previousCounts.get(id) || 0;
+        const meta = catalog.get(id) || { id, name: id };
+        const sparkline = weeklyBuckets(asOf).map((bucket) =>
+          counted.filter((citation) => citation.id === id && inRange(citation, bucket)).length
+        );
+        return {
+          ...meta,
+          currentCount,
+          previousCount,
+          delta: currentCount - previousCount,
+          isNew: currentCount > 0 && !priorIds.has(id),
+          rising: currentCount > previousCount,
+          sparkline,
+          sparkMax: Math.max(1, ...sparkline),
+        };
+      })
+      .filter((technique) => technique.isNew || technique.rising)
+      .sort((a, b) => {
+        if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+        if (b.delta !== a.delta) return b.delta - a.delta;
+        if (b.currentCount !== a.currentCount) return b.currentCount - a.currentCount;
+        return a.id.localeCompare(b.id);
+      });
+    return { asOf, currentWindow, previousWindow, techniques };
+  }
+
   function currentHeatmap(window = currentWindow) {
-    return payload?.windows?.[window] || null;
+    if (!payload) return null;
+    if (currentSource === "all") return payload.windows?.[window] || null;
+    return deriveHeatmap(window, currentSource);
+  }
+
+  function currentEmerging() {
+    if (!payload) return null;
+    if (currentSource === "all") return payload.emerging || null;
+    return deriveEmerging(currentSource);
   }
 
   function windowCitations(window) {
@@ -96,6 +265,7 @@
     if (!heatmap) return [];
     const days = heatmap.days;
     return (payload.citations || []).filter((citation) => {
+      if (currentSource !== "all" && citation.section !== currentSource) return false;
       if (!payload.asOf) return true;
       if (citation.date > payload.asOf) return false;
       if (days === "all" || days == null) return true;
@@ -119,7 +289,9 @@
       ...technique,
       citations: windowCitations(window)
         .filter((citation) => citation.id === id)
-        .sort((a, b) => b.date.localeCompare(a.date) || a.context.localeCompare(b.context)),
+        .sort((a, b) => b.date.localeCompare(a.date)
+          || String(a.section || "").localeCompare(String(b.section || ""))
+          || String(a.context || "").localeCompare(String(b.context || ""))),
     };
   }
 
@@ -239,7 +411,7 @@
       for (const citation of citationsById.get(id) || []) {
         // Only link to the existing dated local briefing anchors. No external
         // indicator URLs and no network request is made during export.
-        if (!/^\/hunting\/\d{4}-\d{2}-\d{2}\/(?:#.*)?$/.test(citation.url || "")) continue;
+        if (!/^\/(?:hunting|intel)\/\d{4}-\d{2}-\d{2}\/(?:#.*)?$/.test(citation.url || "")) continue;
         try {
           const url = new URL(citation.url, siteUrl).href;
           if (!url.startsWith("https://")) continue;
@@ -252,7 +424,7 @@
       name: `Thrunter Daily · ${windowLabel} · ${dates} UTC`,
       versions: { attack: payload.enterpriseVersion, navigator: "5.3.2", layer: "4.5" },
       domain: "enterprise-attack",
-      description: "Scores are counts of published Thrunter Daily hunting-briefing citations in the selected archive view, not prevalence, risk, tested detections or coverage. Unannotated techniques are unscored, not zero coverage. A tactic-spanning technique has one logical citation count, even when displayed under several tactics. " + exclusionText(scope),
+      description: "Scores are counts of published Thrunter Daily briefing citations in the selected archive view, not prevalence, risk, tested detections or coverage. Unannotated techniques are unscored, not zero coverage. A tactic-spanning technique has one logical citation count, even when displayed under several tactics. " + exclusionText(scope),
       layout: { showID: true, showAggregateScores: false, countUnscored: false, expandedSubtechniques: "annotated" },
       selectTechniquesAcrossTactics: !tactic,
       selectSubtechniquesWithParent: false,
@@ -276,6 +448,7 @@
       legendItems: navigatorBands.map(({ label, color }) => ({ label, color })),
       metadata: [
         meta("Window", windowLabel), meta("Inclusive UTC dates", dates),
+        meta("Source", currentSource === "all" ? "All" : currentSource === "intel" ? "Intel" : "Hunting"),
         meta("Archive begins", payload.archiveStart || "Unavailable"),
         meta("Enterprise ATT&CK catalog", payload.enterpriseVersion),
         meta("Technique search", activeFilters.search.trim() || "None"),
@@ -313,6 +486,7 @@
 
     const ids = new Set(matched.map((technique) => technique.id));
     const citations = windowCitations().filter((citation) => ids.has(citation.id));
+    const citationTotal = matched.reduce((sum, technique) => sum + (technique.count || 0), 0);
     const briefingCount = citations.some((citation) => !citation.section) ? null
       : new Set(citations.map((citation) => JSON.stringify([citation.section, citation.date]))).size;
     const firstSeen = matched.some((technique) => !technique.firstSeen) ? null :
@@ -326,7 +500,7 @@
       cell.textContent = filtered ? `${format(value)} of ${format(total)}` : format(total);
     }
     metric("techniques", matched.length, heatmap.techniqueCount);
-    metric("citations", citations.length, heatmap.citationCount);
+    metric("citations", citationTotal, heatmap.citationCount);
     metric("briefings", briefingCount, heatmap.briefingCount);
     metric("first-seen", firstSeen, heatmap.firstSeenCount);
   }
@@ -509,6 +683,7 @@
     detailEl.hidden = true;
     clearDetail();
     markSelected();
+    if (requestedTechniqueId()) syncTechniqueHash(null);
     if (restoreFocus) (target || searchEl || windowButtons.find((button) =>
       button.getAttribute("aria-pressed") === "true"))?.focus?.({ preventScroll: true });
   }
@@ -554,7 +729,11 @@
     detailTitle.textContent = `${technique.id} ${technique.name}`;
     const scope = window === "7" ? "in the latest 7 days (Emerging TTPs)" : "in this window";
     const dates = heatmap.start && heatmap.end ? ` · ${heatmap.start} to ${heatmap.end} UTC` : "";
-    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} ${scope}${dates}${parent}`;
+    const listed = (technique.citations || []).length;
+    const listedNote = listed !== technique.count
+      ? ` · ${listed} briefing citation${listed === 1 ? "" : "s"} listed`
+      : "";
+    detailMeta.textContent = `${technique.count} citation${technique.count === 1 ? "" : "s"} ${scope}${dates}${listedNote}${parent}`;
     if (detailContext) {
       const matrix = { enterprise: "Enterprise", mobile: "Mobile", ics: "ICS", unmapped: "Unmapped" }[technique.matrix] || "Unknown matrix";
       const names = (technique.tactics || []).map((id, i) => {
@@ -574,8 +753,10 @@
     detailCitations.innerHTML = (technique.citations || [])
       .map((citation) => {
         const notes = citationNotes(citation, technique.id);
+        const sourceLabel = citation.section === "intel" ? "Intel" : citation.section === "hunting" ? "Hunting" : "";
         return (
           `<li><time datetime="${escapeHtml(citation.date)}">${escapeHtml(citation.date)}</time>` +
+          (sourceLabel ? `<span class="detail-source">${escapeHtml(sourceLabel)}</span>` : "") +
           `<a href="${escapeHtml(citation.url)}">${escapeHtml(citation.context || citation.title)}</a>` +
           `<span class="detail-briefing">${escapeHtml(citation.title)}</span>` +
           (notes ? `<span class="detail-mapping">${escapeHtml(notes)}</span>` : "") +
@@ -586,6 +767,7 @@
     renderQueries(technique, heatmap);
     detailEl.hidden = false;
     markSelected();
+    syncTechniqueHash(technique.id);
   }
 
   function requestDetail(id, window, trigger) {
@@ -635,11 +817,11 @@
     }
   });
 
-  const emergingTable = root.querySelector("[data-emerging-table]");
-  if (emergingTable) {
-    const body = emergingTable.querySelector("tbody");
+  function bindEmergingSort(table) {
+    if (!table) return;
+    const body = table.querySelector("tbody");
     const rows = Array.from(body.querySelectorAll("tr"));
-    const controls = Array.from(emergingTable.querySelectorAll("[data-emerging-sort]"));
+    const controls = Array.from(table.querySelectorAll("[data-emerging-sort]"));
     controls.forEach((control) => {
       control.addEventListener("click", () => {
         const key = control.getAttribute("data-emerging-sort");
@@ -657,9 +839,92 @@
     });
   }
 
-  function requestView(window = requestedWindow, mode = requestedMode) {
+  bindEmergingSort(root.querySelector("[data-emerging-table]"));
+
+  function sourceLabel(source = currentSource) {
+    return source === "intel" ? "Intel" : source === "hunting" ? "Hunting" : "All";
+  }
+
+  function renderEmerging() {
+    if (!emergingPanel || !payload) return;
+    const emerging = currentEmerging();
+    if (!emerging) return;
+    const copy = emergingPanel.querySelector("[data-emerging-copy]");
+    if (copy && emerging?.currentWindow) {
+      copy.innerHTML = `Latest 7 days (${escapeHtml(emerging.currentWindow.start)} to ${escapeHtml(emerging.currentWindow.end)}) ` +
+        `versus the previous 7 days (${escapeHtml(emerging.previousWindow.start)} to ${escapeHtml(emerging.previousWindow.end)}). ` +
+        `<strong>NEW</strong> marks techniques with no earlier appearance in the selected archive.`;
+    }
+    const existing = emergingPanel.querySelector("[data-emerging-table], .attack-empty");
+    const techniques = emerging?.techniques || [];
+    const html = techniques.length
+      ? `<div class="emerging-table-wrap" role="region" aria-label="Emerging techniques table" tabindex="0">` +
+        `<table class="emerging-table" data-emerging-table>` +
+        `<caption>Weekly citation counts · Last 8 weeks, oldest to newest · Bars scaled per technique · ${escapeHtml(sourceLabel())}</caption>` +
+        `<thead><tr><th scope="col">Technique</th>` +
+        `<th scope="col" aria-sort="none"><button type="button" data-emerging-sort="current">This week</button></th>` +
+        `<th scope="col" aria-sort="none"><button type="button" data-emerging-sort="previous">Prior week</button></th>` +
+        `<th scope="col" aria-sort="none"><button type="button" data-emerging-sort="delta">Change</button></th>` +
+        `<th scope="col">8-week trend</th></tr></thead><tbody>` +
+        techniques.map((technique) => {
+          const sparkMax = technique.sparkMax || 1;
+          const spark = (technique.sparkline || []).map((value) =>
+            `<span class="sparkline-bar${value == 0 ? " sparkline-bar--zero" : ""}" style="--spark: ${value / sparkMax}" title="${value}"></span>`
+          ).join("");
+          return `<tr data-current="${technique.currentCount}" data-previous="${technique.previousCount}" data-delta="${technique.delta}">` +
+            `<th scope="row"><button type="button" class="technique-link" data-technique-id="${escapeHtml(technique.id)}" data-technique-window="7" aria-controls="technique-detail" aria-expanded="false">` +
+            `<span class="technique-id">${escapeHtml(technique.id)}</span>` +
+            `<span class="technique-name">${escapeHtml(technique.name)}</span></button>` +
+            (technique.parent ? `<span class="emerging-parent">${escapeHtml(technique.parent)} ${escapeHtml(technique.parentName || "")}</span>` : "") +
+            `</th><td class="emerging-number">${technique.currentCount}</td>` +
+            `<td class="emerging-number">${technique.previousCount}</td>` +
+            `<td class="emerging-number"><span class="emerging-change">+${technique.delta}</span>` +
+            (technique.isNew ? `<span class="emerging-badge emerging-badge--new" title="First appearance in the selected archive">NEW</span>` : "") +
+            `</td><td><div class="sparkline" role="img" aria-label="Weekly citation counts for ${escapeHtml(technique.id)}: ${(technique.sparkline || []).join(", ")} (oldest to newest)">${spark}</div></td></tr>`;
+        }).join("") +
+        `</tbody></table></div>`
+      : `<p class="attack-empty">No rising or new techniques in the latest 7-day window.</p>`;
+    if (existing) existing.outerHTML = html;
+    else emergingPanel.insertAdjacentHTML("beforeend", html);
+    bindEmergingSort(emergingPanel.querySelector("[data-emerging-table]"));
+  }
+
+  function requestedTechniqueId() {
+    const page = typeof location === "undefined" ? null : location;
+    if (!page) return null;
+    const queryId = new URLSearchParams(page.search || "").get("t");
+    const hashId = String(page.hash || "").replace(/^#/, "");
+    const id = queryId || hashId;
+    return /^T\d{4}(?:\.\d{3})?$/.test(id || "") ? id : null;
+  }
+
+  function syncTechniqueHash(id) {
+    if (typeof history === "undefined" || !history.replaceState || typeof location === "undefined") return;
+    const next = id ? `#${id}` : `${location.pathname}${location.search}`;
+    history.replaceState(null, "", next);
+  }
+
+  function openDeepLinkedTechnique() {
+    const id = requestedTechniqueId();
+    if (!id || !payload) return;
+    if (findTechnique(id, currentWindow)) {
+      requestDetail(id, null, null);
+      return;
+    }
+    if (!findTechnique(id, "all")) return;
+    currentWindow = "all";
+    requestedWindow = "all";
+    renderHeatmap();
+    windowButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", button.getAttribute("data-window") === "all" ? "true" : "false");
+    });
+    requestDetail(id, "all", null);
+  }
+
+  function requestView(window = requestedWindow, mode = requestedMode, source = requestedSource) {
     requestedWindow = window;
     requestedMode = mode;
+    requestedSource = source;
     const filters = readFilters();
     const request = ++viewRequest;
     updateNavigatorExport(false, "Updating selection; Navigator export will be available after the view loads.");
@@ -669,13 +934,18 @@
         if (!payload.windows[window]) throw new Error("Window data unavailable");
         currentWindow = window;
         currentMode = mode;
+        currentSource = source;
         activeFilters = filters;
         renderHeatmap();
+        renderEmerging();
         windowButtons.forEach((button) => {
           button.setAttribute("aria-pressed", button.getAttribute("data-window") === window ? "true" : "false");
         });
         modeButtons.forEach((button) => {
           button.setAttribute("aria-pressed", String(button.getAttribute("data-view") === mode));
+        });
+        sourceButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-source") === source));
         });
         if (windowError) windowError.hidden = true;
         if (detailEl && !detailEl.hidden && pendingTechniqueId && !pendingTechniqueWindow) {
@@ -690,6 +960,7 @@
         if (request !== viewRequest) return;
         requestedWindow = currentWindow;
         requestedMode = currentMode;
+        requestedSource = currentSource;
         writeFilters(activeFilters);
         updateNavigatorExport(false);
         if (windowError) {
@@ -705,12 +976,15 @@
   modeButtons.forEach((button) => {
     button.addEventListener("click", () => requestView(requestedWindow, button.getAttribute("data-view")));
   });
+  sourceButtons.forEach((button) => {
+    button.addEventListener("click", () => requestView(requestedWindow, requestedMode, button.getAttribute("data-source") || "all"));
+  });
   searchEl?.addEventListener("input", () => requestView());
   matrixEl?.addEventListener("change", () => requestView());
   tacticEl?.addEventListener("change", () => requestView());
   resetEl?.addEventListener("click", () => {
     writeFilters(emptyFilters());
-    requestView();
+    requestView(requestedWindow, requestedMode, "all");
   });
 
   root.addEventListener("click", (event) => {
@@ -734,6 +1008,7 @@
 
   loadPayload().then(() => {
     if (!viewRequest) updateNavigatorExport(true);
+    if (!viewRequest) openDeepLinkedTechnique();
   }).catch(() => {
     if (!viewRequest) updateNavigatorExport(false);
   });

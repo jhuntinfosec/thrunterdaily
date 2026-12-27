@@ -634,6 +634,56 @@ a:hover {
   gap: 2rem;
 }
 
+.attack-source-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+}
+
+.attack-source-bar .heatmap-meta {
+  margin: 0;
+  flex: 1 1 16rem;
+}
+
+.detail-source {
+  display: inline-block;
+  margin: 0.2rem 0.4rem 0 0;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.briefing--intel .intel-attack-map {
+  column-span: all;
+  margin: 1.35rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+  color: rgba(42, 42, 42, 0.72);
+  font-family: var(--font-meta);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.briefing--intel .intel-attack-map strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+.briefing--intel .intel-attack-map a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.briefing--intel .intel-attack-map a:hover,
+.briefing--intel .intel-attack-map a:focus-visible {
+  text-decoration: underline;
+}
+
 .attack-section-head {
   display: flex;
   flex-wrap: wrap;
