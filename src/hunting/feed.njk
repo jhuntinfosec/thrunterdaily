@@ -1,0 +1,5 @@
+---
+permalink: /hunting/feed.xml
+eleventyExcludeFromCollections: true
+---
+{{- huntingBriefings | rssFeed("hunting", site) | safe -}}

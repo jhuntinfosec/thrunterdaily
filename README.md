@@ -25,6 +25,15 @@ npm start        # build, then local preview with --serve
 
 Homepage shows the latest dual edition (intel + hunting for the newest shared date). Nav tabs: **Hunting**, **Intel**, and **ATT&CK**. Hunting and Intel each have a date archive and per-day pages at `/hunting/YYYY-MM-DD/` and `/intel/YYYY-MM-DD/`. The ATT&CK tab at `/attack/` builds a tactic heatmap and week-over-week Emerging TTPs view from technique IDs cited in `hunting/*.md`. A search box in the masthead queries a Pagefind index of hunting and intel articles. Briefing markdown is rendered as-is; do not invent or rewrite content in the site layer. The ATT&CK page references fingerprinted client and JSON assets to keep its rendered data and interactive view on the same build; `/attack/data.json` is retained for existing readers. If a cached page cannot retrieve its matching payload, it preserves the static view and prompts for retry or refresh.
 
+## RSS feeds
+
+Subscribe independently via any RSS reader:
+
+- Intel: [https://thrunterdaily.com/intel/feed.xml](https://thrunterdaily.com/intel/feed.xml)
+- Hunting: [https://thrunterdaily.com/hunting/feed.xml](https://thrunterdaily.com/hunting/feed.xml)
+
+Each static RSS 2.0 feed retains up to the 30 newest published editions in its own section, even if the latest Intel and Hunting dates differ. Publication dates are midnight UTC on the edition filename's date; item GUIDs are canonical article URLs, stable on rebuild and content edits. Feed summaries use the existing Top line excerpt (or title if unavailable); the original articles remain unchanged. The canonical site origin comes from `src/_data/site.json`.
+
 ## Notes
 
 - Queries are starting points. Tune index patterns, field names and thresholds for your environment before use.

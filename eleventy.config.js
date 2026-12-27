@@ -4,6 +4,7 @@ const MarkdownIt = require("markdown-it");
 const selectLatestEdition = require("./lib/latest-edition");
 const wrapCodeBlocks = require("./lib/wrap-code-blocks");
 const { addHeadingAnchors } = require("./lib/heading-anchors");
+const { renderFeed } = require("./lib/rss-feed");
 
 // linkify off: briefings already use explicit markdown links, and bare
 // tokens like ASP.NET must not become http://ASP.NET.
@@ -76,8 +77,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
   eleventyConfig.addFilter("editionDate", formatEditionDate);
+  eleventyConfig.addFilter("rssFeed", renderFeed);
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value).replace(/</g, "\\u003c"));
 
   eleventyConfig.addGlobalData("huntingBriefings", () => loadBriefings("hunting"));
