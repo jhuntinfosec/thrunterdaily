@@ -704,6 +704,18 @@ a:hover {
 }
 
 .attack-reset { cursor: pointer; }
+
+.attack-navigator-export {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 0.75rem;
+}
+.attack-navigator-export .heatmap-meta { margin: 0; flex: 1 1 15rem; min-width: 0; }
+.attack-navigator-export button:disabled { cursor: not-allowed; opacity: 0.65; }
+.attack-navigator-export button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 .attack-filters :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 @media (max-width: 640px) {

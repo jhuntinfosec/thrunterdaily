@@ -13,6 +13,9 @@
   const matrixEl = root.querySelector("[data-attack-matrix]");
   const tacticEl = root.querySelector("[data-attack-tactic]");
   const resetEl = root.querySelector("[data-attack-reset]");
+  const navigatorButton = root.querySelector("[data-navigator-export]");
+  const navigatorStatus = root.querySelector("[data-navigator-status]");
+  const siteUrl = root.getAttribute("data-site-url");
   const detailEl = root.querySelector("[data-technique-detail]");
   const detailTitle = root.querySelector("[data-detail-title]");
   const detailMeta = root.querySelector("[data-detail-meta]");
@@ -36,6 +39,7 @@
   let viewRequest = 0;
   const emptyFilters = () => ({ search: "", matrix: "", tactic: "" });
   let activeFilters = emptyFilters();
+  let navigatorReady = false;
   let payload = null;
   let payloadPromise = null;
   let reloadPayload = false;
@@ -154,6 +158,153 @@
       && (!filters.tactic || (technique.matrix === "enterprise" && (technique.tactics || []).includes(filters.tactic)));
   }
 
+  // The export and both display modes share this canonical, unique technique set.
+  function selectedTechniques(heatmap) {
+    return (heatmap?.techniques || []).filter((technique) => matchesFilters(technique));
+  }
+
+  const navigatorBands = [
+    { label: "1 citation", max: 1, color: "#e6eef1" },
+    { label: "2–3 citations", max: 3, color: "#c4dbe3" },
+    { label: "4–7 citations", max: 7, color: "#8fb8c9" },
+    { label: "8–15 citations", max: 15, color: "#376d84" },
+    { label: "16+ citations", max: Infinity, color: "#16465a" },
+  ];
+
+  function navigatorScope() {
+    const heatmap = currentHeatmap();
+    // Never guess the vocabulary version or derive a layer from a different build.
+    if (!heatmap || !/^\d+\.\d+$/.test(payload?.enterpriseVersion || "")) return null;
+    const matched = selectedTechniques(heatmap);
+    const tactics = new Map(heatmap.tactics.map((tactic) => [tactic.id, tactic.shortname]));
+    const exported = [];
+    const excluded = { other: 0, unmapped: 0, retired: 0, unsupported: 0 };
+    let excludedCitations = 0;
+    for (const technique of matched) {
+      let reason;
+      if (technique.matrix === "unmapped") reason = "unmapped";
+      else if (technique.matrix !== "enterprise") reason = "other";
+      else if (technique.revoked || technique.deprecated) reason = "retired";
+      else if (!/^T\d{4}(?:\.\d{3})?$/.test(technique.id) ||
+          technique.revoked !== false || technique.deprecated !== false ||
+          !Number.isSafeInteger(technique.count) || technique.count < 1 ||
+          !technique.tactics?.length ||
+          !technique.tactics.every((id) => /^[a-z][a-z-]*$/.test(tactics.get(id) || ""))) reason = "unsupported";
+      if (reason) {
+        excluded[reason]++;
+        excludedCitations += technique.count;
+      } else exported.push(technique);
+    }
+    const citationCount = exported.reduce((sum, technique) => sum + technique.count, 0);
+    const tactic = activeFilters.tactic ? tactics.get(activeFilters.tactic) : null;
+    return { heatmap, matched, exported, excluded, excludedCitations, citationCount, tactic };
+  }
+
+  function exclusionText(scope) {
+    const { other, unmapped, retired, unsupported } = scope.excluded;
+    return `${other + unmapped + retired + unsupported} excluded (${scope.excludedCitations} citations): ` +
+      `${other} other matrix, ${unmapped} unknown, ${retired} retired, ${unsupported} unsupported.`;
+  }
+
+  function updateNavigatorExport(ready, message = "Navigator export unavailable. Retry a window, filter, or view; refresh if needed.") {
+    navigatorReady = ready;
+    if (!navigatorButton || !navigatorStatus) return;
+    navigatorButton.disabled = true;
+    const scope = ready ? navigatorScope() : null;
+    if (!scope) {
+      navigatorStatus.textContent = ready ? "Navigator export unavailable: matching ATT&CK vocabulary version required. Refresh this page." : message;
+      return;
+    }
+    if (!scope.matched.length) {
+      navigatorStatus.textContent = "No techniques match this view; nothing to export.";
+      return;
+    }
+    navigatorButton.disabled = !scope.exported.length;
+    navigatorStatus.textContent = `${scope.exported.length} of ${scope.matched.length} techniques (${scope.citationCount} citations) exportable to Enterprise Navigator. ` +
+      exclusionText(scope);
+  }
+
+  function navigatorLayer(scope) {
+    const { heatmap, matched, exported, citationCount, tactic } = scope;
+    const dates = heatmap.start && heatmap.end ? `${heatmap.start} to ${heatmap.end}` : "No dated citations";
+    const windowLabel = currentWindow === "all" ? "All time" : `Last ${currentWindow} days`;
+    const citationsById = new Map();
+    for (const citation of windowCitations(currentWindow)) {
+      if (!citationsById.has(citation.id)) citationsById.set(citation.id, []);
+      citationsById.get(citation.id).push(citation);
+    }
+    const meta = (name, value) => ({ name, value: String(value) });
+    const briefingLinks = (id) => {
+      const links = new Map();
+      for (const citation of citationsById.get(id) || []) {
+        // Only link to the existing dated local briefing anchors. No external
+        // indicator URLs and no network request is made during export.
+        if (!/^\/hunting\/\d{4}-\d{2}-\d{2}\/(?:#.*)?$/.test(citation.url || "")) continue;
+        try {
+          const url = new URL(citation.url, siteUrl).href;
+          if (!url.startsWith("https://")) continue;
+          links.set(url, { url, label: `${citation.date} · ${citation.context || citation.title || id}` });
+        } catch { /* No usable briefing URL. */ }
+      }
+      return [...links.values()];
+    };
+    return {
+      name: `Thrunter Daily · ${windowLabel} · ${dates} UTC`,
+      versions: { attack: payload.enterpriseVersion, navigator: "5.3.2", layer: "4.5" },
+      domain: "enterprise-attack",
+      description: "Scores are counts of published Thrunter Daily hunting-briefing citations in the selected archive view, not prevalence, risk, tested detections or coverage. Unannotated techniques are unscored, not zero coverage. A tactic-spanning technique has one logical citation count, even when displayed under several tactics. " + exclusionText(scope),
+      layout: { showID: true, showAggregateScores: false, countUnscored: false, expandedSubtechniques: "annotated" },
+      selectTechniquesAcrossTactics: !tactic,
+      selectSubtechniquesWithParent: false,
+      techniques: exported.map((technique) => ({
+        techniqueID: technique.id,
+        // The v4.5 format applies an annotation without tactic to all supported
+        // memberships. A tactic-filtered layer annotates only the visible tactic.
+        ...(tactic ? { tactic } : {}),
+        score: technique.count,
+        color: navigatorBands.find((band) => technique.count <= band.max).color,
+        comment: `${technique.count} published briefing citation${technique.count === 1 ? "" : "s"} in ${dates} UTC. Not a detection-coverage claim.`,
+        metadata: [
+          meta("Cited briefings", technique.briefingCount ?? "Unavailable"),
+          meta("First cited in archive", technique.firstSeen || "Unavailable"),
+        ],
+        links: briefingLinks(technique.id),
+      })),
+      // Fixed colors match the dashboard bins. Explicit technique colors override
+      // the Navigator gradient, while scores remain the exact citation counts.
+      gradient: { colors: [navigatorBands[0].color, navigatorBands.at(-1).color], minValue: 1, maxValue: 16 },
+      legendItems: navigatorBands.map(({ label, color }) => ({ label, color })),
+      metadata: [
+        meta("Window", windowLabel), meta("Inclusive UTC dates", dates),
+        meta("Archive begins", payload.archiveStart || "Unavailable"),
+        meta("Enterprise ATT&CK catalog", payload.enterpriseVersion),
+        meta("Technique search", activeFilters.search.trim() || "None"),
+        meta("Matrix filter", activeFilters.matrix || "All matrices"),
+        meta("Enterprise tactic filter", activeFilters.tactic || "All tactics"),
+        meta("Matched techniques", matched.length),
+        meta("Matched citations", matched.reduce((sum, technique) => sum + technique.count, 0)),
+        meta("Exported unique techniques", exported.length), meta("Exported citations", citationCount),
+        meta("Excluded techniques", exclusionText(scope)),
+      ],
+    };
+  }
+
+  navigatorButton?.addEventListener("click", () => {
+    if (!navigatorReady || navigatorButton.disabled) return;
+    const scope = navigatorScope();
+    if (!scope?.exported.length) return;
+    const layer = navigatorLayer(scope);
+    const blob = new Blob([JSON.stringify(layer, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `thrunter-daily-attack-${currentWindow}-${scope.heatmap.end || "undated"}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
   function renderSummary(heatmap, matched, filtered) {
     const scope = root.querySelector("[data-summary-scope]");
     if (!scope) return;
@@ -241,7 +392,7 @@
   function renderHeatmap() {
     const heatmap = currentHeatmap();
     if (!heatmap || !heatmapEl) return;
-    const matched = (heatmap.techniques || []).filter((technique) => matchesFilters(technique));
+    const matched = selectedTechniques(heatmap);
     const ids = new Set(matched.map((technique) => technique.id));
     const filtered = Boolean(activeFilters.search.trim() || activeFilters.matrix || activeFilters.tactic);
     for (const group of heatmapEl.querySelectorAll?.("[data-heatmap-group]") || []) {
@@ -511,6 +662,7 @@
     requestedMode = mode;
     const filters = readFilters();
     const request = ++viewRequest;
+    updateNavigatorExport(false, "Updating selection; Navigator export will be available after the view loads.");
     loadPayload()
       .then(() => {
         if (request !== viewRequest) return;
@@ -532,12 +684,14 @@
           else closeDetail(false);
         }
         markSelected();
+        updateNavigatorExport(true);
       })
       .catch(() => {
         if (request !== viewRequest) return;
         requestedWindow = currentWindow;
         requestedMode = currentMode;
         writeFilters(activeFilters);
+        updateNavigatorExport(false);
         if (windowError) {
           if (!dataUrl) windowError.textContent = "This cached page has no matching data version. Refresh this page.";
           windowError.hidden = false;
@@ -578,5 +732,9 @@
     requestDetail(trigger.getAttribute("data-technique-id"), trigger.getAttribute("data-technique-window"), trigger);
   });
 
-  loadPayload().catch(() => {});
+  loadPayload().then(() => {
+    if (!viewRequest) updateNavigatorExport(true);
+  }).catch(() => {
+    if (!viewRequest) updateNavigatorExport(false);
+  });
 })();
