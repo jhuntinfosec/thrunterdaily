@@ -70,6 +70,8 @@ test("filters combine exact technique, explicit platform, search, language and i
   assert.equal(matching({ language: "kql", technique: "T1059.001" }).length, 1);
   assert.equal(matching({ technique: "unknown", platform: "unknown" }).length, 3);
   assert.equal(matching({ from: date, to: prior }).length, 0);
+  assert.equal(matching({ from: "10000-01-01" }).length, 0);
+  assert.equal(matching({ to: "2026-02-31" }).length, 0);
   assert.equal(matching({ from: prior, to: prior }).length, 1);
   assert.equal(rows.slice().sort((a, b) => compare(a, b, "oldest"))[0].file, "untagged.esql");
   assert.equal(rows.slice().sort((a, b) => compare(a, b, "title"))[0].file, "zeta.kql");

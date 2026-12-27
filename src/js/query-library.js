@@ -2,7 +2,13 @@
   const keys = ["q", "language", "technique", "platform", "from", "to", "sort"];
   const defaults = { q: "", language: "", technique: "", platform: "", from: "", to: "", sort: "newest" };
 
+  function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
   function matches(row, filters) {
+    if ((filters.from && !validDate(filters.from)) || (filters.to && !validDate(filters.to))) return false;
     const text = filters.q.trim().toLowerCase();
     const tagged = filters.technique === "unknown" ? !row.techniques.length : row.techniques.includes(filters.technique);
     const platform = filters.platform === "unknown" ? !row.platforms.length : row.platforms.includes(filters.platform);
@@ -34,29 +40,40 @@
       language: el.dataset.language, search: el.dataset.search,
       techniques: JSON.parse(el.dataset.techniques), platforms: JSON.parse(el.dataset.platforms).map(p => p.id),
     }));
+    const invalidRestoredDates = new Set();
     function control(key) { return form.elements.namedItem(key); }
     function restore() {
       const params = new URLSearchParams(window.location.search);
+      invalidRestoredDates.clear();
       for (const key of keys) {
         const el = control(key);
-        el.value = params.get(key) || defaults[key];
+        const value = params.get(key) || defaults[key];
+        if ((key === "from" || key === "to") && value && !validDate(value)) invalidRestoredDates.add(key);
+        el.value = value;
         if (el.tagName === "SELECT" && el.selectedIndex < 0) el.value = defaults[key];
       }
     }
     function update(save) {
       const filters = Object.fromEntries(keys.map(key => [key, control(key).value]));
+      const invalidDates = ["from", "to"].filter(key => invalidRestoredDates.has(key) || (filters[key] && !validDate(filters[key])));
+      for (const key of ["from", "to"]) {
+        if (invalidDates.includes(key)) control(key).setAttribute("aria-invalid", "true");
+        else control(key).removeAttribute("aria-invalid");
+      }
       const invalidRange = Boolean(filters.from && filters.to && filters.from > filters.to);
-      const visible = rows.filter(row => !invalidRange && matches(row, filters)).length;
-      for (const row of rows) row.el.hidden = invalidRange || !matches(row, filters);
+      const invalid = invalidDates.length > 0 || invalidRange;
+      const visible = rows.filter(row => !invalid && matches(row, filters)).length;
+      for (const row of rows) row.el.hidden = invalid || !matches(row, filters);
       rows.sort((a, b) => compare(a, b, filters.sort));
       const fragment = document.createDocumentFragment();
       for (const row of rows) fragment.appendChild(row.el);
       results.appendChild(fragment);
-      count.textContent = invalidRange ? "The starting date must not come after the ending date." : `${visible} of ${rows.length} queries`;
-      empty.hidden = visible !== 0 || invalidRange;
+      count.textContent = invalidDates.length ? "Enter valid dates in YYYY-MM-DD format or reset filters." : invalidRange ? "The starting date must not come after the ending date." : `${visible} of ${rows.length} queries`;
+      empty.hidden = visible !== 0 || invalid;
       if (save) {
         const url = new URL(window.location.href);
         for (const key of keys) {
+          if (invalidRestoredDates.has(key)) continue;
           if (filters[key] === defaults[key]) url.searchParams.delete(key);
           else url.searchParams.set(key, filters[key]);
         }
@@ -68,11 +85,13 @@
     restore();
     update(false);
     form.hidden = false;
-    form.addEventListener("input", () => update(true));
-    form.addEventListener("change", () => update(true));
+    const handleChange = event => { invalidRestoredDates.delete(event.target.name); update(true); };
+    form.addEventListener("input", handleChange);
+    form.addEventListener("change", handleChange);
     form.addEventListener("submit", event => { event.preventDefault(); update(true); });
     form.addEventListener("reset", event => {
       event.preventDefault();
+      invalidRestoredDates.clear();
       for (const key of keys) control(key).value = defaults[key];
       update(true);
     });
