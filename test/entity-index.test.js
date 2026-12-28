@@ -38,7 +38,7 @@ test("CVEs and vulnerabilities remain in briefing text but never get entity page
   assert.match(docs.get(`hunting/${DATE}.md`).raw, /CVE-2026-1000/);
   assert.equal(docs.has("intel/2026-02-31.md"), false);
 
-  const invalidTypes = ["cve", "vulnerability", "vuln"].map(type => ({
+  const invalidTypes = ["cve", "vulnerability", "vuln", "campaign"].map(type => ({
     type, id: "cve-2026-1000", name: "CVE-2026-1000",
     mentions: [{ briefing: `intel/${DATE}.md`, evidence: "CVE-2026-1000 and cve-2026-1001", sources: [MALWARE_SOURCE] }],
   }));
@@ -112,10 +112,23 @@ test("search type and date filters combine, using actual appearance dates, not i
 test("checked-in annotation seed remains reviewable against the exact published archive", () => {
   const index=loadEntityIndex(path.join(__dirname,".."));
   assert.deepEqual(index.unresolved,[]);
-  assert.ok(index.entities.every(entity => ["actor", "malware"].includes(entity.type)));
-  assert.ok(Object.values(index.byBriefing).flat().every(entity => /^\/entities\/(actor|malware)\//.test(entity.url)));
+  assert.ok(index.entities.every(entity => ["actor", "malware", "tool"].includes(entity.type)));
+  assert.ok(Object.values(index.byBriefing).flat().every(entity => /^\/entities\/(actor|malware|tool)\//.test(entity.url)));
   assert.ok(index.entities.some((entity) => entity.url==="/entities/actor/lazarus/" && entity.aliases.some((a) => a.name==="Hidden Cobra")));
   assert.ok(index.entities.some((entity) => entity.url==="/entities/malware/blindingcan/"));
+  assert.ok(index.entities.length >= 280);
+  assert.ok(Object.keys(index.byBriefing).length >= 48);
+  const get = (type, id) => index.entities.find(e => e.type === type && e.id === id);
+  for (const [type,id] of [["actor","plume-castle"], ["actor","storm-2562"], ["actor","o-unc-103"], ["actor","vapor-panda"], ["malware","remcos"], ["tool","hostile-harbor"], ["tool","artex"], ["tool","cobalt-strike"]]) {
+    assert.ok(get(type,id), `Missing ${type}/${id}`);
+  }
+  assert.ok(get("actor","plume-castle").aliases.some(a => a.name === "UNC6851"));
+  assert.ok(!get("actor","plume-castle").aliases.some(a => a.name === "Storm-2562"));
+  assert.ok(!get("actor","vapor-panda").aliases.some(a => a.name === "O-UNC-103"));
+  assert.ok(index.entities.every(e => !["operation-shadowcloud","contagious-interview","trojanpony","cve-2026-142748"].includes(e.id)));
+  assert.ok(get("actor","rhysida").nameAmbiguous && get("malware","rhysida").nameAmbiguous);
+  assert.ok(matchesEntity({type:"tool",search:"hostile harbor",dates:[DATE]},{type:"tool",search:"harbor"}));
+  assert.ok(!matchesEntity({type:"tool",search:"hostile harbor",dates:[DATE]},{type:"malware"}));
 });
 
 test("entity templates escape markup-like names, excerpts and citation attributes", () => {
@@ -134,6 +147,8 @@ test("entity templates escape markup-like names, excerpts and citation attribute
     assert.ok(!output.includes("<script>alert(1)</script>"));
   }
   assert.ok(!renderedIndex.includes('value="cve"'));
+  assert.ok(renderedIndex.includes('value="tool"'));
+  assert.ok(!renderedIndex.includes('value="campaign"'));
   assert.ok(renderedIndex.includes("Search name or alias"));
   assert.ok(renderedDetail.includes('href="https://example.test/malware?a=1&amp;b=2"'));
   assert.ok(renderedLayout.includes('<title>Example &lt;script&gt;alert(1)&lt;/script&gt;'));
