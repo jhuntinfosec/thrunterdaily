@@ -71,7 +71,7 @@ Filtered downloads contain every matching original provenance row across all res
 
 ## Threat Intelligence Explorer
 
-`/entities/` indexes exact CVE IDs from visible Intel and Hunting Markdown text (not fenced code or link destinations), plus a **small reviewed** set of actor and malware mentions in `lib/data/entity-annotations.json`. Stable paths use `/entities/{actor|malware|cve}/{id}/`. Dates refer to archive publication, not observed activity. Counts are distinct section/date briefings; the date filters match actual mention dates and do not treat the interval between first and last as continuous. Same-block CVE source links are contextual, not proofs of a relationship.
+`/entities/` is intentionally limited to a **small reviewed** set of threat actor and malware mentions in `lib/data/entity-annotations.json`. Stable paths use `/entities/{actor|malware}/{id}/`. CVEs and other vulnerability reporting remain in the original Intel and Hunting briefings (and briefing search), but are not indexed as entities or given entity detail pages. Dates refer to archive publication, not observed activity. Counts are distinct section/date briefings; the date filters match actual mention dates and do not treat the interval between first and last as continuous.
 
 To add a reviewed entity, choose an enduring lowercase hyphenated `id` under `type` (`actor` or `malware`) and `name`. Add `mentions` containing:
 
