@@ -632,6 +632,15 @@
   },
   {
     "type": "actor",
+    "id": "uac-0184",
+    "name": "UAC-0184",
+    "mentions": [
+      {"briefing":"hunting/2026-12-28.md","evidence":"UAC-0184 (aka MB-0005): retires Remcos RAT","sources":["https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/"],"heading":"UAC-0184 (aka MB-0005): retires Remcos RAT for custom Rust-based \"ZR Agent\" in Dec 22–23 waves geofenced to Ukraine and Starlink (Synaptic Security Blog, Dec 27)","hunt":true,"aliases":["MB-0005"]},
+      {"briefing":"hunting/2026-12-28.md","evidence":"UAC-0184 ZR Agent (Synaptic Security)","sources":["https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/"]}
+    ]
+  },
+  {
+    "type": "actor",
     "id": "uat-10147",
     "name": "UAT-10147",
     "mentions": [
@@ -1123,6 +1132,14 @@
   },
   {
     "type": "malware",
+    "id": "hijackloader",
+    "name": "HijackLoader",
+    "mentions": [
+      {"briefing":"hunting/2026-12-28.md","evidence":"That script unpacks HijackLoader via a manipulated","sources":["https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/"],"heading":"UAC-0184 (aka MB-0005): retires Remcos RAT for custom Rust-based \"ZR Agent\" in Dec 22–23 waves geofenced to Ukraine and Starlink (Synaptic Security Blog, Dec 27)","hunt":true}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "hiodropper",
     "name": "HIODropper",
     "mentions": [
@@ -1153,6 +1170,15 @@
     "name": "HTSOCKS",
     "mentions": [
       {"briefing":"hunting/2026-11-26.md","evidence":"run from a user-profile path, beaconed to clubown[.]com on Oct 21 with no alert. Other tooling: HTSOCKS tunnel DLL side-loaded via a signed Visual Studio launcher, a Linux agent faking WordPress traffic, ScreenConnect pointed at an actor relay, a OneDrive","sources":["https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/"],"heading":"MetaEncryptor / LostTrust revival, tied to Eclipse ransomware (Russian-speaking; dev handle malcolmbetruger)"}
+    ]
+  },
+  {
+    "type": "malware",
+    "id": "httpfetch",
+    "name": "httpfetch",
+    "mentions": [
+      {"briefing":"hunting/2026-12-28.md","evidence":"the malicious PyPI package httpfetch poses as a requests HTTP client fork","sources":["https://corgea.com/advisories/malware/MAL-2026-22358"],"heading":"Malicious PyPI package httpfetch (MAL-2026-22358): opaque compiled .pyd extensions inject into svchost.exe and persist via pythonw -m httpfetch (Corgea / Amazon Inspector, Dec 26)","hunt":true},
+      {"briefing":"hunting/2026-12-28.md","evidence":"httpfetch PyPI backdoor (Corgea / Amazon Inspector)","sources":["https://corgea.com/advisories/malware/MAL-2026-22358"]}
     ]
   },
   {
@@ -1397,7 +1423,8 @@
     "id": "overlord-rat",
     "name": "OverLord RAT",
     "mentions": [
-      {"briefing":"intel/2026-12-11.md","evidence":"Malwarebytes documents Lattice, a Windows loader that uses the Deno runtime to deliver RATs, with OverLord RAT as the final payload in one sample (Malwarebytes: Lattice loader).","sources":["https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs"]}
+      {"briefing":"intel/2026-12-11.md","evidence":"Malwarebytes documents Lattice, a Windows loader that uses the Deno runtime to deliver RATs, with OverLord RAT as the final payload in one sample (Malwarebytes: Lattice loader).","sources":["https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs"]},
+      {"briefing":"hunting/2026-12-28.md","evidence":"The same host previously served Overlord RAT","sources":["https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/"],"heading":"MicroAlpha: \"red-team\" C2 panel serving fake SmallPDF installers on infrastructure previously tied to Overlord RAT (ViriBack, Dec 27)","hunt":true}
     ]
   },
   {
@@ -1627,7 +1654,8 @@
     "name": "Remcos",
     "mentions": [
       {"briefing":"hunting/2026-11-24.md","evidence":"OXLoader: DLL side-loading loader delivering Remcos, OverLord, PureRAT, Lunex Stealer, LOLD and Hermes","sources":["https://www.elastic.co/security-labs/threat-command/oxloader-malware-loader-infostealer","https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"],"heading":"OXLoader: DLL side-loading loader delivering Remcos, OverLord, PureRAT, Lunex Stealer, LOLD and Hermes"},
-      {"briefing":"hunting/2026-12-04.md","evidence":"Update: timdedid poisoned \"qwen3-1.7b-cyber\" GGUF (first covered Nov 30), now with a recovered Remcos payload and a still-live Ollama listing (SlowMist, Dec 3)","sources":["https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30"],"heading":"Update: timdedid poisoned \"qwen3-1.7b-cyber\" GGUF (first covered Nov 30), now with a recovered Remcos payload and a still-live Ollama listing (SlowMist, Dec 3)"}
+      {"briefing":"hunting/2026-12-04.md","evidence":"Update: timdedid poisoned \"qwen3-1.7b-cyber\" GGUF (first covered Nov 30), now with a recovered Remcos payload and a still-live Ollama listing (SlowMist, Dec 3)","sources":["https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30"],"heading":"Update: timdedid poisoned \"qwen3-1.7b-cyber\" GGUF (first covered Nov 30), now with a recovered Remcos payload and a still-live Ollama listing (SlowMist, Dec 3)"},
+      {"briefing":"hunting/2026-12-28.md","evidence":"retires Remcos RAT for custom Rust-based","sources":["https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/"],"heading":"UAC-0184 (aka MB-0005): retires Remcos RAT for custom Rust-based \"ZR Agent\" in Dec 22–23 waves geofenced to Ukraine and Starlink (Synaptic Security Blog, Dec 27)","hunt":true}
     ]
   },
   {
@@ -2007,6 +2035,15 @@
   },
   {
     "type": "malware",
+    "id": "zr-agent",
+    "name": "ZR Agent",
+    "mentions": [
+      {"briefing":"hunting/2026-12-28.md","evidence":"previously undocumented Rust RAT dubbed ZR Agent","sources":["https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/"],"heading":"UAC-0184 (aka MB-0005): retires Remcos RAT for custom Rust-based \"ZR Agent\" in Dec 22–23 waves geofenced to Ukraine and Starlink (Synaptic Security Blog, Dec 27)","hunt":true},
+      {"briefing":"hunting/2026-12-28.md","evidence":"UAC-0184 ZR Agent (Synaptic Security)","sources":["https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/"]}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "zukstealer",
     "name": "ZukStealer",
     "mentions": [
@@ -2158,10 +2195,11 @@
     "id": "coruna",
     "name": "Coruna",
     "mentions": [
-      {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
       {"briefing":"hunting/2026-12-09.md","evidence":"C3 SmallYu iOS component, new infrastructure (Malwarehunterr with Ohey, Dec 8): t.js and darksword.js integrate the Coruna and DarkSword iOS exploit chains and drain ETH, TRON and SOL wallets. Extra hosts: 154[.]205[.]9[.]109, 138[.]197[.]102[.]93. Successful exploitation is unverified. Malwarehunterr on X: C3 SmallYu iOS update","sources":["https://x.com/Malwarehunterr/status/2130425929486991492"]},
       {"briefing":"hunting/2026-12-21.md","evidence":"DarkSword & Coruna iOS Exploit Kits: Loader & exfil hosts lubodomdlya[.]com, solidgatedomain[.]com, ai2[.]0neclaw[.]com, carrieronboardpack[.]com — VirusTotal Blog | SecurityAffairs","sources":["https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html","https://securityaffairs.com/206058/malware/darksword-iphone-exploit-kit-hid-on-lavazzas-websites-volvo-may-be-next.html"]},
-      {"briefing":"hunting/2026-12-23.md","evidence":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","sources":["https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels"],"heading":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","hunt":true}
+      {"briefing":"hunting/2026-12-23.md","evidence":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","sources":["https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels"],"heading":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","hunt":true},
+      {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
+      {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true}
     ]
   },
   {
@@ -2187,11 +2225,13 @@
     "id": "darksword",
     "name": "DarkSword",
     "mentions": [
-      {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
       {"briefing":"hunting/2026-12-09.md","evidence":"C3 SmallYu iOS component, new infrastructure (Malwarehunterr with Ohey, Dec 8): t.js and darksword.js integrate the Coruna and DarkSword iOS exploit chains and drain ETH, TRON and SOL wallets. Extra hosts: 154[.]205[.]9[.]109, 138[.]197[.]102[.]93. Successful exploitation is unverified. Malwarehunterr on X: C3 SmallYu iOS update","sources":["https://x.com/Malwarehunterr/status/2130425929486991492"]},
       {"briefing":"hunting/2026-12-21.md","evidence":"DarkSword & Coruna iOS Exploit Kits: Loader & exfil hosts lubodomdlya[.]com, solidgatedomain[.]com, ai2[.]0neclaw[.]com, carrieronboardpack[.]com — VirusTotal Blog | SecurityAffairs","sources":["https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html","https://securityaffairs.com/206058/malware/darksword-iphone-exploit-kit-hid-on-lavazzas-websites-volvo-may-be-next.html"]},
       {"briefing":"hunting/2026-12-23.md","evidence":"What: While tracking Coruna and DarkSword, iVerify found a server (14[.]128[.]50[.]213, 14[.]128[.]50[.]149, 14[.]128[.]50[.]253) whose open home directory held AI prompt histories. It recovered 459","sources":["https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels"],"heading":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)"},
-      {"briefing":"hunting/2026-12-25.md","evidence":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","sources":["https://x.com/Malwarehunterr/status/2136216983649780106"],"heading":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","hunt":true}
+      {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
+      {"briefing":"hunting/2026-12-25.md","evidence":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","sources":["https://x.com/Malwarehunterr/status/2136216983649780106"],"heading":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","hunt":true},
+      {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1 and a DarkSword chain","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
+      {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]}
     ]
   },
   {
@@ -2329,11 +2369,29 @@
   },
   {
     "type": "tool",
+    "id": "lightsaber",
+    "name": "LightSaber",
+    "mentions": [
+      {"briefing":"hunting/2026-12-28.md","evidence":"suspected DarkSword-derived iOS exploitation infrastructure branded LightSaber","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
+      {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]}
+    ]
+  },
+  {
+    "type": "tool",
     "id": "ligolo-mp",
     "name": "Ligolo-mp",
     "mentions": [
       {"briefing":"intel/2026-12-18.md","evidence":"Hunt.io found \"HashWhisker,\" a previously undocumented Windows RAT, in an open directory next to modified Ligolo-mp agents. It resolves APIs by hash and uses RC4-encrypted HTTPS C2 for keylogging, screenshots and file theft (X: @Huntio on HashWhisker).","sources":["https://x.com/Huntio/status/2133578461146960377"]},
       {"briefing":"hunting/2026-12-17.md","evidence":"HashWhisker open directory (Insikt Group, Dec 16): 207[.]148[.]122[.]97 served modified Ligolo-mp tunneling agents alongside the HashWhisker RAT, with C2 38[.]60[.]203[.]112:443 in the sample's config. Full details are in the HashWhisker entry. Source: Recorded Future Insikt Group: HashWhisker","sources":["https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis"]}
+    ]
+  },
+  {
+    "type": "tool",
+    "id": "microalpha",
+    "name": "MicroAlpha",
+    "mentions": [
+      {"briefing":"hunting/2026-12-28.md","evidence":"documented a live multi-user C2 panel called MicroAlpha","sources":["https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/"],"heading":"MicroAlpha: \"red-team\" C2 panel serving fake SmallPDF installers on infrastructure previously tied to Overlord RAT (ViriBack, Dec 27)","hunt":true},
+      {"briefing":"hunting/2026-12-28.md","evidence":"MicroAlpha C2 (ViriBack, verify before blocking)","sources":["https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/"]}
     ]
   },
   {

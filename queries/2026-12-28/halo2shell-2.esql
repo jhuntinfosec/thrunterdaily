@@ -1,0 +1,18 @@
+// Hunt: Halo2Shell
+// Date: 2026-12-28
+// ATT&CK: T1190, T1098, T1059.003, T1059.001, T1134.001, T1070.004
+// Source: https://www.huntress.com/blog/halo2shell-halopsa
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-iis.access-*, logs-http-*, logs-proxy-*
+| WHERE @timestamp >= NOW() - 72 hours
+| WHERE user_agent.original LIKE "*Halo2Shell*"
+   OR (http.request.method == "POST" AND (
+        url.path LIKE "*/api/EmailTemplate/preview*"
+        OR url.path LIKE "*/api/Tickets*"
+        OR url.path LIKE "*/api/kbarticle/vote*"
+      ))
+| STATS hits = COUNT(), paths = VALUES(url.path), uas = VALUES(user_agent.original) BY source.ip, destination.ip, http.response.status_code
+| SORT hits DESC
+| LIMIT 100

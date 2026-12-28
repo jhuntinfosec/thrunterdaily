@@ -1,0 +1,17 @@
+// Hunt: EZTV torrent site compromise spills to The Pirate Bay and mirror indexes
+// Date: 2026-12-28
+// ATT&CK: T1189, T1204.002, T1105
+// Source: https://torrentfreak.com/popular-torrent-site-eztv-hacked-tv-shows-replaced-with-windows-malware/
+// Source: https://torrentfreak.com/malware-torrents-from-eztv-hack-spread-to-the-pirate-bay/
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 96 hours
+| WHERE process.executable LIKE """*\\Downloads\\*""" OR process.executable LIKE """*\\AppData\\Local\\Temp\\*"""
+| WHERE process.name LIKE "*.exe"
+| WHERE process.parent.name IN ("explorer.exe", "7zFM.exe", "WinRAR.exe", "qbittorrent.exe", "uTorrent.exe", "BitTorrent.exe")
+| WHERE process.executable RLIKE ".*(S[0-9]{2}E[0-9]{2}|720p|1080p|HDTV|WEB-DL|EZTV).*"
+| STATS events = COUNT(), paths = VALUES(process.executable) BY host.name, user.name, process.parent.name, process.name
+| SORT events DESC
+| LIMIT 100

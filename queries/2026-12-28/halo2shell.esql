@@ -1,0 +1,17 @@
+// Hunt: Halo2Shell
+// Date: 2026-12-28
+// ATT&CK: T1190, T1098, T1059.003, T1059.001, T1134.001, T1070.004
+// Source: https://www.huntress.com/blog/halo2shell-halopsa
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 72 hours
+| WHERE (
+    (process.parent.name IN ("w3wp.exe", "wkhtmltoimage.exe") AND process.name IN ("wkhtmltoimage.exe", "cmd.exe", "powershell.exe", "pwsh.exe"))
+    OR process.command_line LIKE """*Attachments\\SentItems*r-*.ps1*"""
+    OR (process.name LIKE "h-*.exe" AND process.command_line LIKE "*--reverse*")
+  )
+| STATS events = COUNT(), cmds = VALUES(process.command_line) BY host.name, user.name, process.parent.name, process.name
+| SORT events DESC
+| LIMIT 100

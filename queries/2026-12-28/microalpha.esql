@@ -1,0 +1,18 @@
+// Hunt: MicroAlpha
+// Date: 2026-12-28
+// ATT&CK: T1204.002, T1685, T1553.005, T1059.001, T1071.001
+// Source: https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*, logs-endpoint.events.network-*, logs-dns-*
+| WHERE @timestamp >= NOW() - 7 days
+| WHERE process.executable LIKE """*\\Microsoft\\DeviceSync\\*"""
+   OR file.path LIKE """*\\Microsoft\\DeviceSync\\*"""
+   OR process.name IN ("DeviceSyncHost.exe", "DeviceSyncLoader.exe", "SmallPDF-Setup.exe")
+   OR process.command_line LIKE "*elevate.ps1*"
+   OR destination.ip == "145.63.131.161"
+   OR dns.question.name LIKE "*microalpha.top*"
+| STATS events = COUNT(), procs = VALUES(process.name), files = VALUES(file.path), dsts = VALUES(destination.ip) BY host.name, user.name
+| SORT events DESC
+| LIMIT 100

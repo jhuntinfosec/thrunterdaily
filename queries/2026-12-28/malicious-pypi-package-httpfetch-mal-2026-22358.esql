@@ -1,0 +1,16 @@
+// Hunt: Malicious PyPI package httpfetch (MAL-2026-22358)
+// Date: 2026-12-28
+// ATT&CK: T1195.002, T1055, T1547.001, T1053.005
+// Source: https://corgea.com/advisories/malware/MAL-2026-22358
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*, logs-endpoint.events.registry-*
+| WHERE @timestamp >= NOW() - 72 hours
+| WHERE process.command_line LIKE "*-m httpfetch*"
+   OR file.name == "_runtime.cp315-win_amd64.pyd"
+   OR file.path LIKE """*\\site-packages\\httpfetch\\*"""
+   OR (registry.path LIKE """*\\CurrentVersion\\Run*""" AND registry.data.strings LIKE "*httpfetch*")
+| STATS events = COUNT(), cmds = VALUES(process.command_line), files = VALUES(file.path) BY host.name, user.name
+| SORT events DESC
+| LIMIT 100

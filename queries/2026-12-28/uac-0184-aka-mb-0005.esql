@@ -1,0 +1,28 @@
+// Hunt: UAC-0184 (aka MB-0005)
+// Date: 2026-12-28
+// ATT&CK: T1566.001, T1204.002, T1059.001, T1574.001, T1016.002, T1010, T1071.001
+// Source: https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*, logs-endpoint.events.library-*, logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 7 days
+| WHERE (
+    (process.parent.name == "explorer.exe" AND process.name IN ("powershell.exe", "pwsh.exe") AND process.command_line LIKE "*TcpClient*" AND process.command_line LIKE "*InvokeScript*")
+    OR process.executable LIKE """*\\assembly_debug\\*"""
+    OR process.name IN ("Razor-Driv.exe", "ParallelAnch.exe", "AdaptiveExplor128.exe")
+    OR process.hash.sha256 IN (
+      "d1e732a527af89acfd86a7ed5c6599816e7a11a711a1273bf330f3e7ac42fb11",
+      "2f51759a23a88d9b9d836390207747d3caf79a18883db81f6d33086fb6104c6e"
+    )
+    OR file.hash.sha256 IN (
+      "d1e732a527af89acfd86a7ed5c6599816e7a11a711a1273bf330f3e7ac42fb11",
+      "2f51759a23a88d9b9d836390207747d3caf79a18883db81f6d33086fb6104c6e",
+      "808de8f756b8370aefaba79d456b063636543f78ad5641844e96e16739cb73ba"
+    )
+    OR dll.hash.sha256 == "808de8f756b8370aefaba79d456b063636543f78ad5641844e96e16739cb73ba"
+    OR destination.ip IN ("5.253.57.231", "185.207.14.33")
+  )
+| STATS events = COUNT(), cmds = VALUES(process.command_line), dsts = VALUES(destination.ip) BY host.name, user.name, process.name
+| SORT events DESC
+| LIMIT 100

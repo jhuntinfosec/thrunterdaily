@@ -1,0 +1,29 @@
+// Hunt: Open Mercato CI compromise
+// Date: 2026-12-28
+// ATT&CK: T1078, T1195.002, T1552.001, T1528
+// Source: https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm
+// Source: https://www.openmercato.com/blog-posts/open-mercato-security-update-2026-12-27
+// Briefing: hunting/2026-12-28.md
+// Starting point: tune before use.
+
+FROM logs-github.audit-*, logs-aws.cloudtrail-*
+| WHERE @timestamp >= NOW() - 72 hours
+| WHERE (
+    event.action IN ("workflows.created_workflow_run", "git.push", "pull_request.create")
+    AND (
+      message LIKE "*ci-metrics.yml*"
+      OR message LIKE "*ci-runner-check.yml*"
+      OR message LIKE "*diag-lite*"
+    )
+  )
+  OR (
+    event.action == "AssumeRoleWithWebIdentity"
+    AND (
+      aws.cloudtrail.request_parameters LIKE "*ci-runner-check-*"
+      OR aws.cloudtrail.request_parameters LIKE "*ci-check-*"
+      OR event.outcome == "failure"
+    )
+  )
+| STATS events = COUNT(), actions = VALUES(event.action), outcomes = VALUES(event.outcome) BY user.name, source.ip, cloud.account.id
+| SORT events DESC
+| LIMIT 100

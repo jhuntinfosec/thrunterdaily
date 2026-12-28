@@ -1,0 +1,45 @@
+type,value,context,briefing,source_url
+ip,5[.]253[.]57[.]231,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+ip,185[.]207[.]14[.]33,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxps://5[.]253[.]57[.]231:443/gate,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxps://185[.]207[.]14[.]33:443/gate,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://5[.]253[.]57[.]231/kr4gg22/tambourinetransit.ps1,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://5[.]253[.]57[.]231/kr4gg22/volatilityenthusiasm.ps1,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://5[.]253[.]57[.]231/kr4gg22/hydrolyzecontinent.ps1,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://5[.]253[.]57[.]231/kr4gg22Qt6PrintSupport.zip,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://185[.]207[.]14[.]33/Ch1tK41gs/pointlessrejoice.ps1,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://185[.]207[.]14[.]33/Ch1tK41gs/story-tellingmisreading.ps1,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+url,hxxp://185[.]207[.]14[.]33/Ch1tK41gshfgdfg.zip,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+sha256,d1e732a527af89acfd86a7ed5c6599816e7a11a711a1273bf330f3e7ac42fb11,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+sha256,2f51759a23a88d9b9d836390207747d3caf79a18883db81f6d33086fb6104c6e,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+sha256,808de8f756b8370aefaba79d456b063636543f78ad5641844e96e16739cb73ba,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+sha256,0bce48fe58068db48f144067cb24e6cd5a393858d54ea83112ceb4eadd740f02,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+sha256,08892a44e1536b9a094cbaa95c0b6084ee1bca87b561fb9e6c238aa3f7ed2386,UAC-0184 (aka MB-0005),hunting/2026-12-28.md,https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/
+ip,145[.]63[.]131[.]161:8090,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+domain,microalpha[.]top,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+ip,145[.]63[.]131[.]161,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+sha256,5e8064f558c1d23fef841ffe81dfa2adcd7c59637487a44a4708be2ee2fb04cd,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+sha256,cf17d040b3ae464a3b18bee01673ab80f55c40f320684323f95a732a505709f0,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+sha256,79dd06e97ce05ee24332ddca12177e1c35d37216aa6b72b561272ed64a98fc31,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+sha256,f0eb2d1c07948fa25352079d5e98fb18846724dc7972b0a53a7c9c3122d372fc,MicroAlpha,hunting/2026-12-28.md,https://viriback.com/microalpha-a-red-team-c2-panel-serving-fake-smallpdf-malware/
+ip,154[.]36[.]165[.]45,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,dragoonxx[.]top,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,64[.]83[.]25[.]179,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,50[.]114[.]59[.]16,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,192[.]241[.]169[.]77,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,136[.]0[.]246[.]91,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,176[.]122[.]158[.]82,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,103[.]214[.]172[.]14,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,admin[.]dragoonxx[.]top,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,www[.]dragoonxx[.]top,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,kill[.]jdshopvs[.]vip,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,fc85[.]top,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,fc65[.]top,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,hvw15ato[.]icu,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+domain,wstgfbzz[.]com,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+sha256,9bff9124848050190df5f800234ff8a5d5e24296e90f08c9d643265657876da4,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+sha256,cc95f500e42e0d859cfc45c08c95612867bf4e2cb079e894b3eb3a4aac4fbcaa,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+sha256,23180ae57408c4264606906ff1a4bf41c25fef31369daae62be24383f132d0e6,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+sha256,986eecafa978036eb836f9e1845c1bde615cc9098c5518b55dc325f9c64e09c0,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+sha256,763ccad4af3fad579cbfe06e7d3bd2cf3fcaedca943d72f471f24cad3487e5b7,"DarkSword-derived ""LightSaber"" iOS exploitation cluster spans 7 servers and 32",hunting/2026-12-28.md,https://x.com/Malwarehunterr/status/2137254663418466745
+ip,0[.]0[.]0[.]0,Malicious PyPI package httpfetch (MAL-2026-22358),hunting/2026-12-28.md,https://corgea.com/advisories/malware/MAL-2026-22358
