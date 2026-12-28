@@ -3,15 +3,15 @@ layout: layouts/base.njk
 title: Threat Intelligence Explorer
 nav: entities
 permalink: /entities/
-description: Search source-backed threat actor, malware and CVE mentions in published briefings.
+description: Search source-backed threat actor, malware and tool/kit mentions in published briefings.
 ---
 <link rel="stylesheet" href="/css/entities.css">
 <section class="archive entity-explorer" data-entity-explorer>
   <header class="archive-header">
     <h1>Threat Intelligence Explorer</h1>
-    <p>Find entities mentioned in published Intel and Hunting briefings.</p>
+    <p>Explore threat actors, malware, and tools or kits mentioned in published Intel and Hunting briefings.</p>
   </header>
-  <p class="entity-note">CVE identifiers are indexed from visible briefing text. Threat actor and malware entries are a small, manually reviewed set, not an exhaustive historical index. Dates are archive publication dates, not activity dates. Date filters select entities with an actual mention in the selected period; each row still shows its full-archive briefing count and first/last appearance. Mentions and cited campaign hunts do not establish ownership, attribution, or detection coverage.</p>
+  <p class="entity-note">Entries are source-backed historical mentions, not an exhaustive index or a count of distinct adversaries. Vendor labels with uncertain overlap remain separate. Dual-use tools are not necessarily malicious. Campaign and vulnerability names remain in the original briefings, not this entity index. Dates are archive publication dates, not activity dates. Date filters select entities with an actual mention in the selected period; each row still shows its full-archive briefing count and first/last appearance. Mentions and cited campaign hunts do not establish ownership, attribution, or detection coverage.</p>
   {% if entityExplorer.unresolved.length or entityExplorer.ambiguous.length %}
   <details class="entity-note">
     <summary>{{ entityExplorer.unresolved.length }} unresolved annotations; {{ entityExplorer.ambiguous.length }} ambiguous names</summary>
@@ -19,11 +19,11 @@ description: Search source-backed threat actor, malware and CVE mentions in publ
     {% if entityExplorer.ambiguous.length %}<p>Names shared by separate entities: {{ entityExplorer.ambiguous | join(', ') | escape }}. Entities remain distinct.</p>{% endif %}
   </details>
   {% else %}
-  <p class="entity-note">No unresolved checked-in annotations or ambiguous names in this build. Unreviewed historical actor/malware mentions are not counted.</p>
+  <p class="entity-note">No unresolved checked-in annotations or ambiguous names in this build. Unreviewed historical mentions are not counted.</p>
   {% endif %}
   <form class="entity-filter" data-entity-filters hidden>
-    <label for="entity-search">Search name, alias or CVE<input id="entity-search" data-entity-search type="search" autocomplete="off" placeholder="e.g. Hidden Cobra"></label>
-    <label for="entity-type">Type<select id="entity-type" data-entity-type><option value="">All types</option><option value="actor">Threat actor</option><option value="malware">Malware</option><option value="cve">CVE</option></select></label>
+    <label for="entity-search">Search name or alias<input id="entity-search" data-entity-search type="search" autocomplete="off" placeholder="e.g. Hidden Cobra"></label>
+    <label for="entity-type">Type<select id="entity-type" data-entity-type><option value="">All types</option><option value="actor">Threat actor</option><option value="malware">Malware</option><option value="tool">Tool / kit</option></select></label>
     <label for="entity-from">Mention from<input id="entity-from" data-entity-from type="date"></label>
     <label for="entity-to">Mention through<input id="entity-to" data-entity-to type="date"></label>
     <button type="reset">Reset filters</button>

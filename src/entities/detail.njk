@@ -18,7 +18,7 @@ eleventyComputed:
     <h1>{{ entity.name | escape }}</h1>
     <p>{{ entity.count }} {{ 'briefing' if entity.count == 1 else 'briefings' }} · Archive mentions {{ entity.first }}{% if entity.first != entity.last %} through {{ entity.last }}{% endif %}</p>
   </header>
-  <p class="entity-note">Publication mentions only. {% if entity.type == 'cve' %}Exact CVE identifiers in visible text; article links near a mention are contextual, not confirmed vulnerability references.{% else %}Manually reviewed subset; other historical mentions may be missing. Campaign-level mappings and hunts are contextual references, not blanket entity attribution or detection coverage.{% endif %}</p>
+  <p class="entity-note">Publication mentions only. Manually reviewed subset; other historical mentions may be missing. Campaign-level mappings and hunts are contextual references, not blanket entity attribution or detection coverage.</p>
   {% if entity.nameAmbiguous %}<p class="entity-note">This name is shared by distinct indexed entities. No automatic alias merging or attribution was performed.</p>{% endif %}
   {% if entity.aliases.length %}
   <h2>Documented aliases</h2>
