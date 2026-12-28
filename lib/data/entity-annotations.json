@@ -200,7 +200,7 @@
     "id": "helix",
     "name": "Helix",
     "mentions": [
-      {"briefing":"hunting/2026-11-25.md","evidence":"Com-affiliated vishing clusters: Bling Libra (ShinyHunters), CL-CRI-1264 \"Vortex\", CL-CRI-1274 \"Cinder\", CL-CRI-1192 \"Helix\"/UNC6671 and others","sources":["https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html","https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"],"heading":"Com-affiliated vishing clusters: Bling Libra (ShinyHunters), CL-CRI-1264 \"Vortex\", CL-CRI-1274 \"Cinder\", CL-CRI-1192 \"Helix\"/UNC6671 and others","aliases":["CL-CRI-1192","UNC6671"]}
+      {"briefing":"hunting/2026-11-25.md","evidence":"Com-affiliated vishing clusters: Bling Libra (ShinyHunters), CL-CRI-1264 \"Vortex\", CL-CRI-1274 \"Cinder\", CL-CRI-1192 \"Helix\"/UNC6671 and others","sources":["https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html","https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"],"heading":"Com-affiliated vishing clusters: Bling Libra (ShinyHunters), CL-CRI-1264 \"Vortex\", CL-CRI-1274 \"Cinder\", CL-CRI-1192 \"Helix\"/UNC6671 and others","aliases":["CL-CRI-1192"]}
     ]
   },
   {
@@ -689,6 +689,14 @@
       {"briefing":"intel/2026-12-11.md","evidence":"CrowdStrike says VAPOR PANDA's ARTEX campaign has now targeted about 290 organizations in nearly 60 countries, with 357,953 LLM calls across 9,068 agent sessions. In one case, a single 11-minute spray locked 129 of 135 accounts (CrowdStrike: VAPOR PANDA).","sources":["https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"]},
       {"briefing":"hunting/2026-12-15.md","evidence":"VAPOR PANDA's ARTEX campaign: about 290 organizations, 357,953 LLM calls, and two new implants, Pressgang (Linux) and Graphode (OneDrive/Graph C2) (CrowdStrike Dec 10; amplified by Hunt.io Dec 14; new to the hunting briefing; intel covered it Dec 11)","sources":["https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/","https://x.com/Huntio/status/2132508309940801835"],"heading":"VAPOR PANDA's ARTEX campaign: about 290 organizations, 357,953 LLM calls, and two new implants, Pressgang (Linux) and Graphode (OneDrive/Graph C2) (CrowdStrike Dec 10; amplified by Hunt.io Dec 14; new to the hunting briefing; intel covered it Dec 11)"},
       {"briefing":"hunting/2026-12-22.md","evidence":"O-UNC-103 (Okta cluster, assessed as PRC-aligned; TTP and infrastructure overlaps with CrowdStrike's VAPOR PANDA): ARTEX agents use stolen privileged tokens against US chipmakers, federal regulators and US/UK media (Okta Threat Intelligence, Dec 17; BleepingComputer, Dec 21)","sources":["https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/","https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"],"heading":"O-UNC-103 (Okta cluster, assessed as PRC-aligned; TTP and infrastructure overlaps with CrowdStrike's VAPOR PANDA): ARTEX agents use stolen privileged tokens against US chipmakers, federal regulators and US/UK media (Okta Threat Intelligence, Dec 17; BleepingComputer, Dec 21)"}
+    ]
+  },
+  {
+    "type": "actor",
+    "id": "unc6671",
+    "name": "UNC6671",
+    "mentions": [
+      {"briefing":"hunting/2026-11-25.md","evidence":"Com-affiliated vishing clusters: Bling Libra (ShinyHunters), CL-CRI-1264 \"Vortex\", CL-CRI-1274 \"Cinder\", CL-CRI-1192 \"Helix\"/UNC6671 and others","sources":["https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html","https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"],"heading":"Com-affiliated vishing clusters: Bling Libra (ShinyHunters), CL-CRI-1264 \"Vortex\", CL-CRI-1274 \"Cinder\", CL-CRI-1192 \"Helix\"/UNC6671 and others"}
     ]
   },
   {
@@ -2562,6 +2570,14 @@
     "name": "RAT Studio",
     "mentions": [
       {"briefing":"hunting/2026-12-15.md","evidence":"RAT Studio builder and C2 panel in an open directory (@Yusufcancakiir via Hunt.io, Dec 13): more than 5,900 files, including source code and documentation for a","sources":["https://x.com/Yusufcancakiir/status/2132064953855066585","https://x.com/Yusufcancakiir/status/2132064956744929783"]}
+    ]
+  },
+  {
+    "type": "tool",
+    "id": "redamon",
+    "name": "RedAmon",
+    "mentions": [
+      {"briefing":"hunting/2026-12-23.md","evidence":"Agentic Offensive Framework Probe Marker in Web Request (query/KQL): \"Detects web requests whose URL carries a marker string that an agentic offensive framework sends by default. HexStrike, RedAmon, and BugTraceAI use fixed payload markers to confirm cross-site scripting, CyberStrikeAI sends an operating system probe through its webshell, and ARTEX requests placeholder object names when it tests storage access. The markers are hard-coded in the published source code, so a match identifies the framework even when the user agent is an ordinary client.\" elastic/detection-rules: commit 5a9074b | rule file","sources":["https://github.com/elastic/detection-rules/blob/5a9074b8d2efefff8203686d58687460509ea5f0/rules/cross-platform/reconnaissance_agentic_framework_probe_marker_in_web_request.toml","https://github.com/elastic/detection-rules/commit/5a9074b8d2efefff8203686d58687460509ea5f0"]}
     ]
   },
   {

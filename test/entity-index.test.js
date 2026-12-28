@@ -125,6 +125,12 @@ test("checked-in annotation seed remains reviewable against the exact published 
   assert.ok(get("actor","plume-castle").aliases.some(a => a.name === "UNC6851"));
   assert.ok(!get("actor","plume-castle").aliases.some(a => a.name === "Storm-2562"));
   assert.ok(!get("actor","vapor-panda").aliases.some(a => a.name === "O-UNC-103"));
+  // GTIG's UNC6671 spans several extortion brands, not an exact Helix alias.
+  assert.ok(get("actor","helix").aliases.some(a => a.name === "CL-CRI-1192"));
+  assert.ok(!get("actor","helix").aliases.some(a => a.name === "UNC6671"));
+  assert.ok(get("actor","unc6671"));
+  assert.ok(get("tool","redamon").appearances.some(a => a.date === "2026-12-23"));
+
   assert.ok(index.entities.every(e => !["operation-shadowcloud","contagious-interview","trojanpony","cve-2026-142748"].includes(e.id)));
   assert.ok(get("actor","rhysida").nameAmbiguous && get("malware","rhysida").nameAmbiguous);
   assert.ok(matchesEntity({type:"tool",search:"hostile harbor",dates:[DATE]},{type:"tool",search:"harbor"}));
