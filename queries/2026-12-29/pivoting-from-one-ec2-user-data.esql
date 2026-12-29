@@ -1,0 +1,14 @@
+// Hunt: pivoting from one EC2 user-data enumerator to a three-host CyberStrikeAI, ARTEX and PentAGI cluster
+// Date: 2026-12-29
+// ATT&CK: T1580, T1552.005, T1588.002, T1583.003
+// Source: https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-aws.cloudtrail-*
+| WHERE @timestamp >= NOW() - 30 days
+  AND event.provider == "ec2.amazonaws.com" AND event.action == "DescribeInstanceAttribute"
+  AND aws.cloudtrail.request_parameters LIKE "*userData*"
+| STATS calls = COUNT(*), distinct_requests = COUNT_DISTINCT(aws.cloudtrail.request_parameters), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), uas = VALUES(user_agent.original) BY aws.cloudtrail.user_identity.arn, source.ip
+| WHERE calls >= 5
+| SORT calls DESC

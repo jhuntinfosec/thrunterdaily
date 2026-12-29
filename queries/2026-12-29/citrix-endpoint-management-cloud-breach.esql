@@ -1,0 +1,13 @@
+// Hunt: Citrix Endpoint Management cloud breach
+// Date: 2026-12-29
+// ATT&CK: T1190, T1552, T1078, T1530
+// Source: https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-system.security-*
+| WHERE @timestamp >= "2026-12-24T00:00:00Z"
+  AND event.code IN ("4624", "4625", "4768", "4771", "4776")
+  AND user.name IN ("svc-cem-ldap", "svc-cem-gateway")
+| STATS attempts = COUNT(*), outcomes = VALUES(event.outcome), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY user.name, source.ip, event.code
+| SORT last_seen DESC

@@ -1,0 +1,20 @@
+// Hunt: Rogue RMM clients as RATs
+// Date: 2026-12-29
+// ATT&CK: T1189, T1574.001, T1219, T1036.005, T1685, T1053.005, T1547.001, T1496, T1505.003
+// Source: https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 90 days
+  AND (
+    process.hash.sha256 IN ("f0b332ed4ff4f4dde04cf7463b6aba23d8cd3198bd763a627c5c196c2d775760", "c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9", "c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c", "4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f", "8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3")
+    OR file.hash.sha256 IN ("1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac", "415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4", "530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927", "c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7", "a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958")
+    OR dll.hash.sha256 IN ("c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7", "a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958")
+    OR (process.name LIKE "ScreenConnect*" AND process.executable LIKE "*Microsoft Visual C++ 20*")
+    OR (process.name == "SqlSetupBootstrapper.exe" AND process.executable NOT LIKE "*Microsoft SQL Server*")
+    OR process.command_line LIKE "*MS_DefOff*"
+    OR registry.path LIKE "*CurrentVersion*Run*WindowsCacheManager*"
+  )
+| KEEP @timestamp, host.name, user.name, event.category, process.name, process.executable, process.command_line, process.parent.name, file.path, registry.path
+| SORT @timestamp DESC

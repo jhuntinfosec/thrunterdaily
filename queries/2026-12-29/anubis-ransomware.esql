@@ -1,0 +1,13 @@
+// Hunt: Anubis ransomware
+// Date: 2026-12-29
+// ATT&CK: T1657
+// Source: https://therecord.media/france-cyberattack-ransomware-anubis
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start"
+  AND (process.name IN ("rclone.exe", "MEGAsync.exe", "MEGAcmdShell.exe", "WinSCP.exe", "restic.exe", "FileZilla.exe")
+       OR process.command_line RLIKE ".*(copy|sync|move) .*(mega|s3|sftp|ftp|webdav).*")
+| STATS runs = COUNT(*), cmds = VALUES(process.command_line), first_seen = MIN(@timestamp) BY host.name, user.name, process.name
+| SORT runs DESC

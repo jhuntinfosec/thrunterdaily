@@ -1,0 +1,17 @@
+// Hunt: PaperCut NG/MF fixes ship for the AI-assisted attack chain; seven CVEs and new compromise indicators
+// Date: 2026-12-29
+// ATT&CK: T1190, T1136.001, T1505, T1070
+// Source: https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+  AND (
+    destination.ip == TO_IP("89.124.117.240")
+    OR message LIKE """*created a new scan action: "Scan to Archive"*"""
+    OR message LIKE "*pcsite.local*"
+    OR message LIKE "*New internal user account created via card self-registration*"
+  )
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), samples = VALUES(message) BY host.name, event.dataset
+| SORT last_seen DESC

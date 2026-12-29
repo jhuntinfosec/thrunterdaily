@@ -1,0 +1,17 @@
+// Hunt: Rogue RMM clients as RATs
+// Date: 2026-12-29
+// ATT&CK: T1189, T1574.001, T1219, T1036.005, T1685, T1053.005, T1547.001, T1496, T1505.003
+// Source: https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 90 days
+  AND (
+    dns.question.name IN ("442.open-fast-ports.com", "442.fast-ports.com", "442.bot-ports.com", "support.open-port-online.xyz", "open.open-port-online.xyz", "support.open-port-vpn.top", "open2.trusts-vpns.top", "safe.trusts-vpns.top", "update.tap-vpns.top", "enter.fast-ports.com", "enter.open-fast-ports.com", "dl.services-manager.org", "dl.ddu.software", "3-shared-ai.theworkpc.com", "updateblocker.org", "updateblocker.io", "downloadputty.net", "downloadputty.io", "download-putty.org", "forticlient.io", "crystal-diskinfo.net", "occt.dev", "hibit-uninstaller.com", "winmerge.io", "ventoy.io", "cpuz.online")
+    OR destination.ip IN (TO_IP("145.79.140.47"), TO_IP("51.146.240.110"), TO_IP("62.171.140.208"), TO_IP("192.142.52.64"))
+    OR source.ip == TO_IP("58.187.49.229") OR destination.ip == TO_IP("58.187.49.229")
+    OR user_agent.original == "MinerClient/1.0"
+  )
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), domains = VALUES(dns.question.name), dst = VALUES(destination.ip) BY host.name, event.dataset
+| SORT last_seen DESC

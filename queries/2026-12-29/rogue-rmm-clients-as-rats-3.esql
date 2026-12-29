@@ -1,0 +1,13 @@
+// Hunt: Rogue RMM clients as RATs
+// Date: 2026-12-29
+// ATT&CK: T1189, T1574.001, T1219, T1036.005, T1685, T1053.005, T1547.001, T1496, T1505.003
+// Source: https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 120 days AND event.type == "start"
+  AND process.parent.name == "w3wp.exe"
+  AND process.name IN ("AnyDesk.exe", "ScreenConnect.ClientSetup.exe", "curl.exe", "sqlcmd.exe", "msiexec.exe")
+| STATS execs = COUNT(*), cmds = VALUES(process.command_line), first_seen = MIN(@timestamp) BY host.name, user.name, process.name
+| SORT first_seen DESC

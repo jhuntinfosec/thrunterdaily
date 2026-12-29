@@ -12,7 +12,8 @@
     "id": "anubis",
     "name": "Anubis",
     "mentions": [
-      {"briefing":"intel/2026-12-28.md","evidence":"after the Anubis ransomware group claimed it","sources":["https://therecord.media/france-cyberattack-ransomware-anubis"]}
+      {"briefing":"intel/2026-12-28.md","evidence":"after the Anubis ransomware group claimed it","sources":["https://therecord.media/france-cyberattack-ransomware-anubis"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"confirmed a cyberattack after Anubis claimed it","sources":["https://therecord.media/france-cyberattack-ransomware-anubis"],"heading":"Anubis ransomware: claims ~1 TB stolen from Paris law firm DVMB and set a Dec 29 leak deadline; firm warns of partner-impersonation emails (The Record, Dec 28)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1657 (Financial Theft / extortion, based on Anubis's claimed data theft and threatened leak)","techniques":["T1657"]}
     ]
   },
   {
@@ -89,7 +90,8 @@
     "id": "caravancrawler",
     "name": "CaravanCrawler",
     "mentions": [
-      {"briefing":"intel/2026-12-28.md","evidence":"Group-IB analyzed an exposed operator server behind \"CaravanCrawler,\" whose AI agents surveyed all 224 IPv4 prefixes announced for Uzbekistan","sources":["https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"]}
+      {"briefing":"intel/2026-12-28.md","evidence":"Group-IB analyzed an exposed operator server behind \"CaravanCrawler,\" whose AI agents surveyed all 224 IPv4 prefixes announced for Uzbekistan","sources":["https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"Group-IB tracks the operator as CaravanCrawler","sources":["https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"],"heading":"CaravanCrawler: a PentestCode agent swarm surveyed all of Uzbekistan's IPv4 space in 16 hours and logged access to 37 systems (Group-IB, Dec 28)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1595.002 (Vulnerability Scanning), T1190 (Exploit Public-Facing Application), T1078.001 (Default Accounts), T1110.004 (Credential Stuffing), T1588.005 (Exploits)","techniques":["T1595.002","T1190","T1078.001","T1110.004","T1588.005"]}
     ]
   },
   {
@@ -508,6 +510,14 @@
     "name": "SnowSoul",
     "mentions": [
       {"briefing":"hunting/2026-12-03.md","evidence":"SnowSoul / QingLong / United Legion: one low-ask extortion operation, four locker implementations","sources":["https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/"],"heading":"SnowSoul / QingLong / United Legion: one low-ask extortion operation, four locker implementations","aliases":["QingLong","United Legion"]}
+    ]
+  },
+  {
+    "type": "actor",
+    "id": "sphinx",
+    "name": "Sphinx",
+    "mentions": [
+      {"briefing":"hunting/2026-12-29.md","evidence":"linked by researchers to the earlier Sphinx operation","sources":["https://therecord.media/france-cyberattack-ransomware-anubis"],"heading":"Anubis ransomware: claims ~1 TB stolen from Paris law firm DVMB and set a Dec 29 leak deadline; firm warns of partner-impersonation emails (The Record, Dec 28)","hunt":true}
     ]
   },
   {
@@ -947,6 +957,7 @@
     "id": "digger",
     "name": "Digger",
     "mentions": [
+      {"briefing":"hunting/2026-12-29.md","evidence":"launches Digger, a previously unknown mining RAT","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"],"heading":"Rogue RMM clients as RATs: CL-CRI-1313 fake-download sites install disguised ScreenConnect and the new Digger mining RAT; CL-UNK-1332 plants AnyDesk from an IIS web shell (Unit 42, Dec 28)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1189 (Drive-by Compromise), T1574.001 (DLL), T1219 (Remote Access Software), T1036.005 (Match Legitimate Name or Location), T1685 (Disable or Modify Tools), T1053.005 (Scheduled Task), T1547.001 (Registry Run Keys), T1496 (Resource Hijacking), T1505.003 (Web Shell)","techniques":["T1189","T1574.001","T1219","T1036.005","T1685","T1053.005","T1547.001","T1496","T1505.003"]},
       {"briefing":"intel/2026-12-29.md","evidence":"install a rogue RMM client to deploy Digger, a previously unknown RAT","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"]}
     ]
   },
@@ -1700,10 +1711,11 @@
     "id": "remusstealer",
     "name": "RemusStealer",
     "mentions": [
-      {"briefing":"intel/2026-12-23.md","evidence":"Update: Unit 42 tied the fake-fix replies on GitHub bug reports (covered Dec 21) to RemusStealer, counting 516 automated replies across 386 repos from 85 accounts on Dec 19, with stagers that swap in a benign decoy after a short window (Unit 42: RemusStealer ClickFix, X: @Unit42_Intel on RemusStealer).","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt","https://x.com/Unit42_Intel/status/2135573117837652137"]},
-      {"briefing":"intel/2026-12-24.md","evidence":"Unit 42 tracked a ClickFix wave (Nov 24–Dec 10) in which dual reflective .NET loaders inject parallel Donut payloads into two Taskmgr.exe processes that contact RemusStealer and Vidar-class C2s (Unit 42: ClickFix dual loaders).","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-ClickFix-wave-uses-dual-loaders.txt"]},
       {"briefing":"hunting/2026-12-23.md","evidence":"RemusStealer ClickFix waves: syslog[.]sbs, syslab[.]sbs, syscore[.]sbs, winsys[.]sbs, wincache[.]sbs, syscache[.]sbs; 135[.]126[.]63[.]96; 217[.]60[.]183[.]125; debugfix[.]onl, lemon8[.]tattoo, cherry7[.]tattoo, s0ap[.]wiki, bew0lkt[.]wiki, lloomify[.]com, licrafta[.]com. Source: Unit 42","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt"]},
-      {"briefing":"hunting/2026-12-24.md","evidence":"ClickFix wave with dual reflective .NET loaders: two parallel Donut implants injected into separate Taskmgr.exe processes, reaching RemusStealer and Vidar-class C2 (Unit 42, Dec 23)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-ClickFix-wave-uses-dual-loaders.txt","https://x.com/Unit42_Intel/status/2135873848562082252"],"heading":"ClickFix wave with dual reflective .NET loaders: two parallel Donut implants injected into separate Taskmgr.exe processes, reaching RemusStealer and Vidar-class C2 (Unit 42, Dec 23)","hunt":true}
+      {"briefing":"intel/2026-12-23.md","evidence":"Update: Unit 42 tied the fake-fix replies on GitHub bug reports (covered Dec 21) to RemusStealer, counting 516 automated replies across 386 repos from 85 accounts on Dec 19, with stagers that swap in a benign decoy after a short window (Unit 42: RemusStealer ClickFix, X: @Unit42_Intel on RemusStealer).","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-%28Tuesday%29-Remus-Stealer-Activity.txt","https://x.com/Unit42_Intel/status/2135573117837652137"]},
+      {"briefing":"hunting/2026-12-24.md","evidence":"ClickFix wave with dual reflective .NET loaders: two parallel Donut implants injected into separate Taskmgr.exe processes, reaching RemusStealer and Vidar-class C2 (Unit 42, Dec 23)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-ClickFix-wave-uses-dual-loaders.txt","https://x.com/Unit42_Intel/status/2135873848562082252"],"heading":"ClickFix wave with dual reflective .NET loaders: two parallel Donut implants injected into separate Taskmgr.exe processes, reaching RemusStealer and Vidar-class C2 (Unit 42, Dec 23)","hunt":true},
+      {"briefing":"intel/2026-12-24.md","evidence":"Unit 42 tracked a ClickFix wave (Nov 24–Dec 10) in which dual reflective .NET loaders inject parallel Donut payloads into two Taskmgr.exe processes that contact RemusStealer and Vidar-class C2s (Unit 42: ClickFix dual loaders).","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-ClickFix-wave-uses-dual-loaders.txt"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"RemusStealer C2 domains","sources":["https://x.com/FABO97662188/status/2137607577697706350"]}
     ]
   },
   {
@@ -2108,6 +2120,14 @@
   },
   {
     "type": "tool",
+    "id": "anydesk",
+    "name": "AnyDesk",
+    "mentions": [
+      {"briefing":"hunting/2026-12-29.md","evidence":"w3wp.exe installed AnyDesk and curl.exe","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"],"heading":"Rogue RMM clients as RATs: CL-CRI-1313 fake-download sites install disguised ScreenConnect and the new Digger mining RAT; CL-UNK-1332 plants AnyDesk from an IIS web shell (Unit 42, Dec 28)","hunt":true}
+    ]
+  },
+  {
+    "type": "tool",
     "id": "apollo",
     "name": "Apollo",
     "mentions": [
@@ -2153,6 +2173,8 @@
       {"briefing":"hunting/2026-12-25.md","evidence":"Update: ARTEX agents against US government organizations and defense suppliers: fake Air Force colonel registration on a DoD DevSecOps platform, rogue admin accounts, and NemesIIS-linked persistence (SOCRadar, Dec 23; The Register, Dec 24)","sources":["https://socradar.io/research/artex-agents-us-government-networks/","https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429"],"heading":"Update: ARTEX agents against US government organizations and defense suppliers: fake Air Force colonel registration on a DoD DevSecOps platform, rogue admin accounts, and NemesIIS-linked persistence (SOCRadar, Dec 23; The Register, Dec 24)","hunt":true},
       {"briefing":"intel/2026-12-28.md","evidence":"was carried out with ARTEX, an AI-enabled hacking tool","sources":["https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"]},
       {"briefing":"intel/2026-12-28.md","evidence":"particularly the ARTEX agentic offensive framework","sources":["https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"using ARTEX or a modified version","sources":["https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026"],"heading":"Frappe Cloud intrusion: ARTEX-driven agents harvested AI-provider API keys, encryption keys and GitHub tokens from thousands of ERPNext/Frappe sites (Frappe, Dec 28)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1190 (Exploit Public-Facing Application), T1552.001 (Credentials In Files), T1528 (Steal Application Access Token), T1098.001 (Additional Cloud Credentials), T1505 (Server Software Component)","techniques":["T1190","T1552.001","T1528","T1098.001","T1505"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"ARTEX (tcp/8789)","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"],"heading":"Elastic Security Labs: pivoting from one EC2 user-data enumerator to a three-host CyberStrikeAI, ARTEX and PentAGI cluster (Elastic Security Labs, Dec 28)","hunt":true},
       {"briefing":"intel/2026-12-29.md","evidence":"tracks 38 platforms including ARTEX, CyberStrikeAI and PentAGI","sources":["https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/","https://x.com/Unit42_Intel/status/2137581356175532339"]},
       {"briefing":"intel/2026-12-29.md","evidence":"three Hong Kong hosts running CyberStrikeAI, ARTEX and PentAGI","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"]}
     ]
@@ -2260,6 +2282,7 @@
       {"briefing":"intel/2026-12-22.md","evidence":"Update: Building on its Dec 1 CyberStrikeAI intrusion report (covered Dec 2, where web shells hit three peer servers within 13 minutes), Microsoft's Dec 21 post examines what CyberStrikeAI teaches defenders about agentic offensive frameworks (Microsoft: CyberStrikeAI).","sources":["https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"]},
       {"briefing":"hunting/2026-12-23.md","evidence":"Agentic Offensive Framework Artifacts on a Host (eql): \"Detects file names, paths, command-line markers, and persistence names that agentic offensive frameworks leave on a host. ARTEX writes numbered probe files and marker strings to prove write access, CyberStrike and CyberStrikeAI install persistence under fixed names, and Cairn workers write prompts to fixed temporary paths. These names are defaults in the published source code and in public reporting, so a match means the framework ran against or on this host.\" elastic/detection-rules: commit 5a9074b | rule file","sources":["https://github.com/elastic/detection-rules/blob/5a9074b8d2efefff8203686d58687460509ea5f0/rules/cross-platform/execution_agentic_framework_artifacts_on_host.toml","https://github.com/elastic/detection-rules/commit/5a9074b8d2efefff8203686d58687460509ea5f0"]},
       {"briefing":"hunting/2026-12-24.md","evidence":"on hundreds of exposed attacker-controlled servers hosting agentic offensive frameworks (ARTEX, CyberStrikeAI, DeepSeek Harness). It describes coordinator agents delegating to worker agents, agents misunderstanding or fabricating results, deliberate cost saving (one","sources":["https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/","https://x.com/MsftSecIntel/status/2135865580137726251"],"heading":"Microsoft on exposed agentic offensive framework servers (Microsoft Threat Intelligence, Dec 23)"},
+      {"briefing":"hunting/2026-12-29.md","evidence":"served CyberStrikeAI (tcp/8080)","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"],"heading":"Elastic Security Labs: pivoting from one EC2 user-data enumerator to a three-host CyberStrikeAI, ARTEX and PentAGI cluster (Elastic Security Labs, Dec 28)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1580 (Cloud Infrastructure Discovery), T1552.005 (Cloud Instance Metadata API), T1588.002 (Tool), T1583.003 (Virtual Private Server)","techniques":["T1580","T1552.005","T1588.002","T1583.003"]},
       {"briefing":"intel/2026-12-29.md","evidence":"tracks 38 platforms including ARTEX, CyberStrikeAI and PentAGI","sources":["https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/","https://x.com/Unit42_Intel/status/2137581356175532339"]},
       {"briefing":"intel/2026-12-29.md","evidence":"three Hong Kong hosts running CyberStrikeAI, ARTEX and PentAGI","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"]}
     ]
@@ -2355,6 +2378,14 @@
   },
   {
     "type": "tool",
+    "id": "godzilla",
+    "name": "Godzilla",
+    "mentions": [
+      {"briefing":"hunting/2026-12-29.md","evidence":"Godzilla web shells via an unvalidated upload portal","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"],"heading":"Rogue RMM clients as RATs: CL-CRI-1313 fake-download sites install disguised ScreenConnect and the new Digger mining RAT; CL-UNK-1332 plants AnyDesk from an IIS web shell (Unit 42, Dec 28)","hunt":true}
+    ]
+  },
+  {
+    "type": "tool",
     "id": "havoc",
     "name": "Havoc",
     "mentions": [
@@ -2392,6 +2423,14 @@
       {"briefing":"hunting/2026-11-25.md","evidence":"Tooling: A malicious JDBC driver (com.microsoft.sqlserver.jdbc.TlsChannelFix in fake sqljdbc42 JARs) that leads to an Apollo-derived Windows payload, a Poseidon Linux implant, Mythic C2 (SOCKS on :7002), and Net Monitor for Employees Professional used as C2. Also Chisel, Impacket, netexec, Responder, krbrelayx, mitm6, PetitPotam, DonPAPI and o365spray. Exploits for NetScaler (CVE-2025-5777, CVE-2019-19781), FreePBX (CVE-2025-57819), PHP2Shell (CVE-2026-109618/109619), Exchange MRSProxy (CVE-2026-62911), FortiOS LDAP bypass (CVE-2026-22153) and Zerologon. Creates a local admin account named svc_audit.","sources":["https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms"],"heading":"P3. Open directories expose an intrusion crew holding US hospital and manufacturer access (Hunt.io, Nov 25)"},
       {"briefing":"hunting/2026-12-10.md","evidence":"tasks checking whether hosts could reach NetBird and Cloudflare tunnels. The attackers ran Impacket-style remote execution (wmiexec output redirected to \\\\127.0.0.1\\ADMIN$\\__<epoch>, plus smbexec and atexec patterns). They set LocalAccountTokenFilterPolicy=1","sources":["https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/","https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate"],"heading":"Emperador ransomware (Symantec tracks the operators as Imperialis): a financial-services breach in Asia used to pivot into a sister high-tech manufacturer, with a new BYOVD killer, SystemKiller, aimed at 30+ EDR vendors (Symantec, Dec 9)"},
       {"briefing":"hunting/2026-12-16.md","evidence":"operator over WebSocket/TLS. They then used the server's local Administrator hash over NTLM, ran Impacket smbexec (129 polls), switched to WinRM and RDP, wiped PSReadLine history and set DisableAntiSpyware.","sources":["https://www.huntress.com/blog/inside-lorem-ipsum-loader","https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion"],"heading":"Rapid Brigantine (aka Vanilla Tempest, DEV-0832, Vice Society): TerminalFix lure → Lorem Ipsum loader side-loaded by a signed anti-spyware binary → bitmap C2 → registry-hive theft and pass-the-hash (Huntress, Dec 15–16)"}
+    ]
+  },
+  {
+    "type": "tool",
+    "id": "john-the-ripper",
+    "name": "John the Ripper",
+    "mentions": [
+      {"briefing":"hunting/2026-12-29.md","evidence":"SSH/GPG folders, John the Ripper data, nuclei-templates","sources":["https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"],"heading":"CaravanCrawler: a PentestCode agent swarm surveyed all of Uzbekistan's IPv4 space in 16 hours and logged access to 37 systems (Group-IB, Dec 28)","hunt":true}
     ]
   },
   {
@@ -2529,6 +2568,7 @@
       {"briefing":"hunting/2026-11-27.md","evidence":"Germany's BSI: agentic offensive frameworks (ARTEX, CAIRN, PentAGI) now run cheaply on open-weight models","sources":["https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261126_agentische-KI.html"],"heading":"Germany's BSI: agentic offensive frameworks (ARTEX, CAIRN, PentAGI) now run cheaply on open-weight models"},
       {"briefing":"hunting/2026-12-04.md","evidence":"exposed hosts across 60 countries between Nov 16 and Dec 2: ARTEX 2,973, CyberStrikeAI 1,701, PentAGI 593. That includes 1,193 new hosts in 12 days, and 84% were still live on Dec 2. Most ARTEX consoles run unversioned dev or fork builds.","sources":["https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools","https://www.cyjax.com/resources/blog/agentic-ai-offensive-tools-cyjax-finds-4-986-exposed-hosts-across-60-countries"],"heading":"ASD advisory: AI-enabled offensive security tools now drive nation-state and criminal intrusions in Australia; CYJAX counts 4,986 exposed agentic-framework hosts (Dec 3)"},
       {"briefing":"hunting/2026-12-16.md","evidence":"Fingerprinting agentic offensive frameworks on the wire: CyberStrikeAI, PentAGI, BugTraceAI, ARTEX and HexStrike selectors (Hunt.io, Dec 16)","sources":["https://hunt.io/blog/hunting-ai-offensive-frameworks"],"heading":"Fingerprinting agentic offensive frameworks on the wire: CyberStrikeAI, PentAGI, BugTraceAI, ARTEX and HexStrike selectors (Hunt.io, Dec 16)"},
+      {"briefing":"hunting/2026-12-29.md","evidence":"PentAGI (tcp/8443)","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"],"heading":"Elastic Security Labs: pivoting from one EC2 user-data enumerator to a three-host CyberStrikeAI, ARTEX and PentAGI cluster (Elastic Security Labs, Dec 28)","hunt":true},
       {"briefing":"intel/2026-12-29.md","evidence":"tracks 38 platforms including ARTEX, CyberStrikeAI and PentAGI","sources":["https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/","https://x.com/Unit42_Intel/status/2137581356175532339"]},
       {"briefing":"intel/2026-12-29.md","evidence":"three Hong Kong hosts running CyberStrikeAI, ARTEX and PentAGI","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"]}
     ]
@@ -2540,7 +2580,8 @@
     "mentions": [
       {"briefing":"hunting/2026-11-24.md","evidence":"What: Since June, and at scale in Oct–Nov, AI agents have registered disposable-email accounts on Auth0 tenants and Okta orgs with self-service registration. ARTEX, Cairn, CyberStrikeAI and pentestcode all chose mail[.]tm at run time, and it appeared on 80% of attacker hosts that used disposable mail. mail[.]tm exposes one active mailbox domain at a time: maxxspace[.]com as of Sep 13, and fldubai[.]com since Oct 30. uberip[.]com was also seen. Fallbacks include tempmail[.]lol, mailinator, guerrillamail and emailnator. Okta treats these signups as an early warning that an agent has been tasked against you.","sources":["https://www.okta.com/en-gb/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/"],"heading":"Okta + Permiso P0 Labs: agents converge on mail[.]tm for signups"},
       {"briefing":"hunting/2026-12-24.md","evidence":"PentestCode operator open directory (Censys): 48[.]102[.]161[.]144, TCP 8901 Python SimpleHTTP open directory holding the agent's records, per-target scripts and both payloads; bot servers 192[.]162[.]199[.]167 and 188[.]137[.]246[.]156 answering on TCP 406 and 408. Source: Censys","sources":["https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"]},
-      {"briefing":"hunting/2026-12-25.md","evidence":"What's new: The Dec 24 hunting edition covered Censys's report on the PentestCode-driven download substitution on Vimm's Lair and four other sites, the bot installed as C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, and the \"mops\" bot","sources":["https://www.air.security/blog-posts/skillroulette"],"heading":"Update: Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's Lair download swap; new server domains (AIR Research Lab, Dec 25)"}
+      {"briefing":"hunting/2026-12-25.md","evidence":"What's new: The Dec 24 hunting edition covered Censys's report on the PentestCode-driven download substitution on Vimm's Lair and four other sites, the bot installed as C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, and the \"mops\" bot","sources":["https://www.air.security/blog-posts/skillroulette"],"heading":"Update: Mops Team loader and MopsStealer behind the skills.sh #1 skill and the Vimm's Lair download swap; new server domains (AIR Research Lab, Dec 25)"},
+      {"briefing":"hunting/2026-12-29.md","evidence":"the framework's working directory .pentestcode","sources":["https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"],"heading":"CaravanCrawler: a PentestCode agent swarm surveyed all of Uzbekistan's IPv4 space in 16 hours and logged access to 37 systems (Group-IB, Dec 28)","hunt":true}
     ]
   },
   {
@@ -2635,6 +2676,14 @@
     "name": "SCMBANKER",
     "mentions": [
       {"briefing":"hunting/2026-12-09.md","evidence":"SCMBANKER open directory: 68[.]211[.]161[.]46 hosted the full kit. IOCs and the hunt are in the SCMBANKER entry above. Pulsedive: SCMBANKER","sources":["https://blog.pulsedive.com/scmbanker-analysis-of-powershell-toolkit/"]}
+    ]
+  },
+  {
+    "type": "tool",
+    "id": "screenconnect",
+    "name": "ScreenConnect",
+    "mentions": [
+      {"briefing":"hunting/2026-12-29.md","evidence":"silently installs a genuine ScreenConnect client","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"],"heading":"Rogue RMM clients as RATs: CL-CRI-1313 fake-download sites install disguised ScreenConnect and the new Digger mining RAT; CL-UNK-1332 plants AnyDesk from an IIS web shell (Unit 42, Dec 28)","hunt":true}
     ]
   },
   {

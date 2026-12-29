@@ -1,0 +1,78 @@
+type,value,context,briefing,source_url
+ip,103[.]77[.]192[.]145,Halo2Shell now exploited in the wild against unpatched self-hosted HaloPSA,hunting/2026-12-29.md,https://www.huntress.com/blog/halo2shell-halopsa
+ip,69[.]8[.]133[.]250,Halo2Shell now exploited in the wild against unpatched self-hosted HaloPSA,hunting/2026-12-29.md,https://www.huntress.com/blog/halo2shell-halopsa
+ip,213[.]218[.]161[.]200,Halo2Shell now exploited in the wild against unpatched self-hosted HaloPSA,hunting/2026-12-29.md,https://www.huntress.com/blog/halo2shell-halopsa
+sha256,f0b332ed4ff4f4dde04cf7463b6aba23d8cd3198bd763a627c5c196c2d775760,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,442[.]open-fast-ports[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,442[.]fast-ports[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,442[.]bot-ports[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,support[.]open-port-online[.]xyz,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,open[.]open-port-online[.]xyz,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,support[.]open-port-vpn[.]top,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,open2[.]trusts-vpns[.]top,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,safe[.]trusts-vpns[.]top,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,update[.]tap-vpns[.]top,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,enter[.]fast-ports[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,enter[.]open-fast-ports[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,dl[.]services-manager[.]org,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,dl[.]ddu[.]software,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,3-shared-ai[.]theworkpc[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,updateblocker[.]org,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,updateblocker[.]io,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,downloadputty[.]net,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,downloadputty[.]io,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,download-putty[.]org,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,forticlient[.]io,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,crystal-diskinfo[.]net,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,occt[.]dev,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,hibit-uninstaller[.]com,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,winmerge[.]io,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,ventoy[.]io,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,cpuz[.]online,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+ip,145[.]79[.]140[.]47:443,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+ip,51[.]146[.]240[.]110,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+ip,62[.]171[.]140[.]208,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+ip,192[.]142[.]52[.]64,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+url,hxxps://pub-a8a710bcd7404550a1c98e9e9ee6c0c1[.]r2[.]dev/update[.]bin,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+url,hxxps://files[.]catbox[.]moe/b2wfms[.]bin,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+ip,58[.]187[.]49[.]229:7070,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+sha256,530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927,Rogue RMM clients as RATs,hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+ip,89[.]124[.]117[.]240,PaperCut NG/MF fixes ship for the AI-assisted attack chain,hunting/2026-12-29.md,https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/
+domain,pcsite[.]local,PaperCut NG/MF fixes ship for the AI-assisted attack chain,hunting/2026-12-29.md,https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/
+ip,157[.]230[.]117[.]70,CaravanCrawler,hunting/2026-12-29.md,https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/
+ip,8[.]211[.]171[.]15,Frappe Cloud intrusion,hunting/2026-12-29.md,https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026
+ip,8[.]211[.]134[.]28,Frappe Cloud intrusion,hunting/2026-12-29.md,https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026
+ip,43[.]240[.]29[.]11,Elastic Security Labs,hunting/2026-12-29.md,https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+ip,43[.]240[.]29[.]28,Elastic Security Labs,hunting/2026-12-29.md,https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+ip,43[.]240[.]29[.]33,Elastic Security Labs,hunting/2026-12-29.md,https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+sha256,C49BD35EC9DC0EEADFDA744B3EB294743D5D243554CDA63D365C203F69E04B4C,Elastic Security Labs,hunting/2026-12-29.md,https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+domain,40616[.]xyz,Elastic Security Labs,hunting/2026-12-29.md,https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+domain,m2mf5ley1t[.]com,Elastic Security Labs,hunting/2026-12-29.md,https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure
+domain,chalx[.]live,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,fightwa[.]biz,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,fforket[.]shop,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,heaucts[.]click,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,ventuxe[.]biz,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,24hocst[.]help,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,bl4ckyhills[.]com,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,devpse[.]wiki,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,voltolse[.]com,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,tefhvibe[.]com,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,licrafta[.]com,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,lloomify[.]com,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,var1ky[.]onl,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+domain,blocksoffs[.]org,RemusStealer C2 domains,hunting/2026-12-29.md,https://x.com/FABO97662188/status/2137607577697706350
+ip,157[.]230[.]117[.]70:8888,CaravanCrawler open directory (Group-IB),hunting/2026-12-29.md,https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/
+ip,145[.]79[.]140[.]47,Digger RAT / rogue ScreenConnect C2 (Unit 42),hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,*[.]open-fast-ports[.]com,Digger RAT / rogue ScreenConnect C2 (Unit 42),hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,*[.]trusts-vpns[.]top,Digger RAT / rogue ScreenConnect C2 (Unit 42),hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,pub-a8a710bcd7404550a1c98e9e9ee6c0c1[.]r2[.]dev,Digger RAT / rogue ScreenConnect C2 (Unit 42),hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/
+domain,catbox[.]moe,Digger RAT / rogue ScreenConnect C2 (Unit 42),hunting/2026-12-29.md,https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/

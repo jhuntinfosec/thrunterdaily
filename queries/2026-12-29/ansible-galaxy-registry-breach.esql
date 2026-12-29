@@ -1,0 +1,19 @@
+// Hunt: Ansible Galaxy registry breach
+// Date: 2026-12-29
+// ATT&CK: T1195.002, T1190, T1552.001, T1552.005, T1528
+// Source: https://lava.security/blog/ansible-galaxy-zero-day-breach
+// Source: https://lava.security/blog/ansible-galaxy-compromise
+// Source: https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*
+| WHERE @timestamp >= "2026-12-07T00:00:00Z"
+  AND (
+    process.command_line RLIKE ".*exfil(poc|probe[2-5]?).*"
+    OR file.path RLIKE ".*exfil(poc|probe[2-5]?).*"
+    OR (event.category == "process" AND event.type == "start"
+        AND process.command_line LIKE "*ansible-galaxy*" AND process.command_line LIKE "*install*")
+  )
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), cmds = VALUES(process.command_line), paths = VALUES(file.path) BY host.name, user.name
+| SORT last_seen DESC

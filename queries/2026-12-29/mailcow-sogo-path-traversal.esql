@@ -1,0 +1,15 @@
+// Hunt: mailcow SOGo path traversal
+// Date: 2026-12-29
+// ATT&CK: T1190, T1083, T1552.001, T1114.002
+// Source: https://mailcow.email/posts/2026/release-2026-12/
+// Briefing: hunting/2026-12-29.md
+// Starting point: tune before use.
+
+FROM logs-nginx.access-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL u = TO_LOWER(url.original)
+| WHERE u LIKE "*sogo*"
+  AND (u LIKE "*%5c*" OR u LIKE "*%255c*" OR u LIKE "*%00*" OR u LIKE "*/../*"
+       OR u LIKE "*%2e%2e*" OR u LIKE "*%252e%252e*" OR u LIKE "*..%2f*" OR u LIKE "*%2f..*" OR u LIKE "*%252f*")
+| STATS hits = COUNT(*), statuses = VALUES(http.response.status_code), sample = VALUES(url.original), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY source.ip
+| SORT hits DESC
