@@ -82,3 +82,9 @@ To add a reviewed entity, choose an enduring lowercase hyphenated `id` under `ty
 - `mappingEvidence` and `techniques`: optional exact original ATT&CK mapping line and reviewed list of cited technique IDs for the same anchored section. These are the briefing's **campaign-level** mappings, not automatically attributed to all entities in the section. Do not add unrelated techniques/hunts merely from the same edition or infer actor/malware ownership. Unvalidated annotations are omitted and reported as unresolved. Unreviewed historical mentions are outside the current index, not a count of unresolved mentions.
 
 All output is built locally by Eleventy. No network enrichment, external API, backend or live query execution is used. Source links are carried from the published briefings; their remote contents are not re-verified during builds.
+
+### Advisory actor-label coverage check
+
+The normal static build warns (in build logs only) about candidate vendor-style actor identifiers in the latest available Intel and Hunting editions, including when the two editions publish on different dates. Run `npm run check:entities` for the same review before publishing, or `npm run check:entities -- --all` for an archive-wide review.
+
+The check uses the entity parser's visible Markdown blocks (not fenced code or link destinations) and compares exact names against validated actor names and explicit aliases. It reports one candidate with the first source line per briefing for supported CL-CRI/CL-UNK/CL-STA, UNC, APT, UAT, Storm, O-UNC and UAC identifier formats. It does not claim exhaustive entity recall: a comparison-only reference can be a valid warning, and other naming schemes, malware and tools still require editorial review. Warnings never block publication, add records, merge labels or infer attribution. Review any suggested candidate against its source before deciding whether to annotate it.

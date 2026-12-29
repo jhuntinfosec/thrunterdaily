@@ -6,6 +6,7 @@
   "scripts": {
     "build": "eleventy && pagefind --site _site",
     "test": "node --test",
+    "check:entities": "node scripts/check-entities.js",
     "start": "npm run build && eleventy --serve",
     "clean": "rm -rf _site"
   },

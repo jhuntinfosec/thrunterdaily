@@ -122,6 +122,24 @@
   },
   {
     "type": "actor",
+    "id": "cl-cri-1313",
+    "name": "CL-CRI-1313",
+    "mentions": [
+      {"briefing":"intel/2026-12-29.md","evidence":"CL-CRI-1313 spreads trojanized software downloads","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"Since January 2026, CL-CRI-1313 has run 100+ look-alike download sites","heading":"Rogue RMM clients as RATs: CL-CRI-1313 fake-download sites install disguised ScreenConnect and the new Digger mining RAT; CL-UNK-1332 plants AnyDesk from an IIS web shell (Unit 42, Dec 28)","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"]}
+    ]
+  },
+  {
+    "type": "actor",
+    "id": "cl-unk-1332",
+    "name": "CL-UNK-1332",
+    "mentions": [
+      {"briefing":"intel/2026-12-29.md","evidence":"CL-UNK-1332 put an RMM client on a Southeast Asian government web server as a fallback channel","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"]},
+      {"briefing":"hunting/2026-12-29.md","evidence":"Separately, CL-UNK-1332 (suspected espionage) spent nearly four months in a Southeast Asian government IIS server","heading":"Rogue RMM clients as RATs: CL-CRI-1313 fake-download sites install disguised ScreenConnect and the new Digger mining RAT; CL-UNK-1332 plants AnyDesk from an IIS web shell (Unit 42, Dec 28)","sources":["https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"]}
+    ]
+  },
+  {
+    "type": "actor",
     "id": "conti",
     "name": "Conti",
     "mentions": [

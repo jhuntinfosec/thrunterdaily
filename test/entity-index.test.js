@@ -130,6 +130,14 @@ test("checked-in annotation seed remains reviewable against the exact published 
   assert.ok(!get("actor","helix").aliases.some(a => a.name === "UNC6671"));
   assert.ok(get("actor","unc6671"));
   assert.ok(get("tool","redamon").appearances.some(a => a.date === "2026-12-23"));
+  for (const id of ["cl-cri-1313", "cl-unk-1332"]) {
+    const actor = get("actor",id);
+    assert.ok(actor);
+    assert.deepEqual(actor.aliases, []);
+    assert.equal(actor.searchText,id);
+    assert.deepEqual(actor.appearances.filter(a => a.date === "2026-12-29").map(a => a.section).sort(), ["hunting","intel"]);
+  }
+
 
   assert.ok(index.entities.every(e => !["operation-shadowcloud","contagious-interview","trojanpony","cve-2026-142748"].includes(e.id)));
   assert.ok(get("actor","rhysida").nameAmbiguous && get("malware","rhysida").nameAmbiguous);
