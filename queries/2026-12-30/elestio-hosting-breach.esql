@@ -1,0 +1,16 @@
+// Hunt: Elestio hosting breach
+// Date: 2026-12-30
+// ATT&CK: T1199, T1552.004, T1133, T1078, T1021.004, T1552.001, T1565
+// Source: https://docs.elest.io/announcements/security-incident-december-2026
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-system.auth-*, logs-system.syslog-*, logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-26T12:49:00Z"
+  AND (
+    (message LIKE "*Accepted*" AND (message LIKE "*root*" OR process.name IN ("sshd", "sshd-session")))
+    OR (event.category == "authentication" AND event.outcome == "success" AND process.name IN ("sshd", "sshd-session"))
+    OR file.path LIKE "*/.ssh/authorized_keys"
+  )
+| STATS events = COUNT(*), users = VALUES(user.name), sources = VALUES(source.ip), samples = VALUES(message), paths = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT first_seen ASC

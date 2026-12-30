@@ -1,0 +1,21 @@
+// Hunt: InfraSync and SysCore
+// Date: 2026-12-30
+// ATT&CK: T1218.005, T1105, T1140, T1053.005, T1219, T1113
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt
+// Source: https://x.com/Unit42_Intel/status/2138034082369913338
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-10-01T00:00:00Z"
+| EVAL c = TO_LOWER(process.command_line), f = TO_LOWER(file.path), p = TO_LOWER(process.executable)
+| WHERE TO_LOWER(process.name) IN ("infra-sync-agent.exe", "syscore-agent.exe", "we4q12b.exe")
+   OR TO_LOWER(file.name) IN ("infra-sync-agent.exe", "syscore-agent.exe", "we4q12b.exe")
+   OR c LIKE "*-verify-agent*"
+   OR (f LIKE "*temp*" AND (f LIKE "*.exe.b64" OR f LIKE "*.exej.js"))
+   OR (TO_LOWER(process.name) == "mshta.exe" AND (c LIKE "*temp*" OR c LIKE "*convert*" OR c LIKE "*arquivo*" OR c LIKE "*excel*"))
+   OR url.path LIKE "*/hta_smuggling/*"
+   OR dns.question.name IN ("academetricsecurity.tech", "brtecnologia.online", "cdnmaanger.com", "dr.updateeasy.online", "ebsinformatica.pro", "fidtecnologia.online", "forjaconversorpdf.online", "mhdparticipacoes.com", "ti-next.cloud", "updateeasy.online")
+   OR destination.ip IN (TO_IP("139.59.32.221"), TO_IP("142.93.132.27"), TO_IP("143.110.247.250"), TO_IP("152.42.128.178"), TO_IP("165.232.178.45"), TO_IP("167.71.70.111"), TO_IP("168.144.127.212"), TO_IP("206.189.3.36"))
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), files = VALUES(file.path), domains = VALUES(dns.question.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name
+| SORT last_seen DESC

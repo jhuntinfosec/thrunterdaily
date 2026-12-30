@@ -1,0 +1,15 @@
+// Hunt: P7 iPhone stealer reads changing C2 lists hidden in brand-logo images; same servers collect data from a Coruna stealer
+// Date: 2026-12-30
+// ATT&CK: T1102.001, T1001.002, T1533, T1041
+// Source: https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-06-19T00:00:00Z"
+  AND (
+    dns.question.name IN ("boy-excess7jno.org", "danger0fanzmo7.io", "drastic5myth9o.net", "3cmelodybeginy.com", "pony47couchmso.org", "awake1combine9q.net", "7ozehoqxp81ktjc-1431517582.cos.ap-guangzhou.myqcloud.com", "9kqoh1fxnakt5qu-1420397253.cos.ap-singapore.myqcloud.com", "bmmjiw1tatr9cgggfpamzjih00k.oss-ap-northeast-2.aliyuncs.com")
+    OR destination.domain IN ("boy-excess7jno.org", "danger0fanzmo7.io", "drastic5myth9o.net", "3cmelodybeginy.com", "pony47couchmso.org", "awake1combine9q.net", "7ozehoqxp81ktjc-1431517582.cos.ap-guangzhou.myqcloud.com", "9kqoh1fxnakt5qu-1420397253.cos.ap-singapore.myqcloud.com", "bmmjiw1tatr9cgggfpamzjih00k.oss-ap-northeast-2.aliyuncs.com")
+  )
+| STATS lookups = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY source.ip, host.name, dns.question.name, destination.domain
+| SORT last_seen DESC

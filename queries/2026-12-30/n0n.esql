@@ -1,0 +1,15 @@
+// Hunt: N0n
+// Date: 2026-12-30
+// ATT&CK: T1657
+// Source: https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBhbmQgQmx1ZSBTaGllbGQgb2YgSWxsaW5vaXNATjBu
+// Source: https://x.com/DailyDarkWeb/status/2138281592875356512
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start"
+| EVAL c = TO_LOWER(process.command_line), n = TO_LOWER(process.name)
+| WHERE n IN ("bcp.exe", "mysqldump.exe", "mysqldump", "pg_dump", "sqlcmd.exe", "7z.exe", "7za.exe", "rar.exe", "winrar.exe", "rclone.exe")
+  AND (c LIKE "*claim*" OR c LIKE "*member*" OR c LIKE "*patient*" OR n == "rclone.exe")
+| STATS runs = COUNT(*), cmds = VALUES(process.command_line), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name, process.name, process.parent.name
+| SORT last_seen DESC

@@ -271,6 +271,14 @@
   },
   {
     "type": "actor",
+    "id": "kaido-team",
+    "name": "KAIDO Team",
+    "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"a Portuguese-language delivery kit that credits itself to KAIDO Team","sources":["https://x.com/akaclandestine/status/2137997950722740590"],"heading":"KAIDO Team: exposed delivery kit uses PDF-disguised shortcuts to run JScript over WebDAV (akaclandestine on X, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1566.001 (Spearphishing Attachment), T1204.002 (Malicious File), T1036.007 (Double File Extension), T1059.007 (JavaScript), T1059.001 (PowerShell), T1105 (Ingress Tool Transfer), T1685 (Disable or Modify Tools)","techniques":["T1566.001","T1204.002","T1036.007","T1059.007","T1059.001","T1105","T1685"]}
+    ]
+  },
+  {
+    "type": "actor",
     "id": "karakurt",
     "name": "Karakurt",
     "mentions": [
@@ -343,7 +351,16 @@
     "name": "N0n",
     "mentions": [
       {"briefing":"intel/2026-11-27.md","evidence":"Also this week: NBC reports a breach of a USDA system that pays farmers, McDonald's Japan disclosed exposure of app purchase-history and location data, and The Container Store restored its systems after an attack that the n0n ransomware group claimed (SecurityWeek: In Other News).","sources":["https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/"]},
-      {"briefing":"intel/2026-12-11.md","evidence":"Online lender Avant disclosed a breach affecting 10,986,148 people, including SSNs, IDs and bank details. Attackers used a vendor's credentials starting April 8, and the N0n extortion group has leaked data (SecurityWeek: Avant).","sources":["https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"]}
+      {"briefing":"intel/2026-12-11.md","evidence":"Online lender Avant disclosed a breach affecting 10,986,148 people, including SSNs, IDs and bank details. Attackers used a vendor's credentials starting April 8, and the N0n extortion group has leaked data (SecurityWeek: Avant).","sources":["https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"]},
+      {"briefing":"hunting/2026-12-30.md","evidence":"N0n is a data-extortion group","sources":["https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBhbmQgQmx1ZSBTaGllbGQgb2YgSWxsaW5vaXNATjBu"],"heading":"N0n: unverified extortion claims against five US Blue Cross Blue Shield health insurers (Ransomware.live, Dec 29 ET)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1657 (Financial Theft), based only on the claimed data-extortion activity","techniques":["T1657"]}
+    ]
+  },
+  {
+    "type": "actor",
+    "id": "north-korean-it-workers",
+    "name": "North Korean IT Workers",
+    "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"connecting North Korean IT Workers, who impersonate other nationals","sources":["https://english.kyodonews.net/articles/-/95916"],"heading":"North Korean IT Workers: new analysis links the crew to the GMO Internet Group breach and malware sent to overseas engineers (Kyodo News, Dec 30)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1585.001 (Social Media Accounts), T1204.002 (Malicious File), T1657 (Financial Theft)","techniques":["T1585.001","T1204.002","T1657"]}
     ]
   },
   {
@@ -662,8 +679,9 @@
     "id": "tradertraitor",
     "name": "TraderTraitor",
     "mentions": [
+      {"briefing":"hunting/2026-12-18.md","evidence":"TraderTraitor CITA Lab Git servers (FBI, Dec 17): citalab[.]com, git[.]citalab[.]com, citalab[.]net, git[.]citalab[.]net (offline since October; hunt back to July). Source: FBI IC3 PSA I-121726-PSA","sources":["https://www.ic3.gov/PSA/2026/PSA261217"]},
       {"briefing":"intel/2026-12-18.md","evidence":"The FBI says North Korea's TraderTraitor has run a fake company, \"CITA Lab,\" since July to lure DevOps staff at crypto firms into job interviews and \"code review tests\" that install malware (FBI IC3: CITA Lab PSA, The Record: CITA Lab).","sources":["https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front","https://www.ic3.gov/PSA/2026/PSA261217"]},
-      {"briefing":"hunting/2026-12-18.md","evidence":"TraderTraitor CITA Lab Git servers (FBI, Dec 17): citalab[.]com, git[.]citalab[.]com, citalab[.]net, git[.]citalab[.]net (offline since October; hunt back to July). Source: FBI IC3 PSA I-121726-PSA","sources":["https://www.ic3.gov/PSA/2026/PSA261217"]}
+      {"briefing":"hunting/2026-12-30.md","evidence":"Experts told Kyodo this chain is separate from TraderTraitor","sources":["https://english.kyodonews.net/articles/-/95916"],"heading":"North Korean IT Workers: new analysis links the crew to the GMO Internet Group breach and malware sent to overseas engineers (Kyodo News, Dec 30)"}
     ]
   },
   {
@@ -796,6 +814,14 @@
   },
   {
     "type": "malware",
+    "id": "arost-agent",
+    "name": "Arost Agent",
+    "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"Arost Agent: a document named Important Notice.docm","sources":["https://x.com/suyog41/status/2138204217856737477"]}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "asyncrat",
     "name": "AsyncRAT",
     "mentions": [
@@ -841,6 +867,14 @@
     "name": "Beast",
     "mentions": [
       {"briefing":"hunting/2026-11-26.md","evidence":"Hyadina / GodDamn ransomware (lineage Monster → Beast → GodDamn): 61-driver BYOVD EDR killer + ESXi VMDK encryption","sources":["https://atos.ai/sites/default/files/2026-11/atos-trc-hyadana-goddamn-research.pdf","https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations"],"heading":"Hyadina / GodDamn ransomware (lineage Monster → Beast → GodDamn): 61-driver BYOVD EDR killer + ESXi VMDK encryption"}
+    ]
+  },
+  {
+    "type": "malware",
+    "id": "bgw-loader",
+    "name": "BGW Loader",
+    "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"BGW Loader: hosted on Cloudflare R2","sources":["https://x.com/suyog41/status/2138223014835638373"]}
     ]
   },
   {
@@ -1250,6 +1284,7 @@
     "id": "infrasync",
     "name": "InfraSync",
     "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"The implant spans InfraSync and later SysCore Agent builds","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt"],"heading":"InfraSync and SysCore: fake PDF-to-Excel HTA files install self-restoring remote access agents (Unit 42, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1218.005 (Mshta), T1105 (Ingress Tool Transfer), T1140 (Deobfuscate/Decode Files or Information), T1053.005 (Scheduled Task), T1219 (Remote Access Tools), T1113 (Screen Capture)","techniques":["T1218.005","T1105","T1140","T1053.005","T1219","T1113"]},
       {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"]}
     ]
   },
@@ -1521,6 +1556,7 @@
     "id": "p7",
     "name": "P7",
     "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"P7, delivered through a DarkSword-derived exploit kit","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"],"heading":"P7 iPhone stealer reads changing C2 lists hidden in brand-logo images; same servers collect data from a Coruna stealer (iVerify, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1102.001 (Dead Drop Resolver), T1001.002 (Steganography), T1533 (Data from Local System), T1041 (Exfiltration Over C2 Channel)","techniques":["T1102.001","T1001.002","T1533","T1041"]},
       {"briefing":"intel/2026-12-30.md","evidence":"iVerify found the P7 iPhone stealer","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]}
     ]
   },
@@ -1774,6 +1810,7 @@
     "id": "rpg-stealer",
     "name": "RPG Stealer",
     "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"Jamf described RPG Stealer, an unattributed macOS infostealer","sources":["https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"],"heading":"RPG Stealer: ClickFix-delivered macOS stealer and RAT disguised as a signed Chrome updater (Jamf Threat Labs, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1204.004 (Malicious Copy and Paste), T1105 (Ingress Tool Transfer), T1543.001 (Launch Agent), T1555.001 (Keychain), T1539 (Steal Web Session Cookie), T1059.004 (Unix Shell)","techniques":["T1204.004","T1105","T1543.001","T1555.001","T1539","T1059.004"]},
       {"briefing":"intel/2026-12-30.md","evidence":"Jamf Threat Labs found a new macOS stealer, RPG Stealer","sources":["https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/","https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"]}
     ]
   },
@@ -1908,6 +1945,7 @@
     "id": "synkloader",
     "name": "SynkLoader",
     "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"and run SynkLoader (nn.py) through pythonw.exe","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"],"heading":"3. Fake IT support delivers SynkLoader variants and exfiltrates documents and databases to Azure with AzCopy (Unit 42, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1566 (Phishing), T1204 (User Execution), T1219 (Remote Access Tools), T1059.003 (Windows Command Shell), T1218.007 (Msiexec), T1059.006 (Python), T1053.005 (Scheduled Task), T1567.002 (Exfiltration to Cloud Storage)","techniques":["T1566","T1204","T1219","T1059.003","T1218.007","T1059.006","T1053.005","T1567.002"]},
       {"briefing":"intel/2026-12-30.md","evidence":"deliver SynkLoader variants through batch and MSI droppers","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt","https://x.com/Unit42_Intel/status/2138109072696090809"]}
     ]
   },
@@ -1924,6 +1962,7 @@
     "id": "syscore-agent",
     "name": "SysCore Agent",
     "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"later SysCore Agent builds (1.0.0 through 2.0.21)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"],"heading":"InfraSync and SysCore: fake PDF-to-Excel HTA files install self-restoring remote access agents (Unit 42, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1218.005 (Mshta), T1105 (Ingress Tool Transfer), T1140 (Deobfuscate/Decode Files or Information), T1053.005 (Scheduled Task), T1219 (Remote Access Tools), T1113 (Screen Capture)","techniques":["T1218.005","T1105","T1140","T1053.005","T1219","T1113"]},
       {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"]}
     ]
   },
@@ -2250,6 +2289,7 @@
     "id": "azcopy",
     "name": "AzCopy",
     "mentions": [
+      {"briefing":"hunting/2026-12-30.md","evidence":"operators used the same AzCopy command to upload 28 document, database and image extensions","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"],"heading":"3. Fake IT support delivers SynkLoader variants and exfiltrates documents and databases to Azure with AzCopy (Unit 42, Dec 29)","hunt":true},
       {"briefing":"intel/2026-12-30.md","evidence":"operators used AzCopy to upload 28 types of files to the cloud","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt","https://x.com/Unit42_Intel/status/2138109072696090809"]}
     ]
   },
@@ -2330,6 +2370,7 @@
       {"briefing":"hunting/2026-12-23.md","evidence":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","sources":["https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels"],"heading":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","hunt":true},
       {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
       {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
+      {"briefing":"hunting/2026-12-30.md","evidence":"a second stealer on older iPhones that iVerify links with high confidence to Coruna","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"],"heading":"P7 iPhone stealer reads changing C2 lists hidden in brand-logo images; same servers collect data from a Coruna stealer (iVerify, Dec 29)","hunt":true},
       {"briefing":"intel/2026-12-30.md","evidence":"a second stealer iVerify links to the Coruna exploit kit","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]}
     ]
   },
@@ -2366,6 +2407,7 @@
       {"briefing":"hunting/2026-12-25.md","evidence":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","sources":["https://x.com/Malwarehunterr/status/2136216983649780106"],"heading":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","hunt":true},
       {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1 and a DarkSword chain","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
       {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]},
+      {"briefing":"hunting/2026-12-30.md","evidence":"P7, delivered through a DarkSword-derived exploit kit","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"],"heading":"P7 iPhone stealer reads changing C2 lists hidden in brand-logo images; same servers collect data from a Coruna stealer (iVerify, Dec 29)","hunt":true},
       {"briefing":"intel/2026-12-30.md","evidence":"delivered by a DarkSword-derived exploit kit on fake video sites","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]}
     ]
   },
@@ -2524,7 +2566,8 @@
     "name": "LightSaber",
     "mentions": [
       {"briefing":"hunting/2026-12-28.md","evidence":"suspected DarkSword-derived iOS exploitation infrastructure branded LightSaber","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
-      {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]}
+      {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]},
+      {"briefing":"hunting/2026-12-30.md","evidence":"LightSaber infrastructure covered on Dec 25 and Dec 28","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"],"heading":"P7 iPhone stealer reads changing C2 lists hidden in brand-logo images; same servers collect data from a Coruna stealer (iVerify, Dec 29)"}
     ]
   },
   {

@@ -1,0 +1,18 @@
+// Hunt: Portuguese fake error pop-ups install a browser extension that steals banking credentials and one-time passwords
+// Date: 2026-12-30
+// ATT&CK: T1059.007, T1574.001, T1059.001, T1218.007, T1176.001, T1053.005, T1547.001, T1539
+// Source: https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL f = TO_LOWER(file.path), d = TO_LOWER(dll.path), c = TO_LOWER(process.command_line)
+| WHERE file.hash.sha256 IN ("00b0be8deed075f09f85b8e332a87f6a0198bef22f1befea8a2ed97330fe0481", "8579c60643bcd73be3eaab3ae8413f013b234cdd5b641f7a03a0b406d78e8e96", "74116835c2b69ba598f6008c968724950a5bb79e83293432ddc9176b2269f120", "4715fa7403f4a51241e13b356ee014b22621bf734aed98a6d0412f664095ed9f", "5ae40ee70bee501a46bcf0f5ed89f483e86caa9fe501182290360f44b0a0d2e1", "151f1dc713682fe3c3f6afdee1b53443d3f09e47181a01be972a940e79369186")
+   OR d LIKE "*temp*wtsapi32.dll" OR f LIKE "*temp*wtsapi32.dll"
+   OR TO_LOWER(file.name) IN ("norberto.pyd", "serena.pyd", "background.fl-twxmfx.js")
+   OR (c LIKE "*_entry.py*" AND (c LIKE "*_assist*" OR c LIKE "*_edge*" OR c LIKE "*_boot*"))
+   OR (TO_LOWER(process.name) == "chromeupdate.exe" AND TO_LOWER(process.executable) NOT LIKE "*google*update*")
+   OR dns.question.name IN ("usuario.mdfiscal.com", "intranet.bupcartorios.com", "rect.edgefiscal.com", "infra.grupoatpv.com", "fl.mvfiscal.com", "edata.psmassessoria.com", "intra.lpcontabil.com", "estoque.lojalumaia.store")
+| STATS events = COUNT(*), files = VALUES(file.path), dlls = VALUES(dll.path), cmds = VALUES(process.command_line), domains = VALUES(dns.question.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC

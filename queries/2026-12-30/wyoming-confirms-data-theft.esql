@@ -1,0 +1,18 @@
+// Hunt: Wyoming confirms data theft in a nationwide campaign against state web applications, with two attacks the state believes used AI
+// Date: 2026-12-30
+// ATT&CK: T1190, T1552.001, T1041
+// Source: https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/
+// Source: https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL n = TO_LOWER(process.name), pn = TO_LOWER(process.parent.name), c = TO_LOWER(process.command_line)
+| WHERE (pn IN ("w3wp.exe", "apache2", "httpd", "nginx", "java", "tomcat", "node", "php-fpm") OR pn LIKE "php-fpm*")
+  AND (
+    (event.category == "process" AND event.type == "start" AND n IN ("cmd.exe", "powershell.exe", "sh", "bash", "whoami.exe", "whoami", "id", "find.exe", "type", "cat", "aspnet_regiis.exe", "certutil.exe"))
+    OR (event.category == "file" AND event.type == "access" AND TO_LOWER(file.name) IN ("web.config", "machine.config"))
+  )
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, process.parent.name, process.name
+| SORT events DESC

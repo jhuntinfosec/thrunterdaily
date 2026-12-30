@@ -1,0 +1,17 @@
+// Hunt: KAIDO Team
+// Date: 2026-12-30
+// ATT&CK: T1566.001, T1204.002, T1036.007, T1059.007, T1059.001, T1105, T1685
+// Source: https://x.com/akaclandestine/status/2137997950722740590
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*, logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL c = TO_LOWER(process.command_line)
+| WHERE destination.ip IN (TO_IP("45.178.182.64"), TO_IP("45.178.181.182"))
+   OR c LIKE "*45.178.182.64*"
+   OR (c LIKE "*--headless*" AND (c LIKE "*cscript*" OR c LIKE "*wscript*") AND c LIKE "*@80*")
+   OR (TO_LOWER(process.name) IN ("cscript.exe", "wscript.exe") AND (c LIKE "*@80*" OR c LIKE "*@ssl*" OR c LIKE "*davwwwroot*"))
+   OR TO_LOWER(file.name) IN ("boleto_consignado_2026.pdf.lnk", "test_target_dropper.js")
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name
+| SORT last_seen DESC

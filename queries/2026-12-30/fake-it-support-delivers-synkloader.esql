@@ -1,0 +1,19 @@
+// Hunt: Fake IT support delivers SynkLoader variants and exfiltrates documents and databases to Azure with AzCopy
+// Date: 2026-12-30
+// ATT&CK: T1566, T1204, T1219, T1059.003, T1218.007, T1059.006, T1053.005, T1567.002
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.file-*
+| WHERE @timestamp >= "2026-11-20T00:00:00Z"
+| EVAL c = TO_LOWER(process.command_line), p = TO_LOWER(process.executable), f = TO_LOWER(file.name)
+| WHERE file.hash.sha256 IN ("e448c68fe2f59aa63f398dfb2796e2b6e9b67a80e09e49cfec6e9a065b68244e", "0ae6de85506edd19c81335ad628e9254b5b1a059995bb5b0ef1db18f03313703")
+   OR process.hash.sha256 IN ("e448c68fe2f59aa63f398dfb2796e2b6e9b67a80e09e49cfec6e9a065b68244e", "0ae6de85506edd19c81335ad628e9254b5b1a059995bb5b0ef1db18f03313703")
+   OR f IN ("defenderupdate.bat", "wmbupd.msi")
+   OR c LIKE "*defenderupdate.bat*" OR c LIKE "*wmbupd.msi*"
+   OR (TO_LOWER(process.name) IN ("pythonw.exe", "python.exe") AND p LIKE "*appdata*local*" AND (c LIKE "*nn.py*" OR c LIKE "*start.py*"))
+   OR (c LIKE "*install*" AND c LIKE "*web3*" AND (c LIKE "*pywinpty*" OR c LIKE "*pythonnet*"))
+   OR (TO_LOWER(process.name) == "azcopy.exe" AND (c LIKE "*--include-after 2019-01-01t00:00:00z*" OR p LIKE "*downloads*"))
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name
+| SORT last_seen DESC

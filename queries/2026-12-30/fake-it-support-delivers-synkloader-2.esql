@@ -1,0 +1,17 @@
+// Hunt: Fake IT support delivers SynkLoader variants and exfiltrates documents and databases to Azure with AzCopy
+// Date: 2026-12-30
+// ATT&CK: T1566, T1204, T1219, T1059.003, T1218.007, T1059.006, T1053.005, T1567.002
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.network-*, logs-dns-*
+| WHERE @timestamp >= "2026-11-20T00:00:00Z"
+  AND (
+    dns.question.name IN ("gearstechlow.blob.core.windows.net", "cloudmint.blob.core.windows.net", "tracemesh.blob.core.windows.net", "devanvil.blob.core.windows.net", "servpackage.com", "updateng.southcentralus.cloudapp.azure.com", "updapi.centralus.cloudapp.azure.com", "msdocker.centralus.cloudapp.azure.com", "localweb.centralus.cloudapp.azure.com")
+    OR destination.domain IN ("gearstechlow.blob.core.windows.net", "cloudmint.blob.core.windows.net", "tracemesh.blob.core.windows.net", "devanvil.blob.core.windows.net", "servpackage.com", "updateng.southcentralus.cloudapp.azure.com", "updapi.centralus.cloudapp.azure.com", "msdocker.centralus.cloudapp.azure.com", "localweb.centralus.cloudapp.azure.com")
+    OR destination.ip == TO_IP("216.245.184.11")
+    OR (dns.question.name == "ethereum-sepolia-rpc.publicnode.com" AND TO_LOWER(process.name) IN ("pythonw.exe", "python.exe"))
+  )
+| STATS events = COUNT(*), bytes = SUM(source.bytes), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, process.name, dns.question.name, destination.domain, destination.ip
+| SORT last_seen DESC

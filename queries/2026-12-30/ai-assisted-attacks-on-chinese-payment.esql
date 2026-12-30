@@ -1,0 +1,22 @@
+// Hunt: AI-assisted attacks on Chinese payment companies move from ERP and office systems to direct bank transfers
+// Date: 2026-12-30
+// ATT&CK: T1595.002, T1190, T1199, T1657
+// Source: http://www.china.org.cn/2026-12/29/content_118831718.shtml
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*, logs-endpoint.events.network-*
+| WHERE @timestamp >= NOW() - 30 days
+| EVAL p = TO_LOWER(process.parent.name), n = TO_LOWER(process.name), x = TO_LOWER(process.executable), px = TO_LOWER(process.parent.executable)
+| WHERE (
+    event.category == "process" AND event.type == "start"
+    AND (px LIKE "*kingdee*" OR px LIKE "*yonyou*" OR px LIKE "*ufida*" OR p IN ("tomcat.exe", "w3wp.exe", "java.exe"))
+    AND n IN ("cmd.exe", "powershell.exe", "sh", "bash", "whoami.exe", "whoami", "net.exe", "curl.exe", "curl", "sqlcmd.exe")
+  )
+  OR (
+    event.category == "network" AND network.direction == "egress"
+    AND (x LIKE "*kingdee*" OR x LIKE "*yonyou*" OR x LIKE "*ufida*")
+    AND NOT CIDR_MATCH(destination.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+  )
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), dests = VALUES(destination.ip), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, process.name
+| SORT events DESC

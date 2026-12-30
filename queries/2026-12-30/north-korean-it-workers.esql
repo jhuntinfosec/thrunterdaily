@@ -1,0 +1,15 @@
+// Hunt: North Korean IT Workers
+// Date: 2026-12-30
+// ATT&CK: T1585.001, T1204.002, T1657
+// Source: https://english.kyodonews.net/articles/-/95916
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 30 days AND event.type == "start"
+| EVAL pp = TO_LOWER(process.parent.executable), c = TO_LOWER(process.command_line)
+| WHERE (pp LIKE "*downloads*" OR c LIKE "*downloads*")
+  AND TO_LOWER(process.name) IN ("powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "curl", "curl.exe", "osascript", "zsh", "bash")
+  AND (c LIKE "*http*" OR c LIKE "*-enc*" OR c LIKE "*base64*" OR c LIKE "*/dev/tcp/*")
+| STATS runs = COUNT(*), cmds = VALUES(process.command_line), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name, process.parent.name, process.name
+| SORT last_seen DESC

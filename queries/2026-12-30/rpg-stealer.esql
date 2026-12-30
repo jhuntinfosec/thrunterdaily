@@ -1,0 +1,22 @@
+// Hunt: RPG Stealer
+// Date: 2026-12-30
+// ATT&CK: T1204.004, T1105, T1543.001, T1555.001, T1539, T1059.004
+// Source: https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/
+// Briefing: hunting/2026-12-30.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-18T00:00:00Z" AND host.os.type == "macos"
+  AND (
+    destination.ip == TO_IP("196.251.107.17")
+    OR process.code_signature.team_id == "HFB2HC2T4J"
+    OR file.path LIKE "*/Library/LaunchAgents/com.apple.systemservices.launcher.plist"
+    OR file.path LIKE "*/Library/LaunchAgents/Chrome.Updater.plist"
+    OR file.path LIKE "*/Library/Application Support/Chrome.Updater/*"
+    OR process.executable LIKE "*/Library/Application Support/Chrome.Updater/*"
+    OR process.executable LIKE "*/Library/Application Support/com.apple.systemservices.launcher/*"
+    OR process.command_line LIKE "*196.251.107.17*"
+    OR (event.type == "start" AND process.name == "security" AND process.command_line LIKE "*dump-keychain*")
+  )
+| STATS events = COUNT(*), procs = VALUES(process.executable), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name
+| SORT last_seen DESC
