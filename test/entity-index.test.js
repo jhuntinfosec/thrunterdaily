@@ -167,3 +167,25 @@ test("entity templates escape markup-like names, excerpts and citation attribute
   assert.ok(renderedDetail.includes('href="https://example.test/malware?a=1&amp;b=2"'));
   assert.ok(renderedLayout.includes('<title>Example &lt;script&gt;alert(1)&lt;/script&gt;'));
 });
+
+test("Unit 42's documented InfraSync to SysCore Agent rename has one family and preserves source-backed briefing context", () => {
+  const index=loadEntityIndex(path.join(__dirname,".."));
+  const family=index.entities.filter(e => e.type === "malware" && (e.id === "infrasync" || e.id === "syscore-agent"));
+  assert.equal(family.length,1);
+  const [entity]=family;
+  assert.equal(entity.url,"/entities/malware/syscore-agent/");
+  assert.equal(entity.appearances.filter(a => a.date === "2026-12-30").length,2);
+  assert.ok(entity.aliases.some(a => a.name === "InfraSync" && !a.ambiguous));
+  assert.ok(entity.searchText.includes("infrasync") && entity.searchText.includes("syscore agent"));
+  for (const section of ["intel","hunting"]) {
+    const url=`/${section}/2026-12-30/`;
+    const appearance=entity.appearances.find(a => a.url === url);
+    assert.equal(appearance.observations.length,1);
+    assert.equal(appearance.observations[0].sources.length,2);
+    assert.equal(index.byBriefing[url].filter(e => family.some(f => f.url === e.url)).length,1);
+    if (section === "hunting") {
+      assert.equal(appearance.observations[0].hunt,true);
+      assert.equal(appearance.observations[0].techniques.length,6);
+    }
+  }
+});
