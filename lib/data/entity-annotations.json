@@ -1281,15 +1281,6 @@
   },
   {
     "type": "malware",
-    "id": "infrasync",
-    "name": "InfraSync",
-    "mentions": [
-      {"briefing":"hunting/2026-12-30.md","evidence":"The implant spans InfraSync and later SysCore Agent builds","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt"],"heading":"InfraSync and SysCore: fake PDF-to-Excel HTA files install self-restoring remote access agents (Unit 42, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1218.005 (Mshta), T1105 (Ingress Tool Transfer), T1140 (Deobfuscate/Decode Files or Information), T1053.005 (Scheduled Task), T1219 (Remote Access Tools), T1113 (Screen Capture)","techniques":["T1218.005","T1105","T1140","T1053.005","T1219","T1113"]},
-      {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"]}
-    ]
-  },
-  {
-    "type": "malware",
     "id": "interlockrat",
     "name": "InterlockRAT",
     "mentions": [
@@ -1962,8 +1953,8 @@
     "id": "syscore-agent",
     "name": "SysCore Agent",
     "mentions": [
-      {"briefing":"hunting/2026-12-30.md","evidence":"later SysCore Agent builds (1.0.0 through 2.0.21)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"],"heading":"InfraSync and SysCore: fake PDF-to-Excel HTA files install self-restoring remote access agents (Unit 42, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1218.005 (Mshta), T1105 (Ingress Tool Transfer), T1140 (Deobfuscate/Decode Files or Information), T1053.005 (Scheduled Task), T1219 (Remote Access Tools), T1113 (Screen Capture)","techniques":["T1218.005","T1105","T1140","T1053.005","T1219","T1113"]},
-      {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"]}
+      {"briefing":"hunting/2026-12-30.md","evidence":"The implant spans InfraSync and later SysCore Agent builds (1.0.0 through 2.0.21)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"],"heading":"InfraSync and SysCore: fake PDF-to-Excel HTA files install self-restoring remote access agents (Unit 42, Dec 29)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1218.005 (Mshta), T1105 (Ingress Tool Transfer), T1140 (Deobfuscate/Decode Files or Information), T1053.005 (Scheduled Task), T1219 (Remote Access Tools), T1113 (Screen Capture)","techniques":["T1218.005","T1105","T1140","T1053.005","T1219","T1113"]},
+      {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"],"aliases":["InfraSync"]}
     ]
   },
   {
