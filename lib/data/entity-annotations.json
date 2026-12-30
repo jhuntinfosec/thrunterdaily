@@ -1247,6 +1247,14 @@
   },
   {
     "type": "malware",
+    "id": "infrasync",
+    "name": "InfraSync",
+    "mentions": [
+      {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"]}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "interlockrat",
     "name": "InterlockRAT",
     "mentions": [
@@ -1510,6 +1518,14 @@
   },
   {
     "type": "malware",
+    "id": "p7",
+    "name": "P7",
+    "mentions": [
+      {"briefing":"intel/2026-12-30.md","evidence":"iVerify found the P7 iPhone stealer","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "pavinloader",
     "name": "PavinLoader",
     "mentions": [
@@ -1755,6 +1771,14 @@
   },
   {
     "type": "malware",
+    "id": "rpg-stealer",
+    "name": "RPG Stealer",
+    "mentions": [
+      {"briefing":"intel/2026-12-30.md","evidence":"Jamf Threat Labs found a new macOS stealer, RPG Stealer","sources":["https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/","https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"]}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "salatstealer",
     "name": "SalatStealer",
     "mentions": [
@@ -1881,10 +1905,26 @@
   },
   {
     "type": "malware",
+    "id": "synkloader",
+    "name": "SynkLoader",
+    "mentions": [
+      {"briefing":"intel/2026-12-30.md","evidence":"deliver SynkLoader variants through batch and MSI droppers","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt","https://x.com/Unit42_Intel/status/2138109072696090809"]}
+    ]
+  },
+  {
+    "type": "malware",
     "id": "sys01",
     "name": "SYS01",
     "mentions": [
       {"briefing":"intel/2026-11-26.md","evidence":"Bitdefender's SYS010, a new SYS01 stealer spread through Meta wallpaper ads, enrolls Chrome into enterprise-style management to force-install an extension that reads and deletes Gmail and Outlook mail and targets Meta business accounts (Bitdefender: SYS010, BleepingComputer: SYS010).","sources":["https://www.bitdefender.com/en-au/blog/labs/sys010-reloaded-malvertising-campaign-targeting-meta-business-accounts","https://www.bleepingcomputer.com/news/security/sys010-malware-abuses-browser-management-to-spy-on-gmail-outlook/"]}
+    ]
+  },
+  {
+    "type": "malware",
+    "id": "syscore-agent",
+    "name": "SysCore Agent",
+    "mentions": [
+      {"briefing":"intel/2026-12-30.md","evidence":"first called InfraSync and later SysCore Agent","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-Document-Converter-HTA-Activity-Delivering-Custom-RMM-binaries.txt","https://x.com/Unit42_Intel/status/2138034082369913338"]}
     ]
   },
   {
@@ -2207,6 +2247,14 @@
   },
   {
     "type": "tool",
+    "id": "azcopy",
+    "name": "AzCopy",
+    "mentions": [
+      {"briefing":"intel/2026-12-30.md","evidence":"operators used AzCopy to upload 28 types of files to the cloud","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt","https://x.com/Unit42_Intel/status/2138109072696090809"]}
+    ]
+  },
+  {
+    "type": "tool",
     "id": "badfriend",
     "name": "BADFRIEND",
     "mentions": [
@@ -2281,7 +2329,8 @@
       {"briefing":"hunting/2026-12-21.md","evidence":"DarkSword & Coruna iOS Exploit Kits: Loader & exfil hosts lubodomdlya[.]com, solidgatedomain[.]com, ai2[.]0neclaw[.]com, carrieronboardpack[.]com — VirusTotal Blog | SecurityAffairs","sources":["https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html","https://securityaffairs.com/206058/malware/darksword-iphone-exploit-kit-hid-on-lavazzas-websites-volvo-may-be-next.html"]},
       {"briefing":"hunting/2026-12-23.md","evidence":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","sources":["https://www.iverify.com/blog/chinese-speaking-malware-operator-used-claude-codex-and-gemini-to-run-ios-and-android-theft-panels"],"heading":"AI assistants as operators' labor: 641 Claude Code and Codex prompts left on an exposed server running Coruna iOS exploit panels and Fisher/Moying Android theft panels (iVerify, Dec 22)","hunt":true},
       {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
-      {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true}
+      {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
+      {"briefing":"intel/2026-12-30.md","evidence":"a second stealer iVerify links to the Coruna exploit kit","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]}
     ]
   },
   {
@@ -2316,7 +2365,8 @@
       {"briefing":"intel/2026-12-23.md","evidence":"iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia, including Khaleej Times, serving the Coruna and DarkSword iOS exploit chains through tampered CDN JavaScript. The chains steal messages, keychain passwords and crypto wallets from devices on iOS 18.7.2 or earlier (THN: DarkSword on news sites).","sources":["https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"]},
       {"briefing":"hunting/2026-12-25.md","evidence":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","sources":["https://x.com/Malwarehunterr/status/2136216983649780106"],"heading":"DarkSword iOS exploit delivery through a trojanized 51LA analytics SDK, selectively served to iPhone visitors and aimed at crypto wallets (MalwareHunter on X, Dec 24)","hunt":true},
       {"briefing":"hunting/2026-12-28.md","evidence":"serves a Coruna chain to iOS 13.0–17.2.1 and a DarkSword chain","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"],"heading":"Update: DarkSword-derived \"LightSaber\" iOS exploitation cluster spans 7 servers and 32 domains with Chinese-language C2 console (MalwareHunter, Tuxxin on X, Dec 27)","hunt":true},
-      {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]}
+      {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]},
+      {"briefing":"intel/2026-12-30.md","evidence":"delivered by a DarkSword-derived exploit kit on fake video sites","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]}
     ]
   },
   {
