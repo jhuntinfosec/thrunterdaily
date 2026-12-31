@@ -399,6 +399,14 @@
   },
   {
     "type": "actor",
+    "id": "p2s",
+    "name": "p2s",
+    "mentions": [
+      {"briefing":"intel/2026-12-31.md","evidence":"a hacking crew, associated with the names p2s and kdev","sources":["https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"]}
+    ]
+  },
+  {
+    "type": "actor",
     "id": "patchwork",
     "name": "Patchwork",
     "mentions": [
@@ -2264,7 +2272,8 @@
       {"briefing":"hunting/2026-12-29.md","evidence":"using ARTEX or a modified version","sources":["https://frappe.io/blog/frappe-cloud/security-incident-23-12-2026"],"heading":"Frappe Cloud intrusion: ARTEX-driven agents harvested AI-provider API keys, encryption keys and GitHub tokens from thousands of ERPNext/Frappe sites (Frappe, Dec 28)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1190 (Exploit Public-Facing Application), T1552.001 (Credentials In Files), T1528 (Steal Application Access Token), T1098.001 (Additional Cloud Credentials), T1505 (Server Software Component)","techniques":["T1190","T1552.001","T1528","T1098.001","T1505"]},
       {"briefing":"hunting/2026-12-29.md","evidence":"ARTEX (tcp/8789)","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"],"heading":"Elastic Security Labs: pivoting from one EC2 user-data enumerator to a three-host CyberStrikeAI, ARTEX and PentAGI cluster (Elastic Security Labs, Dec 28)","hunt":true},
       {"briefing":"intel/2026-12-29.md","evidence":"tracks 38 platforms including ARTEX, CyberStrikeAI and PentAGI","sources":["https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/","https://x.com/Unit42_Intel/status/2137581356175532339"]},
-      {"briefing":"intel/2026-12-29.md","evidence":"three Hong Kong hosts running CyberStrikeAI, ARTEX and PentAGI","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"]}
+      {"briefing":"intel/2026-12-29.md","evidence":"three Hong Kong hosts running CyberStrikeAI, ARTEX and PentAGI","sources":["https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"]},
+      {"briefing":"intel/2026-12-31.md","evidence":"the agentic offensive framework ARTEX","sources":["https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/"]}
     ]
   },
   {
@@ -2639,6 +2648,14 @@
     "name": "NtMonitor VPN",
     "mentions": [
       {"briefing":"intel/2026-11-24.md","evidence":"Rapid7 attributes a rebuilt, fingerprint-stripped SoftEther VPN Bridge (\"NtMonitor VPN\") to China-aligned Webworm, a good detection-engineering read (THN: Webworm SoftEther).","sources":["https://thehackernews.com/2026/11/webworm-suspected-of-modifying.html"]}
+    ]
+  },
+  {
+    "type": "tool",
+    "id": "numa",
+    "name": "Numa",
+    "mentions": [
+      {"briefing":"intel/2026-12-31.md","evidence":"an AI agent harness called Numa","sources":["https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"]}
     ]
   },
   {
