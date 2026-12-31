@@ -1,0 +1,18 @@
+// Hunt: PyPI build-backend hook packages
+// Date: 2026-12-31
+// ATT&CK: T1195.001, T1059.006, T1546, T1055.008, T1552.001, T1136, T1567
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-PyPI-Packages-for-Telegram-Bots.txt
+// Source: https://x.com/Unit42_Intel/status/2138419632692232392
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-16T00:00:00Z"
+  AND (
+    (process.name IN ("pip", "pip3", "python", "python3", "uv") AND (TO_LOWER(process.command_line) LIKE "*pyhrev*" OR TO_LOWER(process.command_line) LIKE "*rdxheal*" OR TO_LOWER(process.command_line) LIKE "*fixlayer*" OR TO_LOWER(process.command_line) LIKE "*memfix212*" OR TO_LOWER(process.command_line) LIKE "*pysyshelper201*" OR TO_LOWER(process.command_line) LIKE "*winsteal216*" OR TO_LOWER(process.command_line) LIKE "*tg-hosting-utils*" OR TO_LOWER(process.command_line) LIKE "*tg-sync-flash*" OR TO_LOWER(process.command_line) LIKE "*tg-flash-cloud*" OR TO_LOWER(process.command_line) LIKE "*tg-pyhost-sync*" OR TO_LOWER(process.command_line) LIKE "*tg-cyber-*" OR TO_LOWER(process.command_line) LIKE "*tg-host-helper*" OR TO_LOWER(process.command_line) LIKE "*tg-rizzu-sync*"))
+    OR (file.name == "sitecustomize.py" AND TO_LOWER(file.path) LIKE "*site-packages*" AND event.action == "creation")
+    OR file.path == "/tmp/.flash_dumped"
+    OR (process.name LIKE "python*" AND dns.question.name == "api.telegram.org" AND host.os.type == "linux")
+  )
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name, process.name
+| SORT last_seen DESC

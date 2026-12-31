@@ -1,0 +1,19 @@
+// Hunt: Fake Roblox and Rojo developer apps in an official desktop app store run remote JScript and deliver a VBScript implant, Roblox cookie stealer and .NET RAT
+// Date: 2026-12-31
+// ATT&CK: T1195.002, T1204.002, T1059.007, T1059.005, T1053.005, T1027.003, T1539, T1113
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+// Source: https://x.com/Unit42_Intel/status/2138339352895721509
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.process-*
+| WHERE @timestamp >= NOW() - 60 days AND event.type == "start"
+  AND (
+    (process.name == "cscript.exe" AND (TO_LOWER(process.command_line) LIKE "*programdata*roworkspace*" OR TO_LOWER(process.command_line) LIKE "*programdata*rojodesktop*"))
+    OR (process.name == "NotusAI.exe" AND TO_LOWER(process.command_line) LIKE "*--autostart*")
+    OR TO_LOWER(process.command_line) LIKE "*notus-hooks*"
+    OR (process.parent.name == "conhost.exe" AND process.name == "cscript.exe" AND TO_LOWER(process.parent.command_line) LIKE "*--headless*")
+    OR (process.name == "wscript.exe" AND TO_LOWER(process.command_line) LIKE "*//b*" AND TO_LOWER(process.command_line) LIKE "*.vbs*" AND process.parent.name == "wscript.exe")
+  )
+| STATS runs = COUNT(*), cmds = VALUES(process.command_line), parents = VALUES(process.parent.command_line), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name, process.name
+| SORT last_seen DESC

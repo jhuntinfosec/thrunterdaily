@@ -1,0 +1,21 @@
+// Hunt: NetWire RMM
+// Date: 2026-12-31
+// ATT&CK: T1219, T1543.003, T1053.005, T1564.001, T1036.005, T1070.004, T1553.002
+// Source: https://research.openanalysis.net/netwire-rmm/rat/rmm/gcleaner/2026/12/30/netwire-rmm.html
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-system.*, logs-windows.*
+| WHERE @timestamp >= "2026-12-10T00:00:00Z"
+  AND (
+    TO_LOWER(process.executable) LIKE "*program files*netwire*"
+    OR TO_LOWER(file.path) LIKE "*programdata*netwire*"
+    OR TO_LOWER(registry.path) LIKE "*uninstall*netwire*"
+    OR TO_LOWER(process.command_line) LIKE "*netwireagent*"
+    OR process.name == "netwire-agent.exe"
+    OR (process.name == "svchost.exe" AND TO_LOWER(process.executable) NOT LIKE "*windows*system32*" AND TO_LOWER(process.executable) NOT LIKE "*windows*syswow64*")
+    OR dns.question.name IN ("netwireremote.com", "rmm.netwireremote.com")
+    OR process.code_signature.subject_name IN ("NetWire RMM", "Leslie Emmett", "LAST OG TANK AS")
+  )
+| STATS events = COUNT(*), paths = VALUES(process.executable), cmds = VALUES(process.command_line), signers = VALUES(process.code_signature.subject_name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, process.name
+| SORT last_seen DESC

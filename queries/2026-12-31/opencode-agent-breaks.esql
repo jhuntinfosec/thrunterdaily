@@ -1,0 +1,22 @@
+// Hunt: OpenCode agent breaks into a Russian Ministry of Internal Affairs video server through Etherpad and BigBlueButton, then moves to Zabbix, a SIEM and Telegram
+// Date: 2026-12-31
+// ATT&CK: T1588.007, T1190, T1059.004, T1078.001, T1072, T1610, T1505.003, T1003.002, T1555.003, T1136.001, T1090.001, T1550
+// Source: https://malbearlabs.com/posts/an-ai-coding-agent-vs-the-russian-ministry-of-internal-affairs
+// Source: https://x.com/PandaRE__/status/2138407932379504923
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*, logs-auditd_manager.auditd-*
+| WHERE @timestamp >= NOW() - 60 days
+  AND (
+    (process.parent.name IN ("freeswitch", "java", "node") AND process.name IN ("sh", "bash", "dash") AND TO_LOWER(process.command_line) LIKE "*bigbluebutton*")
+    OR (process.parent.name == "freeswitch" AND process.name IN ("sh", "bash", "dash", "curl", "wget", "python3"))
+    OR TO_LOWER(process.command_line) LIKE "*bbb-exe-cmd*"
+    OR file.path IN ("/tmp/bbb-beat")
+    OR TO_LOWER(file.path) LIKE "/tmp/opencode*"
+    OR (process.parent.name == "zabbix_server" AND process.name IN ("sh", "bash", "curl", "wget", "python3"))
+    OR (process.name == "netsh.exe" AND TO_LOWER(process.command_line) LIKE "*portproxy*add*")
+    OR (process.name IN ("net.exe", "net1.exe") AND TO_LOWER(process.command_line) LIKE "*svc_upd*")
+  )
+| STATS events = COUNT(*), cmds = VALUES(process.command_line), parents = VALUES(process.parent.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name, process.parent.name, process.name
+| SORT last_seen DESC

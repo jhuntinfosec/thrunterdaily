@@ -1,0 +1,18 @@
+// Hunt: Danar
+// Date: 2026-12-31
+// ATT&CK: T1105, T1685, T1547.001, T1027.001, T1036, T1553.002, T1055, T1486
+// Source: https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html
+// Source: https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 30 days
+  AND (
+    dns.question.name IN ("ivnora.website", "uvnexo.website", "neuralpulsecore5.sbs", "dynastin.mom", "prostyshkatest.live", "launch-individual.club", "foenfispopka.live", "foenfispopka1.live")
+    OR destination.ip IN (TO_IP("94.183.224.11"), TO_IP("31.76.87.109"), TO_IP("62.60.226.140"), TO_IP("95.85.239.146"), TO_IP("185.166.152.139"), TO_IP("95.164.53.53"), TO_IP("150.241.124.14"), TO_IP("132.243.225.218"), TO_IP("91.92.34.23"), TO_IP("31.77.168.10"), TO_IP("45.92.170.238"), TO_IP("87.58.201.199"), TO_IP("213.176.95.246"))
+    OR user_agent.original IN ("JunkClient/1.0", "SystemClient/2.0", "Downloader/1.0", "PingClient/1.0")
+    OR TO_LOWER(url.original) LIKE "*/doero?param=*"
+  )
+| STATS hits = COUNT(*), domains = VALUES(dns.question.name), dests = VALUES(destination.ip), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, source.ip, process.name
+| SORT last_seen DESC

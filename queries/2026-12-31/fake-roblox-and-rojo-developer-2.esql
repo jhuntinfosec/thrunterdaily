@@ -1,0 +1,16 @@
+// Hunt: Fake Roblox and Rojo developer apps in an official desktop app store run remote JScript and deliver a VBScript implant, Roblox cookie stealer and .NET RAT
+// Date: 2026-12-31
+// ATT&CK: T1195.002, T1204.002, T1059.007, T1059.005, T1053.005, T1027.003, T1539, T1113
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+// Source: https://x.com/Unit42_Intel/status/2138339352895721509
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= NOW() - 60 days
+  AND (
+    dns.question.name IN ("canvases.ink", "www.canvases.ink", "rojotoolss.lol", "roboard.net", "heistgames.org", "vibes-effecting.vercel.app", "lol-five-orpin.vercel.app", "boy-topaz.vercel.app")
+    OR destination.ip IN (TO_IP("202.170.75.118"), TO_IP("202.170.75.108"), TO_IP("216.107.137.77"))
+  )
+| STATS hits = COUNT(*), domains = VALUES(dns.question.name), ports = VALUES(destination.port), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, process.name
+| SORT last_seen DESC

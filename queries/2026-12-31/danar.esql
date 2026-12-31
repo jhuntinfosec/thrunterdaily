@@ -1,0 +1,20 @@
+// Hunt: Danar
+// Date: 2026-12-31
+// ATT&CK: T1105, T1685, T1547.001, T1027.001, T1036, T1553.002, T1055, T1486
+// Source: https://research.openanalysis.net/danar/coach/downloader/loader/clipper/ransomware/2026/12/30/danar.html
+// Source: https://research.openanalysis.net/doero/loader/amadey/vidar/2026/12/30/doero-loader.html
+// Briefing: hunting/2026-12-31.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 30 days
+  AND (
+    TO_LOWER(file.path) LIKE "*documents*screenshot album*.exe"
+    OR TO_LOWER(process.executable) LIKE "*documents*screenshot album*.exe"
+    OR file.name IN ("add_excl.ps1", "add_exclusions.ps1", ".useless_activity.log", "session.key")
+    OR (process.name == "powershell.exe" AND TO_LOWER(process.command_line) LIKE "*add-mppreference*-exclusionpath*" AND process.parent.name NOT IN ("msiexec.exe", "ccmexec.exe"))
+    OR file.hash.sha256 IN ("06f806cbac880a3da0bdc8ede66a3b6d9b5b4f07e60569a5fc715576fb98f88b", "88485e16e2b47fdee1d395c2b926e5b266a586fc9799ce9d40a296618476e5e7", "43e39d41bdc739884109b2f0c3937a563cd51cbd16c80afd681249fff6381c76", "aeeac56ee2f75fe5bbbe4a936dd942d7b6d153a4c1491175e81a847a03c941dc", "2a0ea1c95ae36ee55a4fec1625b43a9e896930512c735d283298684c4f0b1719", "80ab87794b266e5c34ab40bf218cf729c2aabce29bf41552eddcadccd49c7066", "f99df05ab98bebe3616cf3ae40df37f660d10504ce49628b3bd74b0074812b2a", "d4fc0a8feac9a865073fe089e2016609e9b7456bf022ebf7efbc4ef769c95b7c")
+    OR process.hash.sha256 IN ("06f806cbac880a3da0bdc8ede66a3b6d9b5b4f07e60569a5fc715576fb98f88b", "88485e16e2b47fdee1d395c2b926e5b266a586fc9799ce9d40a296618476e5e7", "43e39d41bdc739884109b2f0c3937a563cd51cbd16c80afd681249fff6381c76", "aeeac56ee2f75fe5bbbe4a936dd942d7b6d153a4c1491175e81a847a03c941dc", "2a0ea1c95ae36ee55a4fec1625b43a9e896930512c735d283298684c4f0b1719", "80ab87794b266e5c34ab40bf218cf729c2aabce29bf41552eddcadccd49c7066", "f99df05ab98bebe3616cf3ae40df37f660d10504ce49628b3bd74b0074812b2a", "d4fc0a8feac9a865073fe089e2016609e9b7456bf022ebf7efbc4ef769c95b7c")
+  )
+| STATS events = COUNT(*), files = VALUES(file.path), cmds = VALUES(process.command_line), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name, process.name
+| SORT last_seen DESC
