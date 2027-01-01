@@ -5,7 +5,7 @@ nav: queries
 permalink: /queries/
 description: Search and browse defensive hunt queries from the daily threat hunting archive.
 ---
-<link rel="stylesheet" href="/css/query-library.css">
+<link rel="stylesheet" href="{{ uiAssets.urls.queryStyle }}">
 <section class="query-library" data-query-library>
   <header class="archive-header">
     <h1>Hunt Query Library</h1>
@@ -52,4 +52,4 @@ description: Search and browse defensive hunt queries from the daily threat hunt
   </ol>
   {% if not queryLibrary.records.length %}<p>There are no published queries in this archive yet.</p>{% endif %}
 </section>
-<script src="/js/query-library.js" defer></script>
+<script src="{{ uiAssets.urls.queryLibrary }}" defer></script>
