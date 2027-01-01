@@ -98,21 +98,4 @@
     window.addEventListener("popstate", () => { restore(); update(false); });
   }
 
-  const detail = document.querySelector("[data-query-detail]");
-  if (detail) {
-    const copy = detail.querySelector("[data-query-copy]");
-    const status = detail.querySelector("[data-query-copy-status]");
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      copy.hidden = false;
-      copy.addEventListener("click", async () => {
-        try {
-          const raw = JSON.parse(detail.querySelector("[data-query-original]").textContent);
-          await navigator.clipboard.writeText(raw);
-          status.textContent = "Original query copied.";
-        } catch {
-          status.textContent = "Could not copy. Try again or download the original file.";
-        }
-      });
-    }
-  }
 })();

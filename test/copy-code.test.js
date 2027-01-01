@@ -65,6 +65,7 @@ function createMockElement(tagName) {
       if (selector === ".code-copy-btn") {
         return this.children.find((c) => c.classList.contains("code-copy-btn")) || null;
       }
+      if (selector === "[data-query-original]") return this._original || null;
       if (selector === "pre > code") {
         return this._code || null;
       }
@@ -73,12 +74,16 @@ function createMockElement(tagName) {
   };
 }
 
-function runCopyScript({ codeText, clipboard, execCommand }) {
+function runCopyScript({ codeText, originalJson, clipboard, execCommand }) {
   const block = createMockElement("div");
   block.className = "code-block";
   const code = createMockElement("code");
   code.textContent = codeText;
   block._code = code;
+  if (originalJson !== undefined) {
+    block._original = createMockElement("script");
+    block._original.textContent = originalJson;
+  }
 
   const body = createMockElement("body");
   let nextTimerId = 1;
@@ -206,4 +211,54 @@ test("copy-code falls back to execCommand when navigator.clipboard is unavailabl
 
   assert.equal(execCalls, 1);
   assert.equal(button.classList.contains("is-copied"), true);
+});
+
+test("library uses the shared icon and copies original JSON text without trimming or HTML newline normalization", async () => {
+  const raw = '\uFEFF// Example query\r\nFROM logs-*\r\n| WHERE name == "<test>"\r\n';
+  const copied = [];
+  const { button, liveRegion, timers } = runCopyScript({
+    codeText: raw.replaceAll("\r\n", "\n"),
+    originalJson: JSON.stringify(raw),
+    clipboard: { async writeText(text) { copied.push(text); } },
+  });
+  assert.match(button.innerHTML, /<rect /);
+  await button.listeners.click();
+  assert.deepEqual(copied, [raw]);
+  assert.equal(button.getAttribute("aria-label"), "Copied to clipboard");
+  assert.equal(liveRegion.textContent, "Copied query to clipboard.");
+  assert.match(button.innerHTML, /M3 8\.5L6\.5 12L13 4\.5/);
+  [...timers.values()][0].fn();
+  assert.match(button.innerHTML, /<rect /);
+});
+
+test("library uses the shared clipboard fallback and reports failure without false success", async () => {
+  let original;
+  let fallbackCalls = 0;
+  const raw = "FROM logs-*\n";
+  const { button, liveRegion } = runCopyScript({
+    codeText: "not the original",
+    originalJson: JSON.stringify(raw),
+    clipboard: { async writeText(text) { original = text; throw new Error("denied"); } },
+    execCommand(cmd) { fallbackCalls++; assert.equal(cmd, "copy"); return false; },
+  });
+  await button.listeners.click();
+  assert.equal(original, raw);
+  assert.equal(button.classList.contains("is-error"), true);
+  assert.equal(button.classList.contains("is-copied"), false);
+  assert.equal(button.getAttribute("aria-label"), "Copy failed");
+  assert.equal(liveRegion.textContent, "Could not copy query to clipboard.");
+  assert.match(button.innerHTML, /<rect /);
+  assert.equal(fallbackCalls, 1);
+});
+
+test("malformed library JSON fails closed instead of silently copying altered displayed text", async () => {
+  let calls = 0;
+  const { button } = runCopyScript({
+    codeText: "display",
+    originalJson: "{}",
+    clipboard: { async writeText() { calls++; } },
+  });
+  await button.listeners.click();
+  assert.equal(calls, 0);
+  assert.equal(button.getAttribute("aria-label"), "Copy failed");
 });
