@@ -261,12 +261,13 @@
     "id": "inception",
     "name": "Inception",
     "mentions": [
+      {"briefing":"hunting/2026-11-24.md","evidence":"O-UNC-053 (former ShinyHunters affiliate, now leaking on the INCEPTION DLS)","sources":["https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html","https://www.okta.com/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/"],"heading":"O-UNC-053 (former ShinyHunters affiliate, now leaking on the INCEPTION DLS)"},
       {"briefing":"intel/2026-11-24.md","evidence":"Okta ties vishing cluster O-UNC-053 (formerly feeding the ShinyHunters leak site) to a new INCEPTION leak site, and Unit 42 tracks the same legal-themed SSO phishing domains (Okta: O-UNC-053, X: @Unit42_Intel on Inception).","sources":["https://www.okta.com/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/","https://x.com/Unit42_Intel/status/2124984598622773606"]},
       {"briefing":"intel/2026-11-25.md","evidence":"A post from a long-standing ShinyHunters account claims the group is back with a new leak site, but the proof is old, reportedly leaked PGP keys, and Inception publicly denies any link to ShinyHunters (SecurityWeek: ShinyHunters/Inception).","sources":["https://www.securityweek.com/shinyhunters-claims-comeback-new-inception-group-rejects-alleged-ties/"]},
       {"briefing":"intel/2026-11-26.md","evidence":"Unverified claim: Inception, the vishing/extortion crew from earlier this week, lists Restaurant Brands International (Burger King, Tim Hortons, Popeyes) with about 800k support and loyalty files plus OneDrive and Slack data, but posted no samples (Cybernews: RBI claim).","sources":["https://cybernews.com/security/burger-king-owner-ransomware-claims/"]},
+      {"briefing":"hunting/2026-12-16.md","evidence":"ARTEX in a Com-affiliated extortion intrusion: Inception (CL-CRI-1331) operators used the api-recon skill and briefly exposed their ARTEX console (Unit 42, Dec 15)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt","https://x.com/Unit42_Intel/status/2132908568378519805"],"heading":"ARTEX in a Com-affiliated extortion intrusion: Inception (CL-CRI-1331) operators used the api-recon skill and briefly exposed their ARTEX console (Unit 42, Dec 15)","aliases":["CL-CRI-1331"]},
       {"briefing":"intel/2026-12-16.md","evidence":"Unit 42 tied the ARTEX agentic offensive framework to Inception (CL-CRI-1331), an extortion brand linked to the Com, after the attacker briefly exposed an ARTEX console. Its wider targeting covers healthcare, manufacturing, high tech and retail (Unit 42 TTI: ARTEX and CL-CRI-1331, X: @Unit42_Intel).","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt","https://x.com/Unit42_Intel/status/2132908568378519805"],"aliases":["CL-CRI-1331"]},
-      {"briefing":"hunting/2026-11-24.md","evidence":"O-UNC-053 (former ShinyHunters affiliate, now leaking on the INCEPTION DLS)","sources":["https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html","https://www.okta.com/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/"],"heading":"O-UNC-053 (former ShinyHunters affiliate, now leaking on the INCEPTION DLS)"},
-      {"briefing":"hunting/2026-12-16.md","evidence":"ARTEX in a Com-affiliated extortion intrusion: Inception (CL-CRI-1331) operators used the api-recon skill and briefly exposed their ARTEX console (Unit 42, Dec 15)","sources":["https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt","https://x.com/Unit42_Intel/status/2132908568378519805"],"heading":"ARTEX in a Com-affiliated extortion intrusion: Inception (CL-CRI-1331) operators used the api-recon skill and briefly exposed their ARTEX console (Unit 42, Dec 15)","aliases":["CL-CRI-1331"]}
+      {"briefing":"intel/2027-01-01.md","evidence":"The Inception extortion gang published data stolen from Vail Resorts","sources":["https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/"]}
     ]
   },
   {
@@ -2516,6 +2517,15 @@
   },
   {
     "type": "tool",
+    "id": "d0wnp0ur",
+    "name": "d0wnp0ur",
+    "mentions": [
+      {"briefing":"intel/2027-01-01.md","evidence":"watched attackers build d0wnp0ur, the first known iOS 27 exploit kit","sources":["https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit","https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/"]},
+      {"briefing":"intel/2027-01-01.md","evidence":"The d0wnp0ur kit combines public exploit code for CVE-2026-132519","sources":["https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/","https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/"]}
+    ]
+  },
+  {
+    "type": "tool",
     "id": "darksword",
     "name": "DarkSword",
     "mentions": [
@@ -2528,7 +2538,8 @@
       {"briefing":"hunting/2026-12-28.md","evidence":"LightSaber / DarkSword iOS cluster (MalwareHunter, Tuxxin; new indicators only)","sources":["https://x.com/Malwarehunterr/status/2137254663418466745","https://x.com/Tuxxin/status/2137268872298234181"]},
       {"briefing":"hunting/2026-12-30.md","evidence":"P7, delivered through a DarkSword-derived exploit kit","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"],"heading":"P7 iPhone stealer reads changing C2 lists hidden in brand-logo images; same servers collect data from a Coruna stealer (iVerify, Dec 29)","hunt":true},
       {"briefing":"intel/2026-12-30.md","evidence":"delivered by a DarkSword-derived exploit kit on fake video sites","sources":["https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos","https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"]},
-      {"briefing":"hunting/2026-12-31.md","evidence":"had found the DarkSword exploit kit or a script leading to it","sources":["https://reconx.io/research/darksword-iphone-hack-infected-websites","https://www.nextgov.com/cybersecurity/2026/12/roll-call-and-other-us-websites-infected-code-linked-iphone-hacking-tools-research-says/418019/"],"heading":"2. DarkSword and Coruna iPhone exploit kits planted on 2,000+ websites, including a Roll Call ad script (ReconX, Dec 30; Nextgov/FCW, Dec 30)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1189 (Drive-by Compromise), T1608.004 (Stage Capabilities: Drive-by Target), T1195 (Supply Chain Compromise), T1027 (Obfuscated Files or Information), T1584 (Compromise Infrastructure)","techniques":["T1189","T1608.004","T1195","T1027","T1584"]}
+      {"briefing":"hunting/2026-12-31.md","evidence":"had found the DarkSword exploit kit or a script leading to it","sources":["https://reconx.io/research/darksword-iphone-hack-infected-websites","https://www.nextgov.com/cybersecurity/2026/12/roll-call-and-other-us-websites-infected-code-linked-iphone-hacking-tools-research-says/418019/"],"heading":"2. DarkSword and Coruna iPhone exploit kits planted on 2,000+ websites, including a Roll Call ad script (ReconX, Dec 30; Nextgov/FCW, Dec 30)","hunt":true,"mappingEvidence":"- **ATT&CK (our mapping):** T1189 (Drive-by Compromise), T1608.004 (Stage Capabilities: Drive-by Target), T1195 (Supply Chain Compromise), T1027 (Obfuscated Files or Information), T1584 (Compromise Infrastructure)","techniques":["T1189","T1608.004","T1195","T1027","T1584"]},
+      {"briefing":"intel/2027-01-01.md","evidence":"components of the DarkSword iOS exploit kit","sources":["https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/","https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/"]}
     ]
   },
   {
