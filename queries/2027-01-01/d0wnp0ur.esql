@@ -1,0 +1,12 @@
+// Hunt: d0wnp0ur
+// Date: 2027-01-01
+// ATT&CK: T1189, T1203, T1539, T1005, T1041
+// Source: https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+// Source: https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-23T00:00:00Z"
+| WHERE file.hash.sha256 IN ("00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b", "36458464ecfa0a70e7fca948d96d21b9f88d5b8f49ce9798d53713a1957afd02", "1029d87bcac61dffc9b78192665623e19b96c677705e85f8ad76a4244ee92ce4", "20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448", "11e901f404a74182d3cac8ef7d2f95b35f02ce2f78275683867527439a7c43e0", "f42ee41571d96208267b4a3678f69eee98150a88beb94fb976617e51879715e8", "79cc7666d3a6887ef9a9d4e55c746c3111ac2250b88bb24beb5665fb2fdc64f4", "c76e0b5077b3f417e29ff746537ce731259c3de2f8cda17b87e5527bf7a0a43e", "1e9266d23b06cc7304c9fe80291eef47498a4177c9ef9a3483b657e00a276351")
+| STATS events = COUNT(*), files = VALUES(file.name), urls = VALUES(url.original), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, file.hash.sha256

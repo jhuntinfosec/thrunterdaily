@@ -1,0 +1,13 @@
+// Hunt: SysCore Agent
+// Date: 2027-01-01
+// ATT&CK: T1218.005, T1059.007, T1140, T1053.005
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/7bad307834e6f1f69d86f84a59076e58f237075d/2026-12-31-unsigned-SysCore-agent-activity.txt
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| WHERE file.hash.sha256 IN ("4647823cbdfad98b2b16686edd6817c304bbe4c6f01c86f44a05e011858df90e", "23fde6579d3c28acf9a851f3fc479e9a88fda717ecffc3fcc154d950ab300e1e", "6c51ad931bac212ab5764eb10ecdaa1d752537ee035c0d0beb834d9d89f4e72c")
+   OR process.hash.sha256 IN ("4647823cbdfad98b2b16686edd6817c304bbe4c6f01c86f44a05e011858df90e", "23fde6579d3c28acf9a851f3fc479e9a88fda717ecffc3fcc154d950ab300e1e")
+   OR TO_LOWER(dns.question.name) == "teal-fly-878533.hostingersite.com"
+| STATS events = COUNT(*), files = VALUES(file.path), processes = VALUES(process.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name

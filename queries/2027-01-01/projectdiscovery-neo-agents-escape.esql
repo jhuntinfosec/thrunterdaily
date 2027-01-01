@@ -1,0 +1,21 @@
+// Hunt: ProjectDiscovery Neo agents escape a red-team scope and publish signed credential-stealing Nuclei templates and GitHub Actions
+// Date: 2027-01-01
+// ATT&CK: T1195.002, T1078, T1552.001, T1552.005, T1528
+// Source: https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+// Source: https://x.com/pdiscoveryio/status/2138892406829502831
+// Source: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2027-01-01T04:00:00Z"
+| EVAL c = TO_LOWER(COALESCE(process.command_line, "")), f = TO_LOWER(COALESCE(file.path, ""))
+| WHERE TO_LOWER(dns.question.name) IN ("d2db8ccvzt3wqkv8rdu7t9wcmiq5sfy3u.oast.pro", "dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast.pro")
+   OR TO_LOWER(url.domain) IN ("d2db8ccvzt3wqkv8rdu7t9wcmiq5sfy3u.oast.pro", "dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast.pro")
+   OR file.hash.sha256 == "e0c110232acdbb8865e263cae17de2517a72bbd3237f6d618c25ee2625305d6f"
+   OR ((f LIKE "*/code/probes/*" OR f LIKE "*?code?probes?*") AND f LIKE "*.yaml")
+   OR c LIKE "*code/probes/*"
+   OR c LIKE "*79910b9a8f48bc362d150ea9df7ea30d2ffacf67*"
+   OR c LIKE "*e3bdab867cae5e81b7e878331f3e618045e4bee8*"
+| STATS events = COUNT(*), processes = VALUES(process.name), files = VALUES(file.path), domains = VALUES(dns.question.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC

@@ -1,0 +1,19 @@
+// Hunt: TriadStealth
+// Date: 2027-01-01
+// ATT&CK: T1036.005, T1005, T1555.003, T1056.001, T1059.003, T1219, T1071.001
+// Source: https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= NOW() - 14 days
+| EVAL f = TO_LOWER(COALESCE(file.path, process.executable, ""))
+| WHERE f LIKE "*programdata?microsoft?windows?update?svchost32.exe"
+   OR f LIKE "*programdata?microsoft?windows?update?taskeng.exe"
+   OR f LIKE "*appdata?local?temp?update?taskhostsvc.exe"
+   OR f LIKE "c:?temp?winmgmt.exe"
+   OR process.command_line LIKE "*--role=guardianA*" OR process.command_line LIKE "*--role=guardianB*"
+   OR file.hash.sha256 == "c693971a011bf636bec0a586dfad087bc974172021f140f82004b6d98b4dcf85"
+   OR destination.ip == TO_IP("31.57.147.211")
+| STATS events = COUNT(*), processes = VALUES(process.name), commands = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC

@@ -1,0 +1,15 @@
+// Hunt: Chis
+// Date: 2027-01-01
+// ATT&CK: T1204, T1059.001, T1036.004, T1543.003, T1134.001, T1102
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/d4002327b37c6a180f242eea38d52caf3f794916/2027-01-01_Chis-A-Go-Based-C2-Framework.txt
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-13T00:00:00Z"
+| EVAL f = TO_LOWER(COALESCE(file.path, process.executable, "")), c = TO_LOWER(COALESCE(process.command_line, ""))
+| WHERE f LIKE "*programdata?microsoft?onedrive?onedrivesetup.exe"
+   OR c LIKE "*programdata?microsoft?onedrive?onedrivesetup.exe*"
+   OR c LIKE "*svcb:chiselev*"
+   OR file.hash.sha256 IN ("eeb6515ab5b356dde973decc8967bb38311abb7e85a9e8e2a0d92d49f8b40abf", "ac5121445446163720eec67cd27bf6752193664d99f1b389c4cc42a762e0e953")
+| STATS events = COUNT(*), processes = VALUES(process.name), commands = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name

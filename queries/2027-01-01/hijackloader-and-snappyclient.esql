@@ -1,0 +1,22 @@
+// Hunt: HijackLoader and SnappyClient
+// Date: 2027-01-01
+// ATT&CK: T1204.002, T1574.001, T1547.001, T1197, T1055, T1071.001
+// Source: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+// Source: https://isc.sans.edu/diary/rss/33666
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-18T00:00:00Z"
+| EVAL f = TO_LOWER(COALESCE(file.path, process.executable, dll.path, "")), r = TO_LOWER(MV_CONCAT(registry.data.strings, " "))
+| WHERE f LIKE "*hyperutillitepropluser*" OR f LIKE "*programdata?system_dbg*"
+   OR (TO_LOWER(file.name) == "networknode.lnk" AND f LIKE "*startup*")
+   OR r LIKE "*hyperutillitepropluser*"
+   OR TO_LOWER(process.name) == "configapp.clientqc.exe"
+   OR (TO_LOWER(process.name) == "bscanner.exe" AND destination.port IN (3333, 3334))
+   OR destination.ip == TO_IP("31.7.63.250")
+   OR TO_LOWER(dns.question.name) IN ("k-litepackage.com", "klite-codec.com", "nvidbroadcast.com", "www.nvidbroadcast.com", "furni-works.cc", "hostanalytics.cc")
+   OR file.hash.sha256 IN ("aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642", "134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9", "77c2a8944b45d1af5bfdec5862934819293eba24918ae1c5f895b9d875b8fa34")
+   OR dll.hash.sha256 == "77c2a8944b45d1af5bfdec5862934819293eba24918ae1c5f895b9d875b8fa34"
+| STATS events = COUNT(*), processes = VALUES(process.name), files = VALUES(file.path), domains = VALUES(dns.question.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC

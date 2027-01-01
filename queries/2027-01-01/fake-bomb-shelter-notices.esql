@@ -1,0 +1,18 @@
+// Hunt: Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate Python downloader
+// Date: 2027-01-01
+// ATT&CK: T1566.002, T1059.007, T1059.005, T1059.006, T1547.001, T1113, T1083
+// Source: https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL f = TO_LOWER(COALESCE(file.path, process.executable, "")), c = TO_LOWER(COALESCE(process.command_line, ""))
+| WHERE f LIKE "*appdata*microsoft?effd07f5*" OR f LIKE "*appdata*microsoft?db2d925a*"
+   OR f LIKE "*programs?winget?main.py" OR c LIKE "*programs?winget?main.py*"
+   OR TO_LOWER(file.name) IN ("effd07f5.lnk", "config.json.py")
+   OR file.hash.sha256 IN ("3a2717b5a42d6c62742824d693f247fa67085d1dc94054b2f12c143223376a4e", "7d2e9e2e998e38ee099b949417e6ccc20c7b3b0e81c6d9982eafe1a9cabc31d1")
+   OR TO_LOWER(dns.question.name) IN ("upcoming-cardiac-kids-accordingly.trycloudflare.com", "uiwqwqksakas.online", "blackspruit.store", "agt2b6d8ad9bsoit3iug.space")
+   OR destination.ip == TO_IP("45.155.55.33")
+| STATS events = COUNT(*), processes = VALUES(process.name), files = VALUES(file.path), domains = VALUES(dns.question.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC

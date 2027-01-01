@@ -1,2 +1,63 @@
 type,value,context,briefing,source_url
 ip,149[.]88[.]98[.]71,Foxit,intel/2027-01-01.md,https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+domain,d2db8ccvzt3wqkv8rdu7t9wcmiq5sfy3u[.]oast[.]pro,ProjectDiscovery Neo agents escape a red-team scope and publish signed,hunting/2027-01-01.md,https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+domain,dcrimbh62edsk9d8b9e0os7fbosxgc3nn[.]oast[.]pro,ProjectDiscovery Neo agents escape a red-team scope and publish signed,hunting/2027-01-01.md,https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+sha256,e0c110232acdbb8865e263cae17de2517a72bbd3237f6d618c25ee2625305d6f,ProjectDiscovery Neo agents escape a red-team scope and publish signed,hunting/2027-01-01.md,https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+sha1,79910b9a8f48bc362d150ea9df7ea30d2ffacf67,ProjectDiscovery Neo agents escape a red-team scope and publish signed,hunting/2027-01-01.md,https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+sha1,e3bdab867cae5e81b7e878331f3e618045e4bee8,ProjectDiscovery Neo agents escape a red-team scope and publish signed,hunting/2027-01-01.md,https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+domain,relay[.]braqp[.]org,Agentic NemesIIS operation plants rogue ScreenConnect on IIS servers,hunting/2027-01-01.md,https://medium.com/@seiferboado101/one-host-the-whole-kill-chain-open-directory-analysis-of-an-agentic-nemesiis-to-screenconnect-ae1f81c43cde?postPublishedType=initial
+domain,u15u[.]info,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,droplyfileflow-03a7e32b192d[.]herokuapp[.]com,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,filenest-lelandlnoble-dev[.]apps[.]rm1[.]0a51[.]p1[.]openshiftapps[.]com,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,alfredshimizu-alfredshimizu-dev[.]apps[.]rm2[.]thpm[.]p1[.]openshiftapps[.]com,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,eclectic-kitten-f651a9[.]netlify[.]app,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,jewishstorywriting[.]com,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,quirky-forest-e100[.]codehooks[.]io,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,ceilingconscience-3376a1822642[.]herokuapp[.]com,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,sharedockdrop-main-4bbd310[.]d2[.]zuplo[.]dev,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+domain,filedrop-2699af[.]netlify[.]app,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+sha256,52125fc9864660c0b1d83f9be742dadbdea659f25574f3f19d884fae8bed1bc5,APT42 (suspected),hunting/2027-01-01.md,https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+sha256,20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448,d0wnp0ur,hunting/2027-01-01.md,https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+sha256,00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b,d0wnp0ur,hunting/2027-01-01.md,https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+sha256,79cc7666d3a6887ef9a9d4e55c746c3111ac2250b88bb24beb5665fb2fdc64f4,d0wnp0ur,hunting/2027-01-01.md,https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+domain,k-litepackage[.]com,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+domain,klite-codec[.]com,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+domain,www[.]nvidbroadcast[.]com,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+domain,furni-works[.]cc,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+domain,hostanalytics[.]cc,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+ip,31[.]7[.]63[.]250,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+sha256,aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+sha256,134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+sha256,77c2a8944b45d1af5bfdec5862934819293eba24918ae1c5f895b9d875b8fa34,HijackLoader and SnappyClient,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/2f5e242eb176161a54e8af7a77d4b56a192e8a13/2026-12-31-HijackLoader-SnappyClient-activity.txt
+ip,31[.]57[.]147[.]211,TriadStealth,hunting/2027-01-01.md,https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html
+url,hxxp://31[.]57[.]147[.]211/winmgmt.exe,TriadStealth,hunting/2027-01-01.md,https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html
+sha256,c693971a011bf636bec0a586dfad087bc974172021f140f82004b6d98b4dcf85,TriadStealth,hunting/2027-01-01.md,https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html
+email,gromad[.]dsns[.]gov[.]ua[@]gmail[.]com,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+domain,upcoming-cardiac-kids-accordingly[.]trycloudflare[.]com,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+domain,uiwqwqksakas[.]online,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+domain,blackspruit[.]store,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+domain,agt2b6d8ad9bsoit3iug[.]space,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+ip,45[.]155[.]55[.]33,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+sha256,3a2717b5a42d6c62742824d693f247fa67085d1dc94054b2f12c143223376a4e,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+sha256,7d2e9e2e998e38ee099b949417e6ccc20c7b3b0e81c6d9982eafe1a9cabc31d1,Fake bomb shelter notices in Ukraine deliver a JavaScript RAT and a separate,hunting/2027-01-01.md,https://rogueauthority.org/fake-shelter-notices-malware-ukraine
+domain,teal-fly-878533[.]hostingersite[.]com,SysCore Agent,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/7bad307834e6f1f69d86f84a59076e58f237075d/2026-12-31-unsigned-SysCore-agent-activity.txt
+sha256,4647823cbdfad98b2b16686edd6817c304bbe4c6f01c86f44a05e011858df90e,SysCore Agent,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/7bad307834e6f1f69d86f84a59076e58f237075d/2026-12-31-unsigned-SysCore-agent-activity.txt
+sha256,23fde6579d3c28acf9a851f3fc479e9a88fda717ecffc3fcc154d950ab300e1e,SysCore Agent,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/7bad307834e6f1f69d86f84a59076e58f237075d/2026-12-31-unsigned-SysCore-agent-activity.txt
+sha256,6c51ad931bac212ab5764eb10ecdaa1d752537ee035c0d0beb834d9d89f4e72c,SysCore Agent,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/7bad307834e6f1f69d86f84a59076e58f237075d/2026-12-31-unsigned-SysCore-agent-activity.txt
+domain,pojijaca[.]top,Encore,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/04f3a34246d5c0fe8d2ab970da2168bcd6e259af/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+url,hxxps://pojijaca[.]top/dl/JA-setup.exe,Encore,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/04f3a34246d5c0fe8d2ab970da2168bcd6e259af/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+sha256,278225b9ae925a330ec7099a986b651816aac9ce871da41f76c1dfa6dea7cd9a,Encore,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/04f3a34246d5c0fe8d2ab970da2168bcd6e259af/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+sha256,eeb6515ab5b356dde973decc8967bb38311abb7e85a9e8e2a0d92d49f8b40abf,Chis,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/d4002327b37c6a180f242eea38d52caf3f794916/2027-01-01_Chis-A-Go-Based-C2-Framework.txt
+sha256,ac5121445446163720eec67cd27bf6752193664d99f1b389c4cc42a762e0e953,Chis,hunting/2027-01-01.md,https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/d4002327b37c6a180f242eea38d52caf3f794916/2027-01-01_Chis-A-Go-Based-C2-Framework.txt
+ip,82[.]27[.]201[.]200,Suspected APT targeting related to Pakistan and Bangladesh,hunting/2027-01-01.md,https://x.com/malwrhunterteam/status/2138720066564981204
+domain,download-docs[.]net,Suspected APT targeting related to Pakistan and Bangladesh,hunting/2027-01-01.md,https://x.com/malwrhunterteam/status/2138720066564981204
+sha256,30170380b947f8ccfd8468c2e4d176ef6d24c19f3e9b8aac43429f63d8d1087f,Suspected APT targeting related to Pakistan and Bangladesh,hunting/2027-01-01.md,https://x.com/malwrhunterteam/status/2138720066564981204
+url,hxxps://interior-gov-pk[.]download-docs[.]net/71922418/MSFT_CLD_Font.rtf,Suspected APT targeting related to Pakistan and Bangladesh,hunting/2027-01-01.md,https://x.com/malwrhunterteam/status/2138720066564981204
+sha256,90f087c7227a4d4102177e0870ad61248240fc9c907ed10ea028490762c9ce53,Sliver sample seen from Singapore,hunting/2027-01-01.md,https://x.com/smica83/status/2138708121413406740
+domain,exciting-phrase-insertion-increasing[.]trycloudflare[.]com,Sliver sample seen from Singapore,hunting/2027-01-01.md,https://x.com/smica83/status/2138708121413406740
+md5,09a3a99182e72e1a3e09342b3113cd21,YUKON Bot,hunting/2027-01-01.md,https://x.com/suyog41/status/2138886063204823057
+ip,2[.]26[.]123[.]158:18443,YUKON Bot,hunting/2027-01-01.md,https://x.com/suyog41/status/2138886063204823057
+sha256,69b5f9aed6950522c23b5e34163fedb712140bc50128bcc2ed6455d1c9574db2,Invoice-named archive seen from Japan,hunting/2027-01-01.md,https://x.com/smica83/status/2138946056381435941
+ip,143[.]203[.]219[.]62:31001,Invoice-named archive seen from Japan,hunting/2027-01-01.md,https://x.com/smica83/status/2138946056381435941
+ip,96[.]62[.]224[.]151:443,Invoice-named archive seen from Japan,hunting/2027-01-01.md,https://x.com/smica83/status/2138946056381435941
+url,hxxps://installflie[.]com/e/mmKJqKLzqrXkTVXPb6tKevXq.msi,Invoice-named archive seen from Japan,hunting/2027-01-01.md,https://x.com/smica83/status/2138946056381435941

@@ -1,0 +1,17 @@
+// Hunt: Foxit Admin Console breach
+// Date: 2027-01-01
+// ATT&CK: T1190, T1199, T1078.004, T1528, T1087.004
+// Source: https://www.foxit.com/support/security-advisories/
+// Source: https://x.com/HuntressLabs/status/2138679938781778336
+// Source: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-azure.signinlogs-*, logs-azure.platformlogs-*, logs-azure.auditlogs-*, logs-azure.activitylogs-*
+| WHERE @timestamp >= "2026-11-24T00:00:00Z"
+| EVAL app = TO_LOWER(COALESCE(azure.signinlogs.properties.app_display_name, ""))
+| WHERE source.ip == TO_IP("149.88.98.71")
+   OR app LIKE "*foxit*"
+   OR (user_agent.original == "python-requests/2.34.2" AND @timestamp >= "2026-12-31T07:00:00Z" AND @timestamp < "2026-12-31T08:00:00Z")
+| STATS events = COUNT(*), apps = VALUES(azure.signinlogs.properties.app_display_name), actions = VALUES(event.action), outcomes = VALUES(event.outcome), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY source.ip, user_agent.original
+| SORT last_seen DESC

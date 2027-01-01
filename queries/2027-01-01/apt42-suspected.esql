@@ -1,0 +1,19 @@
+// Hunt: APT42 (suspected)
+// Date: 2027-01-01
+// ATT&CK: T1553.005, T1036.007, T1574.001, T1059.003, T1059.001, T1547, T1518.001, T1102
+// Source: https://rogueauthority.org/fake-policy-papers-tamecat-vhdx
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-endpoint.events.*
+| WHERE @timestamp >= "2026-09-01T00:00:00Z"
+| EVAL f = TO_LOWER(COALESCE(file.path, "")), c = TO_LOWER(COALESCE(process.command_line, "")), n = TO_LOWER(COALESCE(file.name, ""))
+| WHERE TO_LOWER(registry.value) == "userinitmprlogonscript"
+   OR c LIKE "*userinitmprlogonscript*"
+   OR c LIKE "*hidelegacylogonscripts*"
+   OR (f LIKE "*appdata*local*microsoft*windows*" AND n IN ("first.bat", "second.bat", "third.ps1"))
+   OR file.hash.sha256 == "52125fc9864660c0b1d83f9be742dadbdea659f25574f3f19d884fae8bed1bc5"
+   OR dll.hash.sha256 == "52125fc9864660c0b1d83f9be742dadbdea659f25574f3f19d884fae8bed1bc5"
+   OR TO_LOWER(dns.question.name) IN ("u15u.info", "droplyfileflow-03a7e32b192d.herokuapp.com", "filenest-lelandlnoble-dev.apps.rm1.0a51.p1.openshiftapps.com", "alfredshimizu-alfredshimizu-dev.apps.rm2.thpm.p1.openshiftapps.com", "eclectic-kitten-f651a9.netlify.app", "jewishstorywriting.com", "quirky-forest-e100.codehooks.io", "ceilingconscience-3376a1822642.herokuapp.com", "sharedockdrop-main-4bbd310.d2.zuplo.dev", "filedrop-2699af.netlify.app")
+| STATS events = COUNT(*), processes = VALUES(process.name), files = VALUES(file.path), registry_paths = VALUES(registry.path), domains = VALUES(dns.question.name), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name, user.name
+| SORT last_seen DESC

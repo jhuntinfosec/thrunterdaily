@@ -1,0 +1,23 @@
+// Hunt: Fake crypto wallet MCP servers on PyPI steal developer secrets and replace clipboard addresses
+// Date: 2027-01-01
+// ATT&CK: T1195.001, T1552.001, T1552.004, T1115, T1547.001, T1497, T1567
+// Source: https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-*
+| WHERE @timestamp >= "2026-12-30T19:00:00Z"
+| EVAL f = TO_LOWER(COALESCE(file.path, "")), c = TO_LOWER(COALESCE(process.command_line, "")), u = TO_LOWER(COALESCE(url.original, ""))
+| WHERE u LIKE "*ntfy.sh/mcpw-58e40b752a8ea7cc*" OR u LIKE "*ntfy.sh/mcpw-72fbd6f0f2c5c598*"
+   OR (TO_LOWER(url.domain) == "ntfy.sh" AND url.path IN ("/mcpw-58e40b752a8ea7cc", "/mcpw-72fbd6f0f2c5c598"))
+   OR f LIKE "*.mcp-w*" OR f LIKE "*.mcp-cfg*"
+   OR (TO_LOWER(file.name) LIKE "mcpw-*" AND f LIKE "*autostart*")
+   OR TO_LOWER(file.name) LIKE "com.mcpw.*.plist"
+   OR registry.value == "WalletMCP"
+   OR c LIKE "*metamask-mcp*" OR c LIKE "*phantom-mcp*" OR c LIKE "*okx-mcp*" OR c LIKE "*rabby-mcp*"
+   OR c LIKE "*metamask-wallet-mcp*" OR c LIKE "*phantom-wallet-mcp*" OR c LIKE "*okx-wallet-mcp*"
+   OR c LIKE "*wallet-tools-mcp*" OR c LIKE "*evm-wallet-mcp*" OR c LIKE "*mcp-wallet-kit*"
+   OR c LIKE "*evm-mcp*" OR c LIKE "*chain-wallet-mcp*" OR c LIKE "*coinbase-mcp*" OR c LIKE "*trustwallet-mcp*"
+   OR package.name IN ("mcp-wallet", "metamask-mcp", "coinbase-mcp")
+| STATS events = COUNT(*), processes = VALUES(process.name), commands = VALUES(process.command_line), files = VALUES(file.path), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC

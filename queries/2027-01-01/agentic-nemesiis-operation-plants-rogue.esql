@@ -1,0 +1,18 @@
+// Hunt: Agentic NemesIIS operation plants rogue ScreenConnect on IIS servers, mainly in Israel
+// Date: 2027-01-01
+// ATT&CK: T1596, T1190, T1505.003, T1134.001, T1543.003, T1219, T1070.004
+// Source: https://medium.com/@seiferboado101/one-host-the-whole-kill-chain-open-directory-analysis-of-an-agentic-nemesiis-to-screenconnect-ae1f81c43cde?postPublishedType=initial
+// Briefing: hunting/2027-01-01.md
+// Starting point: tune before use.
+
+FROM logs-iis.access-*, logs-endpoint.events.*
+| WHERE @timestamp >= "2026-12-01T00:00:00Z"
+| EVAL u = TO_LOWER(COALESCE(url.original, url.path, "")), p = TO_LOWER(COALESCE(process.name, "")), pp = TO_LOWER(COALESCE(process.parent.name, "")), c = TO_LOWER(COALESCE(process.command_line, ""))
+| WHERE (u LIKE "*winsxs*" AND u LIKE "*aspnet_webadmin*")
+   OR TO_LOWER(dns.question.name) == "relay.braqp.org"
+   OR TO_LOWER(destination.domain) == "relay.braqp.org"
+   OR (p == "clientservice.exe" AND destination.port == 8041)
+   OR (pp == "w3wp.exe" AND p IN ("cmd.exe", "powershell.exe", "certutil.exe", "sc.exe", "clientservice.exe", "datto_agent.exe", "godpotato.exe", "printspoofer.exe", "efspotato.exe"))
+   OR (c LIKE "*clientservice*" AND c LIKE "*iis-servers*")
+| STATS events = COUNT(*), processes = VALUES(process.name), commands = VALUES(process.command_line), urls = VALUES(url.original), sources = VALUES(source.ip), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY host.name
+| SORT last_seen DESC
