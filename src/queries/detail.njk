@@ -11,7 +11,7 @@ eleventyComputed:
   editionDate: "{{ query.date }}"
   description: "Defensive hunt query from {{ query.date }}."
 ---
-<link rel="stylesheet" href="/css/query-library.css">
+<link rel="stylesheet" href="{{ uiAssets.urls.queryStyle }}">
 <article class="query-library query-detail" data-query-detail>
   <p><a href="/queries/">← All hunt queries</a></p>
   <header class="archive-header">
