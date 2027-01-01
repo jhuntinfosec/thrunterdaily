@@ -64,6 +64,9 @@
     if (block.querySelector(".code-copy-btn")) return;
     const code = block.querySelector("pre > code");
     if (!code) return;
+    // Library details embed the original file as JSON: highlighted HTML can
+    // normalize line endings, and unlike Markdown fences the file is exact.
+    const original = block.querySelector("[data-query-original]");
 
     const button = document.createElement("button");
     button.type = "button";
@@ -83,31 +86,32 @@
       resetTimer = null;
     }
 
-    button.addEventListener("click", () => {
-      const text = (code.textContent || "").replace(/\r?\n$/, "");
+    button.addEventListener("click", async () => {
       if (resetTimer !== null) {
         window.clearTimeout(resetTimer);
         resetTimer = null;
       }
 
-      copyText(text)
-        .then(() => {
-          button.classList.remove("is-error");
-          button.classList.add("is-copied");
-          button.innerHTML = CHECK_ICON;
-          button.setAttribute("aria-label", "Copied to clipboard");
-          button.setAttribute("title", "Copied");
-          announce("Copied query to clipboard.");
-          resetTimer = window.setTimeout(resetButton, RESET_DELAY_MS);
-        })
-        .catch(() => {
-          button.classList.remove("is-copied");
-          button.classList.add("is-error");
-          button.setAttribute("aria-label", "Copy failed");
-          button.setAttribute("title", "Copy failed");
-          announce("Could not copy query to clipboard.");
-          resetTimer = window.setTimeout(resetButton, RESET_DELAY_MS);
-        });
+      try {
+        const text = original ? JSON.parse(original.textContent) : (code.textContent || "").replace(/\r?\n$/, "");
+        if (typeof text !== "string") throw new Error("Invalid original query");
+        await copyText(text);
+        button.classList.remove("is-error");
+        button.classList.add("is-copied");
+        button.innerHTML = CHECK_ICON;
+        button.setAttribute("aria-label", "Copied to clipboard");
+        button.setAttribute("title", "Copied");
+        announce("Copied query to clipboard.");
+        resetTimer = window.setTimeout(resetButton, RESET_DELAY_MS);
+      } catch {
+        button.classList.remove("is-copied");
+        button.classList.add("is-error");
+        button.innerHTML = COPY_ICON;
+        button.setAttribute("aria-label", "Copy failed");
+        button.setAttribute("title", "Copy failed");
+        announce("Could not copy query to clipboard.");
+        resetTimer = window.setTimeout(resetButton, RESET_DELAY_MS);
+      }
     });
 
     block.appendChild(button);

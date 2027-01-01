@@ -26,13 +26,12 @@ eleventyComputed:
     <div><dt>Referenced briefing</dt><dd>{% if query.briefingUrl %}<a href="{{ query.briefingUrl }}">Hunting, {{ query.date }}</a>{% else %}Metadata unavailable{% endif %}</dd></div>
   </dl>
   <div class="query-actions">
-    <button type="button" data-query-copy hidden>Copy original query</button>
     <a class="query-download" href="{{ query.downloadUrl }}" download="{{ query.file | escape }}">Download original file</a>
   </div>
-  <p data-query-copy-status role="status" aria-live="polite"></p>
-  <pre class="query-code" aria-label="Query text" tabindex="0"><code>{{ query.highlighted | safe }}</code></pre>
-  <script type="application/json" data-query-original>{{ query.raw | json | safe }}</script>
+  <div class="code-block">
+    <pre class="query-code" aria-label="Query text" tabindex="0"><code>{{ query.highlighted | safe }}</code></pre>
+    <script type="application/json" data-query-original>{{ query.raw | json | safe }}</script>
+  </div>
   <h2 id="sources">Source references</h2>
   <ul class="query-sources">{% for source in query.sources %}<li><a href="{{ source | escape }}" rel="noopener noreferrer">{{ source | escape }}</a></li>{% else %}<li>Source metadata unavailable.</li>{% endfor %}</ul>
 </article>
-<script src="/js/query-library.js" defer></script>
